@@ -42,23 +42,30 @@ dialog::backdrop{background:#0007} dialog h3{margin-top:0} dialog .knoepfe{displ
 dialog button{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;cursor:pointer}
 dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 .hinweis{color:var(--mut);font-size:.85rem}
+.umsch{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;border:none;border-radius:99px;background:#000b;color:#fff;font:inherit;font-size:.85rem;padding:6px 14px;cursor:pointer}
+.vgl.anim .vor{transition:clip-path .25s} .vgl.anim .griff{transition:left .25s}
+.archiv{margin-top:18px;border-top:1px dashed var(--line);padding-top:8px} .archiv summary{font-size:1rem}
+.archiv .var{opacity:.8}
+.filter .rechts{margin-left:auto}
 .versteckt{display:none!important}
 </style></head><body>
 <header><h1>Umgestaltung – Designvorschläge</h1>
-<p>Schieberegler im Bild ziehen: links Vorher, rechts Nachher. Bewerte mit 👍/👎, tippe Vorschläge an oder schreib eigene Ideen – unten auf <b>Feedback senden</b>. KI-Visualisierungen, Maße und Materialien sind Richtwerte.</p></header>
+<p>Die Bilder zeigen den Vorschlag (Nachher). Mit <b>Vorher ⇄</b> im Bild schnell umschalten, oder den Regler ziehen. Mit 👎 bewertete Bilder wandern ins Archiv am Ende des Raums. Bewerte mit 👍/👎, tippe Vorschläge an oder schreib eigene Ideen – unten auf <b>Feedback senden</b>. KI-Visualisierungen, Maße und Materialien sind Richtwerte.</p></header>
 <nav><a href="#r020">Wohnzimmer</a><a href="#r022">Wohn-/Essbereich mit Stiege</a><a href="#r022b">Offene Küche mit Hochinsel, Holz-Bar &amp; Sitzbank (Plan v3)</a><a href="#r024">Kaminecke</a><a href="#r037">Küche</a><a href="#r012">Badezimmer – Dusche statt Wanne</a><a href="#r014">Badezimmer (Mosaikwand) – Dusche statt Wanne</a><a href="#r026">Gäste-WC</a><a href="#r015">Schlafzimmer – Einbauschrank</a><a href="#r013">Schlafzimmer – Bettwand</a><a href="#r016">Galerie / Homeoffice</a><a href="#r042">Kinder-/Jugendzimmer</a><a href="#r019">Dachgalerie</a><a href="#r045">Kellerraum</a><a href="#r003">Saunabereich</a><a href="#r008">Vorraum / Flur</a><a href="#r036">Esszimmer / Fensterplatz</a><a href="#r034">Garten – Hütte &amp; Mauer</a><a href="#r038">Terrasse</a><a href="#r033">Garten – Rasenfläche</a></nav>
 <div class="filter" role="group" aria-label="Filter">
   <button type="button" data-f="alle" class="an">Alle</button><button type="button" data-f="ja">👍 Gefällt</button>
   <button type="button" data-f="nein">👎 Nicht</button><button type="button" data-f="offen">Noch nicht bewertet</button>
+  <button type="button" id="alleum" class="rechts">Alle: Vorher zeigen</button>
 </div>
 <section id="r020"><h2>Wohnzimmer <small>Foto 020</small></h2><textarea class="raumtext" data-raum="020" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="020_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/020_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/020.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Skandi hell &amp; ruhig <small>#020_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Eigene Couch (Salbei-Cord) an der linken Wand, Récamiere vorne im Raum, Blick zum TV – Farben darauf abgestimmt</li><li>Gemauerter TV-Eckschrank bleibt – Fächer aufgeräumt, Körbe + Bücher</li><li>Wanddeko reduzieren, ein großes Bild</li><li>Vorhänge: bodenlange Leinenvorhänge offwhite an Deckenschiene</li><li>Licht: Seilsystem raus, 2 große Papier-Pendelleuchten</li><li>Schwarzer Stuhl vorne und Kratzbaum raus (Kratzbaum an anderen Platz)</li></ul></details>
@@ -71,12 +78,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="020_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/020_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/020.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Modern Alpin <small>#020_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Eigene Couch (Salbei-Cord) an der linken Wand, Récamiere vorne im Raum, Blick zum TV – Farben darauf abgestimmt</li><li>Gemauerter TV-Eckschrank bleibt</li><li>Wände warmes Greige, Ecke hinter TV mit Altholz verkleidet</li><li>Vorhänge: Loden in Tannengrün</li><li>Naturwollteppich, warmweißes Licht</li><li>Schwarzer Stuhl vorne und Kratzbaum raus (Kratzbaum an anderen Platz)</li></ul></details>
@@ -89,12 +97,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="020_3">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/020_3.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/020.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Japandi <small>#020_3</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Eigene Couch (Salbei-Cord) an der linken Wand, Récamiere vorne im Raum, Blick zum TV – Farben darauf abgestimmt</li><li>Gemauerter TV-Eckschrank bleibt, nur wenig Keramik in den Fächern</li><li>Wände Limewash warmweiß</li><li>Reispapier-Leuchten statt Seilsystem</li><li>Leinenvorhänge natur, Olivenbaum, Deko stark reduzieren</li><li>Schwarzer Stuhl vorne und Kratzbaum raus (Kratzbaum an anderen Platz)</li></ul></details>
@@ -107,12 +116,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="020_4">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/020_4.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/020.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Mid-Century warm <small>#020_4</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Eigene Couch (Salbei-Cord) an der linken Wand, Récamiere vorne im Raum, Blick zum TV – Farben darauf abgestimmt</li><li>Gemauerter TV-Eckschrank bleibt</li><li>Wand über dem Schrank in Terrakotta</li><li>Teppich Ocker/Petrol, Messing-Bogenleuchte</li><li>Vorhänge Senfgelb, Vintage-Poster</li><li>Schwarzer Stuhl vorne und Kratzbaum raus (Kratzbaum an anderen Platz)</li></ul></details>
@@ -123,14 +133,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r022"><h2>Wohn-/Essbereich mit Stiege <small>Foto 022</small></h2><textarea class="raumtext" data-raum="022" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r022"><h2>Wohn-/Essbereich mit Stiege <small>Foto 022</small></h2><textarea class="raumtext" data-raum="022" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="022_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Offen &amp; modern <small>#022_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Eckbank raus, langer Massivholz-Esstisch Eiche mit schwarzem Gestell</li><li>Wishbone-Stühle schwarz, 3 Pendelleuchten schwarz über dem Tisch</li><li>Steinriemchen-Wand glatt verputzen und weiß streichen</li><li>Stiegengeländer schwarzer Flachstahl</li><li>Rückwand: Einbauschränke weiß raumhoch</li></ul></details>
@@ -143,12 +154,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Landhaus modern <small>#022_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Bauerntisch Eiche rustikal, weiße Sprossenstühle + Bank mit Leinenpolster</li><li>Große Rattan-Pendelleuchte</li><li>Halbhohe Wandvertäfelung in Salbeigrün</li><li>Hussen-Sofa Leinen creme, Vitrinenschrank Vintage</li><li>Leinenvorhänge weiß, Trockenblumen</li></ul></details>
@@ -161,12 +173,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022_3">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022_3.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Industrial Loft <small>#022_3</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wände in Anthrazit, Steinwand als Sichtziegel</li><li>Altholz-Esstisch mit Stahlgestell, Metallstühle</li><li>Industrie-Pendelleuchten schwarz, Edison-Glühbirnen</li><li>Stahl-Glas-Trennwand zur Stiege</li><li>Chesterfield-Sofa Cognac, Couchtisch Beton, offene Metallregale</li></ul></details>
@@ -177,14 +190,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r022b"><h2>Offene Küche mit Hochinsel, Holz-Bar &amp; Sitzbank (Plan v3) <small>Foto 022b</small></h2><textarea class="raumtext" data-raum="022b" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r022b"><h2>Offene Küche mit Hochinsel, Holz-Bar &amp; Sitzbank (Plan v3) <small>Foto 022b</small></h2><textarea class="raumtext" data-raum="022b" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="022b_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_1_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_1_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Hellgrau &amp; Eiche – ruhig und zeitlos <small>#022b_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Fronten Melamin/Schichtstoff hellgrau (warm), grifflos</li><li>Arbeitsplatte anthrazit matt, Eiche als Akzent (Bar-Platte, Regal, Podest)</li><li>Bank-Polster Wollstoff anthrazit, 3 schwarze Pendelleuchten</li></ul></details>
@@ -197,12 +211,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_2_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_2_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Hellgrau mit Eichen-Insel <small>#022b_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Hoch- und Unterschränke Schichtstoff hellgrau, Hochinsel ganz in Eiche (Kontrast)</li><li>Arbeitsplatte Quarz warmweiß</li><li>Bank-Polster salbeigrün, Opalglas-Pendelleuchten</li></ul></details>
@@ -215,12 +230,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_3">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_3.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_3_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_3_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Kieselgrau &amp; Nussbaum <small>#022b_3</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Fronten Schichtstoff kieselgrau, Griffe Bronze</li><li>Nussbaum: Bar-Platte und offene Regale, Keramik-Arbeitsplatte dunkelbraun</li><li>Bank-Polster cognac, Linear-Leuchte Bronze</li></ul></details>
@@ -233,12 +249,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_4">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_4.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_4_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_4_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Hellgrau mit Eichen-Rahmen <small>#022b_4</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Fronten Schichtstoff hellgrau (kühl), grifflos</li><li>Hochschrankwand mit umlaufendem Eichen-Rahmen, Rückwand hinter der Spüle Eiche</li><li>Arbeitsplatte schwarz matt, Bank-Polster Filz hellgrau gesteppt</li></ul></details>
@@ -251,12 +268,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_5">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_5.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_5_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_5_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Greige &amp; Altholz <small>#022b_5</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Fronten Schichtstoff greige, schwarze Griffleisten</li><li>Arbeitsplatte Beton-Optik hell, Altholz für Bar-Platte und Regale</li><li>Bank-Polster Loden tannengrün</li></ul></details>
@@ -269,12 +287,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_6">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_6.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_6_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_6_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Wand-Idee: Schrägwand mit Eichenlamellen <small>#022b_6</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Wand-Idee: Schrägwand mit raumhohen Eichenlamellen verkleidet – Tür zum Vorraum flächenbündig darin versteckt</li><li>Fronten Schichtstoff hellgrau, Arbeitsplatte Stein anthrazit</li><li>Bank-Polster Wollstoff schieferblau</li></ul></details>
@@ -287,12 +306,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_7">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_7.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_7_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_7_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Wand-Idee: Eichen-Unterzug an der alten Wandlinie <small>#022b_7</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Wand-Idee: statisch nötiger Träger als sichtbarer Eichen-Unterzug an der alten Wandlinie – Leuchten hängen daran</li><li>Fronten Schichtstoff hellgrau, Granit schwarz</li><li>Bank-Polster Stoff anthrazit</li></ul></details>
@@ -305,12 +325,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_8">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_8.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_8_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_8_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Wand-Idee: Hochschrankwand mit verdeckter Tür <small>#022b_8</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: komplette Rückwand als hellgraue Hochschrankwand – 2 Öfen, Kaffee-Nische in Eiche, LG-Kühlschrank schwarz rechts; Tür in der Schrägwand flächenbündig verdeckt</li><li>Wand-Idee: Rückwand durchgehend als Schrankwand, Tür in der Schrägwand unsichtbar in hellgrauer Front (Tapetentür)</li><li>Fronten Schichtstoff hellgrau, Arbeitsplatte Eiche massiv</li><li>Bank-Polster Wollstoff schwarzbraun</li></ul></details>
@@ -323,12 +344,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_9">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_9.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_9_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_9_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Hellgrau &amp; Fichte – alpin <small>#022b_9</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Fronten Schichtstoff sehr hellgrau, Arbeitsplatte schwarz</li><li>Fichte astig: Hochinsel-Sockel, Bar-Platte und abgehängtes Deckenelement über der Küche</li><li>Bank-Polster aubergine gesteppt, Chrom-Pendelleuchten</li></ul></details>
@@ -341,12 +363,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_10">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_10.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_10_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_10_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Hellgrau &amp; Schwarz <small>#022b_10</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Fronten Schichtstoff hellgrau, Griffe schwarz</li><li>Arbeitsplatte Keramik schwarz, Spüle + Armatur schwarz</li><li>Bank-Polster graphit</li></ul></details>
@@ -359,12 +382,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_11">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_11.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_11_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_11_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Hellgrau &amp; Messing <small>#022b_11</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Fronten Schichtstoff hellgrau, Griffe + Armatur Messing gebürstet</li><li>Arbeitsplatte Marmor-Optik weiß, Regale Eiche</li><li>Bank-Polster Samt nachtblau, Messing-Leuchten</li></ul></details>
@@ -377,12 +401,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_12">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_12.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_12_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_12_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Hellgrau &amp; Eichen-Lamellendecke <small>#022b_12</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Akustik-Lamellendecke Eiche über der Küche (zoniert den Kochbereich)</li><li>Fronten Schichtstoff hellgrau, Arbeitsplatte schwarz, Spots schwarz</li><li>Bank-Polster terrakotta</li></ul></details>
@@ -395,12 +420,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_13">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_13.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_13_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_13_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Alternative: Eiche &amp; Schwarz <small>#022b_13</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Alternative: Fronten Eiche furniert statt Grau, schwarze Griffleisten</li><li>Arbeitsplatte Granit schwarz geledert</li><li>Bank-Polster Wollstoff anthrazit</li></ul></details>
@@ -413,12 +439,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_14">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_14.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_14_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_14_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Alternative: Japandi – Esche &amp; geflammtes Holz <small>#022b_14</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Alternative: Hochinsel in geflammtem Holz (Shou Sugi Ban), übrige Fronten Esche hell</li><li>Spüle Keramik dunkelgrau, Arbeitsplatte Stein warmgrau</li><li>Bank-Polster Leinen rostbraun, Papier-Laternen</li></ul></details>
@@ -431,12 +458,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_15">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_15.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_15_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_15_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Alternative: Flaschengrün &amp; Eiche <small>#022b_15</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Alternative: Unterschränke + Hochinsel flaschengrün, Hochschränke Eiche</li><li>Arbeitsplatte weißer Marmor, Messing</li><li>Bank-Polster Streifenstoff grün/ocker</li></ul></details>
@@ -449,12 +477,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_16">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_16.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_16_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_16_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Wand-Idee: Schrägwand mit Rundbogen-Tür <small>#022b_16</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Wand-Idee: Tür in der Schrägwand als Rundbogen, Schrägwand in warmem Sandton – weich und wohnlich</li><li>Fronten Schichtstoff hellgrau mit Eichengriffen, Granit schwarz</li><li>Bank-Polster terrakottabraun</li></ul></details>
@@ -467,12 +496,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_17">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_17.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_17_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_17_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Wand-Idee: Stahl-Glas-Tür in der Schrägwand <small>#022b_17</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile an der Rückwand, LG-Kühlschrank schwarz rechts bündig; Kochfeld in der Hochinsel</li><li>Wand-Idee: Tür in der Schrägwand als Stahl-Glas-Tür mit Seitenteil (Loft) – Licht vom Vorraum</li><li>Fronten Schichtstoff hellgrau, Quarz schwarz, Regale Eiche</li><li>Bank-Polster Wollstoff anthrazit</li></ul></details>
@@ -485,12 +515,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="022b_18">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/022b_18.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_18_detail.jpg" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_18_detail.jpg" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
         <div class="txt"><h3>Wand-Idee: Weinklimaschrank in der Schrägwand <small>#022b_18</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Vorderwand der alten Küche (mit Durchreiche) und rechte Küchenwand raus – Küche bleibt hinten, ca. 4,5 m tief</li><li>Neue Schrägwand (45°) von der hinteren rechten Küchenecke bis zur Stiegenwand hinter dem Glasvitrinenschrank – darin die neue Tür zum Vorraum; alte Vorraum-Tür entfällt</li><li>Rückwand (WC-Wand): alle Korpusse deckenhoch, ohne Arbeitsplatte dazwischen – an der Fensterwand nur Unterschränke (ca. 2,5 m) mit großer Spüle unter dem Küchenfenster</li><li>Eigener Kühlschrank LG GBBS716AEV (schwarz, Fit&amp;Max) bündig in die Hochschrankfront hinten rechts eingebaut</li><li>Große Spüle (ca. 90 cm) unter dem Küchenfenster</li><li>Hochinsel mit Schubladen (ca. 1,85 × 1,4 m) mit Induktions-Kochfeld in der hinteren Hälfte</li><li>Holz-Bar (ca. 50 cm) massiv Eiche zwischen Insel und Bank – das Holz läuft am küchenseitigen Bankende als Wange bis zum Boden um</li><li>Gepolsterte Sitzbank (1,2 m) mit hoher, gesteppter Polster-Rückenlehne auf Eichenpodest, beginnt am Ende des vorderen Fensters – zur Küche durch das umlaufende Holz geschlossen, nur von der Esstischseite zugänglich</li><li>Esstisch Massivholz (ca. 2,4 × 1,2 m, 6–8 Personen) frei im Raum, längs Richtung Küche, je 3 Stühle beidseitig, 85 cm Durchgang zur Insel</li><li>Sessel, Ledercouch, Couchtisch und Kommode raus</li><li>Boden: Eichen-Landhausdiele geölt, durchgehend</li><li>Glasvitrinenschrank rechts bleibt</li><li>Geräte: Backöfen in der Hochschrankzeile, LG-Kühlschrank schwarz rechts, schmaler Weinklimaschrank in der Schrägwand neben der Tür</li><li>Wand-Idee: schmaler, raumhoher Weinklimaschrank mit Glasfront bündig in der Schrägwand, Rahmen Räuchereiche</li><li>Fronten Schichtstoff hellgrau, Granit schwarz, Bar-Platte Räuchereiche</li><li>Bank-Polster Wollstoff bordeaux</li></ul></details>
@@ -501,14 +532,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r024"><h2>Kaminecke <small>Foto 024</small></h2><textarea class="raumtext" data-raum="024" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r024"><h2>Kaminecke <small>Foto 024</small></h2><textarea class="raumtext" data-raum="024" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="024_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/024_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/024.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Kalkputz hell <small>#024_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Terrakotta-Fliesen beim Ofen bleiben</li><li>Steinriemchen durch Kalkputz warmweiß ersetzen</li><li>Raumhohe Holzlege aus schwarzem Stahl statt Holzgestell</li><li>Deko weg, Eichenbank daneben</li><li>Ofen bleibt</li></ul></details>
@@ -521,12 +553,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="024_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/024_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/024.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Steinwand bleibt – gemütlich <small>#024_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Terrakotta-Fliesen + Steinwand bleiben</li><li>Rundes Holzregal aus schwarzem Metall statt Holzgestell</li><li>Lesesessel Cognac-Leder + Lammfell, Beistelltisch</li><li>Messing-Wandleuchte, Korb mit Decken</li><li>Truhe + Deko weg</li></ul></details>
@@ -537,14 +570,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r037"><h2>Küche <small>Foto 037</small></h2><textarea class="raumtext" data-raum="037" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r037"><h2>Küche <small>Foto 037</small></h2><textarea class="raumtext" data-raum="037" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="037_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/037_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/037.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Salbeigrün &amp; Eiche <small>#037_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neue Fronten: Salbeigrün matt im Shaker-Stil (Fronttausch, Korpus bleibt)</li><li>Griffe Messing gebürstet</li><li>Arbeitsplatte Eiche massiv geölt</li><li>Fliesenspiegel: weiße Zellige-Fliesen</li><li>Schwarze Deckenblende weiß streichen, offenes Regal Eiche</li><li>Offenes Fach unter Kochfeld mit Schubladenfront schließen</li></ul></details>
@@ -557,12 +591,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="037_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/037_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/037.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Schwarz matt &amp; Holz <small>#037_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Grifflose Fronten schwarz matt (Antifingerprint)</li><li>Arbeitsplatte Nussbaum</li><li>Rückwand großformatig Travertin-Optik</li><li>Schwebendes Nussbaum-Regal mit LED-Unterbauleuchte</li><li>Deckenblende warmweiß, offenes Fach schließen</li></ul></details>
@@ -575,12 +610,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="037_3">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/037_3.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/037.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Weiß &amp; Terrazzo <small>#037_3</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Fronten weiß hochglanz grifflos</li><li>Arbeitsplatte + Rückwand Terrazzo</li><li>Boden Terrazzo-Fliesen hell</li><li>Deckenblende weiß, Regal weiß schwebend</li></ul></details>
@@ -593,12 +629,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="037_4">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/037_4.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/037.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Navy Landhaus <small>#037_4</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Fronten Navyblau matt im Landhausstil, Muschelgriffe Messing</li><li>Arbeitsplatte Marmor(-Optik) weiß</li><li>Metro-Fliesen weiß</li><li>Regal Eiche rustikal, Deckenblende weiß</li></ul></details>
@@ -609,14 +646,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r012"><h2>Badezimmer – Dusche statt Wanne <small>Foto 012</small></h2><textarea class="raumtext" data-raum="012" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r012"><h2>Badezimmer – Dusche statt Wanne <small>Foto 012</small></h2><textarea class="raumtext" data-raum="012" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="012_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/012_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Hell &amp; natürlich <small>#012_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Blaue Wanne raus, bodengleiche Walk-in-Dusche an gleicher Stelle</li><li>Duschabtrennung als gemauerte, verflieste Trennwand – kein Glas</li><li>Regenbrause, Wandnische, Duschrinne; Boden läuft durch</li><li>Wand-WC an der Rückwand (statt Wäschekorb), Drückerplatte schwarz</li><li>Fliesen großformatig Steinoptik beige, Bordüre weg</li><li>Waschtisch Eiche schwebend, runder LED-Spiegel, Armaturen schwarz matt</li></ul></details>
@@ -629,12 +667,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="012_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/012_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Anthrazit &amp; Holz <small>#012_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wanne raus, Walk-in-Dusche mit verfliester Trennwand – kein Glas</li><li>Wand-WC an der Rückwand, Drückerplatte Messing</li><li>Fliesen großformatig Schieferoptik anthrazit</li><li>Waschtisch Nussbaum, Becken schwarz</li><li>Armaturen + Handtuchheizkörper Messing, LED in der Duschnische</li></ul></details>
@@ -647,12 +686,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="012_3">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/012_3.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Grün &amp; Weiß <small>#012_3</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wanne raus, Walk-in-Dusche mit verfliester Trennwand – kein Glas</li><li>Wand-WC an der Rückwand</li><li>Dusche + Trennwand: grüne Glanzfliesen stehend verlegt</li><li>Boden Terrazzo hellgrau, übrige Wände weiß</li><li>Waschtisch mit Rillenfront, Chrom-Armaturen</li></ul></details>
@@ -665,12 +705,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="012_4">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/012_4.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Mauer mit Nische – Naturstein hell <small>#012_4</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wanne raus; rechts vorne bodengleiche Dusche, rechts hinten Wand-WC</li><li>Gemauerte Spritzschutz-Wand quer zur rechten Wand an der Duschrinne (ca. 1,2 m) – WC dahinter, Dusche davor, kein Glas</li><li>Beleuchtete Nische in der Duschwand</li><li>Fliesen Travertin-Optik hell, Boden läuft in die Dusche durch</li><li>Waschtisch Eiche, runder LED-Spiegel, Armaturen schwarz</li></ul></details>
@@ -683,12 +724,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="012_5">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/012_5.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Fugenlos Mikrozement <small>#012_5</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wanne raus; Dusche vorne rechts, WC hinten rechts</li><li>Gemauerte Spritzschutz-Wand quer zur rechten Wand an der Duschrinne (ca. 1,2 m) – WC dahinter, Dusche davor, kein Glas</li><li>Alles fugenlos in Mikrozement warmgrau (Wände, Mauer, Boden)</li><li>Indirektes LED-Licht entlang der Schräge</li></ul></details>
@@ -701,12 +743,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="012_6">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/012_6.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Holzoptik &amp; Weiß <small>#012_6</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wanne raus; Dusche vorne rechts, WC hinten rechts</li><li>Gemauerte Spritzschutz-Wand quer zur rechten Wand an der Duschrinne (ca. 1,2 m) – WC dahinter, Dusche davor, kein Glas</li><li>Dusche und Mauer mit kleinen weißen Mattfliesen</li><li>Boden Holzoptik-Fliesen Eiche, auch in der Dusche</li><li>Waschtisch weiß mit Eichenplatte</li><li>Armaturen + Drückerplatte Messing</li></ul></details>
@@ -717,14 +760,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r014"><h2>Badezimmer (Mosaikwand) – Dusche statt Wanne <small>Foto 014</small></h2><textarea class="raumtext" data-raum="014" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r014"><h2>Badezimmer (Mosaikwand) – Dusche statt Wanne <small>Foto 014</small></h2><textarea class="raumtext" data-raum="014" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="014_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/014_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/014.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Greige ruhig <small>#014_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wanne raus, bodengleiche Walk-in-Dusche dahinter</li><li>Mosaik-Trennwand bleibt als Mauer, neu verfliest greige – kein Glas</li><li>Wand-WC bleibt, Drückerplatte schwarz</li><li>Wand + Boden durchgehend großformatig greige</li><li>Wandnische mit Eichenboard</li></ul></details>
@@ -737,12 +781,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="014_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/014_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/014.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Terrakotta warm <small>#014_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wanne raus, Walk-in-Dusche</li><li>Trennwand + Dusche Zellige in Terrakotta – kein Glas</li><li>Boden Terrakotta-Sechseck, Wände warmweiß</li><li>WC bleibt, Messing-Drückerplatte + Armaturen</li></ul></details>
@@ -755,12 +800,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="014_3">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/014_3.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/014.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Weiß &amp; Eiche <small>#014_3</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wanne raus, Walk-in-Dusche</li><li>Trennwand mit kleinen weißen Mattfliesen – kein Glas</li><li>Boden Holzoptik-Fliesen Eiche, auch in der Dusche</li><li>WC bleibt, alles hell und freundlich</li></ul></details>
@@ -771,14 +817,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r026"><h2>Gäste-WC <small>Foto 026</small></h2><textarea class="raumtext" data-raum="026" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r026"><h2>Gäste-WC <small>Foto 026</small></h2><textarea class="raumtext" data-raum="026" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="026_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/026_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/026.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Mutige Tapete <small>#026_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Obere Wandhälfte: Dschungel-Tapete dunkelgrün</li><li>Unten: Fliesen dunkelgrün stehend statt weiß + Bordüre</li><li>Kleiner Waschtisch Eiche + Messing-Becken, runder Spiegel</li><li>Wand-WC mit Messing-Drückerplatte</li></ul></details>
@@ -791,12 +838,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="026_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/026_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/026.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Clean &amp; hell <small>#026_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wände Mikrozement weiß (über alte Fliesen)</li><li>Waschtisch Eiche schwebend, Spiegelschrank mit Licht</li><li>Spülrandloses Wand-WC, Armaturen schwarz</li><li>Indirektes LED-Licht</li></ul></details>
@@ -807,14 +855,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r015"><h2>Schlafzimmer – Einbauschrank <small>Foto 015</small></h2><textarea class="raumtext" data-raum="015" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r015"><h2>Schlafzimmer – Einbauschrank <small>Foto 015</small></h2><textarea class="raumtext" data-raum="015" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="015_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Weiß matt · Spiegel klar <small>#015_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas klar (silber)</li><li>Übrige Fronten: Weiß matt, grifflos (Push-to-open)</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -827,12 +876,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="015_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Weiß matt · Spiegel getönt <small>#015_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas abgedunkelt (Grau-/Rauchspiegel)</li><li>Übrige Fronten: Weiß matt, grifflos (Push-to-open)</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -845,12 +895,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="015_3">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_3.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Salbeigrün · Spiegel klar <small>#015_3</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas klar (silber)</li><li>Übrige Fronten: Salbeigrün matt, Messing-Stangengriffe</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -863,12 +914,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="015_4">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_4.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Salbeigrün · Spiegel getönt <small>#015_4</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas abgedunkelt (Grau-/Rauchspiegel)</li><li>Übrige Fronten: Salbeigrün matt, Messing-Stangengriffe</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -881,12 +933,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="015_5">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_5.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Sand / Greige · Spiegel klar <small>#015_5</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas klar (silber)</li><li>Übrige Fronten: Sand/Greige (Kaschmir) matt, schwarze Griffe</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -899,12 +952,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="015_6">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_6.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Sand / Greige · Spiegel getönt <small>#015_6</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas abgedunkelt (Grau-/Rauchspiegel)</li><li>Übrige Fronten: Sand/Greige (Kaschmir) matt, schwarze Griffe</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -917,12 +971,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="015_7">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_7.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Anthrazit · Spiegel klar <small>#015_7</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas klar (silber)</li><li>Übrige Fronten: Anthrazit matt, grifflos</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -935,12 +990,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="015_8">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_8.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Anthrazit · Spiegel getönt <small>#015_8</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas abgedunkelt (Grau-/Rauchspiegel)</li><li>Übrige Fronten: Anthrazit matt, grifflos</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -953,12 +1009,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="015_9">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_9.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Taubenblau · Spiegel klar <small>#015_9</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas klar (silber)</li><li>Übrige Fronten: Taubenblau matt, Messinggriffe</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -971,12 +1028,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="015_10">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/015_10.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Taubenblau · Spiegel getönt <small>#015_10</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Neuer Einbauschrank, 5 Türen in einem Stück vom Boden bis zur Decke, der Schräge folgend (keine Oberschränke)</li><li>3. und 4. Tür von links: raumhohes Spiegelglas abgedunkelt (Grau-/Rauchspiegel)</li><li>Übrige Fronten: Taubenblau matt, Messinggriffe</li><li>Korkboden raus, Eichen-Landhausdiele natur geölt</li></ul></details>
@@ -987,14 +1045,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r013"><h2>Schlafzimmer – Bettwand <small>Foto 013</small></h2><textarea class="raumtext" data-raum="013" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r013"><h2>Schlafzimmer – Bettwand <small>Foto 013</small></h2><textarea class="raumtext" data-raum="013" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="013_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/013_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/013.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Hotel-Chic <small>#013_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Bettwand + Ziegelsäule in Navyblau</li><li>Gepolstertes Kopfteil Samt raumhoch</li><li>Wandtattoo entfernen</li><li>Hängeleuchten Messing statt Nachttischlampen</li><li>Korkboden raus, Eichen-Landhausdiele natur</li></ul></details>
@@ -1007,12 +1066,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="013_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/013_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/013.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Boho natürlich <small>#013_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wandtattoo weg, Wände Limewash sandbeige</li><li>Rattan-Kopfteil, Leinen-Bettwäsche Terrakotta/creme</li><li>Juteteppich, Rattanleuchte, Makramee</li><li>Pflanzen + Pampasgras</li><li>Korkboden raus, Eichen-Landhausdiele natur</li></ul></details>
@@ -1023,14 +1083,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r016"><h2>Galerie / Homeoffice <small>Foto 016</small></h2><textarea class="raumtext" data-raum="016" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r016"><h2>Galerie / Homeoffice <small>Foto 016</small></h2><textarea class="raumtext" data-raum="016" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="016_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/016_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/016.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Homeoffice Eiche <small>#016_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Einbau-Schreibtisch + Regal um das Fenster in Eiche</li><li>Korkboden → Eichendiele</li><li>Steinwand weiß streichen</li><li>Raffrollo Leinen, Kabelmanagement</li><li>Spindeltreppe: schwarzes Geländer</li></ul></details>
@@ -1043,12 +1104,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="016_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/016_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/016.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Gaming / Kreativ dunkel <small>#016_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wände anthrazit-blau, Akustik-Filzpaneele dunkelgrün</li><li>Schreibtisch schwarz + Monitorarm</li><li>Indirekte LED-Beleuchtung</li><li>Teppichfliesen dunkelgrau statt Kork</li></ul></details>
@@ -1059,14 +1121,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r042"><h2>Kinder-/Jugendzimmer <small>Foto 042</small></h2><textarea class="raumtext" data-raum="042" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r042"><h2>Kinder-/Jugendzimmer <small>Foto 042</small></h2><textarea class="raumtext" data-raum="042" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="042_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/042_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/042.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Jugendzimmer modern <small>#042_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wand halbhoch in Altrosa (gerade Kante)</li><li>Große Pinnwand statt vieler Einzelbilder</li><li>Polsterbett mit Stauraum hellgrau</li><li>Boden Laminat Eiche hell statt Kork</li><li>Lichterkette, runder Hochflor-Teppich</li></ul></details>
@@ -1079,12 +1142,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="042_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/042_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/042.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Kuschelnische Dachschräge <small>#042_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Bettnische unter der Schräge mit weißem Holzrahmen</li><li>Schräge hellblau mit Sternen-Schablone</li><li>Baldachin, Leselicht, viele Kissen</li><li>Holzboden hell statt Kork</li></ul></details>
@@ -1097,12 +1161,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="042_3">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/042_3.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/042.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Skandi Pastell <small>#042_3</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Dachschräge in Pastellmint</li><li>Bett Birke mit Schubladen</li><li>Lochwand-Organizer statt Einzelbilder</li><li>Birkenboden statt Kork, Papierlampe</li></ul></details>
@@ -1113,14 +1178,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r019"><h2>Dachgalerie <small>Foto 019</small></h2><textarea class="raumtext" data-raum="019" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r019"><h2>Dachgalerie <small>Foto 019</small></h2><textarea class="raumtext" data-raum="019" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="019_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/019_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/019.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Lese- &amp; Gästegalerie <small>#019_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Kiefer-Einbau (Bett, Kniestock) weiß lackieren</li><li>Bett als Daybed mit Kissen nutzen</li><li>Einbauregale in der Abseite</li><li>Eichendiele statt Kork, Rattanleuchte</li></ul></details>
@@ -1133,12 +1199,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="019_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/019_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/019.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Spielgalerie <small>#019_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Einbaubank mit Aufbewahrungsboxen</li><li>Leseecke mit Tipi-Baldachin</li><li>Teppichboden weich statt Kork</li><li>Sicherheitsnetz am Geländer, Wolken-Wandleuchten</li></ul></details>
@@ -1149,14 +1216,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r045"><h2>Kellerraum <small>Foto 045</small></h2><textarea class="raumtext" data-raum="045" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r045"><h2>Kellerraum <small>Foto 045</small></h2><textarea class="raumtext" data-raum="045" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="045_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/045_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/045.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Heimkino <small>#045_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wände + Decke matt anthrazit, Rohre schwarz streichen</li><li>Leinwand + Beamer, Akustikpaneele</li><li>Großes Modulsofa, dicker Teppich</li><li>LED-Band indirekt, Kleiderständer + Krempel raus</li></ul></details>
@@ -1169,12 +1237,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="045_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/045_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/045.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Fitnessraum <small>#045_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Gummi-Bodenmatten schwarz</li><li>Große Spiegelwand</li><li>Rack, Rudergerät, Hantelablage</li><li>LED-Panels hell, Rohre weiß streichen</li></ul></details>
@@ -1187,12 +1256,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="045_3">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/045_3.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/045.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Gästezimmer <small>#045_3</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Rohre mit Gipskarton verkleiden</li><li>Vinylboden Eiche hell</li><li>Doppelbett mit Eichen-Kopfteil</li><li>Geschlossener Schrank statt offener Kleiderstange</li></ul></details>
@@ -1203,14 +1273,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r003"><h2>Saunabereich <small>Foto 003</small></h2><textarea class="raumtext" data-raum="003" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r003"><h2>Saunabereich <small>Foto 003</small></h2><textarea class="raumtext" data-raum="003" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="003_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/003_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/003.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Wellness-Spa <small>#003_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wände warmes Dunkelgrau + hinterleuchtete Steinpaneel-Wand</li><li>Boden große Feinsteinzeugplatten</li><li>Ruheliege Teak, Handtuchregal Eiche</li><li>Kalt-Dusche/Schwallbrause</li><li>Indirektes, dimmbares Licht; Poster + Krempel raus</li></ul></details>
@@ -1223,12 +1294,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="003_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/003_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/003.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Skandi-Sauna hell <small>#003_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Wände weiß, Deckenrohre verkleiden</li><li>Fliesen Steinoptik hellgrau</li><li>Holzbank mit Lammfellen, Handtuchregal</li><li>Warme Wandleuchten, Ordnung schaffen</li></ul></details>
@@ -1239,14 +1311,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r008"><h2>Vorraum / Flur <small>Foto 008</small></h2><textarea class="raumtext" data-raum="008" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r008"><h2>Vorraum / Flur <small>Foto 008</small></h2><textarea class="raumtext" data-raum="008" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="008_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/008_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/008.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Warmer Eingang <small>#008_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Fliesen → Fischgrät Eiche (oder Fischgrät-Vinyl)</li><li>Türdrücker schwarz matt</li><li>Wände Greige</li><li>Konsole + runder Spiegel, Läufer</li></ul></details>
@@ -1259,12 +1332,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="008_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/008_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/008.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Kontrast schwarz-weiß <small>#008_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Boden Schachbrett schwarz/weiß</li><li>Türblätter dunkelgrün lackieren, Messinggriffe</li><li>Messing-Wandleuchten, Bildergalerie</li></ul></details>
@@ -1275,14 +1349,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r036"><h2>Esszimmer / Fensterplatz <small>Foto 036</small></h2><textarea class="raumtext" data-raum="036" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r036"><h2>Esszimmer / Fensterplatz <small>Foto 036</small></h2><textarea class="raumtext" data-raum="036" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="036_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/036_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/036.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Gemütliche Essecke <small>#036_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Einbau-Sitzbank unterm Fenster, Samtpolster olivgrün</li><li>Runder Tisch Eiche, Schalenstühle weiß</li><li>Kiefernkommode weiß lackieren + Messingknöpfe</li><li>Wände creme, Leinenvorhänge</li></ul></details>
@@ -1295,12 +1370,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="036_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/036_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/036.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Bibliothek <small>#036_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Raumhohes Bücherregal dunkelgrün (Einbau)</li><li>Lesesessel Leder + Stehleuchte</li><li>Kommode weg, Perserteppich, Wandleuchten</li></ul></details>
@@ -1311,14 +1387,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r034"><h2>Garten – Hütte &amp; Mauer <small>Foto 034</small></h2><textarea class="raumtext" data-raum="034" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r034"><h2>Garten – Hütte &amp; Mauer <small>Foto 034</small></h2><textarea class="raumtext" data-raum="034" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="034_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/034_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/034.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Grüne Mauer &amp; Lounge <small>#034_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Betonmauer mit Zedernholz-Lamellen + Kletterjasmin verkleiden</li><li>Gartenhütte anthrazit streichen, begrüntes Dach</li><li>Neue großformatige Terrassenplatten</li><li>Outdoor-Lounge + Feuerschale</li><li>Cortenstahl-Hochbeete mit Gräsern und Lavendel</li></ul></details>
@@ -1331,12 +1408,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="034_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/034_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/034.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Mediterran <small>#034_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Betonmauer verputzen + warmweiß streichen</li><li>Pergola mit Wein über dem Sitzplatz</li><li>Terrakotta-Platten, Kiesbeet mit Lavendel/Rosmarin</li><li>Olivenbäume in Terrakottatöpfen, Hütte salbeigrün</li></ul></details>
@@ -1347,14 +1425,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r038"><h2>Terrasse <small>Foto 038</small></h2><textarea class="raumtext" data-raum="038" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r038"><h2>Terrasse <small>Foto 038</small></h2><textarea class="raumtext" data-raum="038" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="038_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/038_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/038.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Outdoor-Wohnzimmer <small>#038_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Holzdeck Thermo-Esche statt Betonplatten</li><li>Lounge-Ecke + Teak-Esstisch</li><li>Sonnensegel</li><li>Grill weiß verputzen</li><li>Pflanzkübel mit Gräsern, Lichterketten</li></ul></details>
@@ -1367,12 +1446,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="038_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/038_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/038.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Modern minimal <small>#038_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Feinsteinzeug-Platten anthrazit 60x120</li><li>Lamellen-Pergola Alu schwarz</li><li>Outdoor-Küche statt gemauertem Grill</li><li>Alu-Sitzgruppe, Oliven in Betonkübeln, Bodenspots</li></ul></details>
@@ -1383,14 +1463,15 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section><section id="r033"><h2>Garten – Rasenfläche <small>Foto 033</small></h2><textarea class="raumtext" data-raum="033" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section><section id="r033"><h2>Garten – Rasenfläche <small>Foto 033</small></h2><textarea class="raumtext" data-raum="033" rows="2" placeholder="Allgemeine Wünsche für diesen Raum …"></textarea><div class="grid">
       <article class="var" data-id="033_1">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/033_1.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/033.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Naturgarten <small>#033_1</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Tiefes Staudenbeet vor der Mauer (Hortensien, Gräser, Rosen)</li><li>Mauer begrünen (Efeu, Clematis)</li><li>Geschwungener Kiesweg, Holzbank</li><li>Wäschespinne weg (Steckhülse), Grill verputzen</li></ul></details>
@@ -1403,12 +1484,13 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
         </div>
       </article>
       <article class="var" data-id="033_2">
-        <div class="vgl" style="--pos:50%">
+        <div class="vgl" style="--pos:0%">
           <img src="img/nachher/033_2.jpg" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/033.jpg" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
           <div class="griff"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher">
+          <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
+          <button type="button" class="umsch">Vorher ⇄</button>
         </div>
         <div class="txt"><h3>Spiel &amp; Grill <small>#033_2</small></h3>
           <details><summary>Maßnahmen</summary><ul><li>Spielturm mit Rutsche + Sandkiste</li><li>Feuerstelle mit Holzbänken</li><li>Mauer in Grün streichen</li><li>Wäschespinne entfernen</li></ul></details>
@@ -1419,7 +1501,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
             <textarea rows="2" placeholder="Eigene Änderung / Idee zu diesem Bild …"></textarea>
           </div>
         </div>
-      </article></div></section>
+      </article></div><details class="archiv versteckt"><summary>Archiv – negativ bewertet (<span class="n">0</span>)</summary><div class="grid"></div></details></section>
 <div class="leiste"><div class="in">
   <span class="zahl" id="zahl">Noch kein Feedback</span>
   <button type="button" id="zuruck">Zurücksetzen</button>
@@ -1435,17 +1517,25 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
 </dialog>
 <script>
 const DATEN={"020_1": {"raum": "Wohnzimmer", "stil": "Skandi hell & ruhig"}, "020_2": {"raum": "Wohnzimmer", "stil": "Modern Alpin"}, "020_3": {"raum": "Wohnzimmer", "stil": "Japandi"}, "020_4": {"raum": "Wohnzimmer", "stil": "Mid-Century warm"}, "022_1": {"raum": "Wohn-/Essbereich mit Stiege", "stil": "Offen & modern"}, "022_2": {"raum": "Wohn-/Essbereich mit Stiege", "stil": "Landhaus modern"}, "022_3": {"raum": "Wohn-/Essbereich mit Stiege", "stil": "Industrial Loft"}, "022b_1": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Hellgrau & Eiche – ruhig und zeitlos"}, "022b_2": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Hellgrau mit Eichen-Insel"}, "022b_3": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Kieselgrau & Nussbaum"}, "022b_4": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Hellgrau mit Eichen-Rahmen"}, "022b_5": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Greige & Altholz"}, "022b_6": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Wand-Idee: Schrägwand mit Eichenlamellen"}, "022b_7": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Wand-Idee: Eichen-Unterzug an der alten Wandlinie"}, "022b_8": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Wand-Idee: Hochschrankwand mit verdeckter Tür"}, "022b_9": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Hellgrau & Fichte – alpin"}, "022b_10": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Hellgrau & Schwarz"}, "022b_11": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Hellgrau & Messing"}, "022b_12": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Hellgrau & Eichen-Lamellendecke"}, "022b_13": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Alternative: Eiche & Schwarz"}, "022b_14": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Alternative: Japandi – Esche & geflammtes Holz"}, "022b_15": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Alternative: Flaschengrün & Eiche"}, "022b_16": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Wand-Idee: Schrägwand mit Rundbogen-Tür"}, "022b_17": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Wand-Idee: Stahl-Glas-Tür in der Schrägwand"}, "022b_18": {"raum": "Offene Küche mit Hochinsel, Holz-Bar & Sitzbank (Plan v3)", "stil": "Wand-Idee: Weinklimaschrank in der Schrägwand"}, "024_1": {"raum": "Kaminecke", "stil": "Kalkputz hell"}, "024_2": {"raum": "Kaminecke", "stil": "Steinwand bleibt – gemütlich"}, "037_1": {"raum": "Küche", "stil": "Salbeigrün & Eiche"}, "037_2": {"raum": "Küche", "stil": "Schwarz matt & Holz"}, "037_3": {"raum": "Küche", "stil": "Weiß & Terrazzo"}, "037_4": {"raum": "Küche", "stil": "Navy Landhaus"}, "012_1": {"raum": "Badezimmer – Dusche statt Wanne", "stil": "Hell & natürlich"}, "012_2": {"raum": "Badezimmer – Dusche statt Wanne", "stil": "Anthrazit & Holz"}, "012_3": {"raum": "Badezimmer – Dusche statt Wanne", "stil": "Grün & Weiß"}, "012_4": {"raum": "Badezimmer – Dusche statt Wanne", "stil": "Mauer mit Nische – Naturstein hell"}, "012_5": {"raum": "Badezimmer – Dusche statt Wanne", "stil": "Fugenlos Mikrozement"}, "012_6": {"raum": "Badezimmer – Dusche statt Wanne", "stil": "Holzoptik & Weiß"}, "014_1": {"raum": "Badezimmer (Mosaikwand) – Dusche statt Wanne", "stil": "Greige ruhig"}, "014_2": {"raum": "Badezimmer (Mosaikwand) – Dusche statt Wanne", "stil": "Terrakotta warm"}, "014_3": {"raum": "Badezimmer (Mosaikwand) – Dusche statt Wanne", "stil": "Weiß & Eiche"}, "026_1": {"raum": "Gäste-WC", "stil": "Mutige Tapete"}, "026_2": {"raum": "Gäste-WC", "stil": "Clean & hell"}, "015_1": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Weiß matt · Spiegel klar"}, "015_2": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Weiß matt · Spiegel getönt"}, "015_3": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Salbeigrün · Spiegel klar"}, "015_4": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Salbeigrün · Spiegel getönt"}, "015_5": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Sand / Greige · Spiegel klar"}, "015_6": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Sand / Greige · Spiegel getönt"}, "015_7": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Anthrazit · Spiegel klar"}, "015_8": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Anthrazit · Spiegel getönt"}, "015_9": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Taubenblau · Spiegel klar"}, "015_10": {"raum": "Schlafzimmer – Einbauschrank", "stil": "Taubenblau · Spiegel getönt"}, "013_1": {"raum": "Schlafzimmer – Bettwand", "stil": "Hotel-Chic"}, "013_2": {"raum": "Schlafzimmer – Bettwand", "stil": "Boho natürlich"}, "016_1": {"raum": "Galerie / Homeoffice", "stil": "Homeoffice Eiche"}, "016_2": {"raum": "Galerie / Homeoffice", "stil": "Gaming / Kreativ dunkel"}, "042_1": {"raum": "Kinder-/Jugendzimmer", "stil": "Jugendzimmer modern"}, "042_2": {"raum": "Kinder-/Jugendzimmer", "stil": "Kuschelnische Dachschräge"}, "042_3": {"raum": "Kinder-/Jugendzimmer", "stil": "Skandi Pastell"}, "019_1": {"raum": "Dachgalerie", "stil": "Lese- & Gästegalerie"}, "019_2": {"raum": "Dachgalerie", "stil": "Spielgalerie"}, "045_1": {"raum": "Kellerraum", "stil": "Heimkino"}, "045_2": {"raum": "Kellerraum", "stil": "Fitnessraum"}, "045_3": {"raum": "Kellerraum", "stil": "Gästezimmer"}, "003_1": {"raum": "Saunabereich", "stil": "Wellness-Spa"}, "003_2": {"raum": "Saunabereich", "stil": "Skandi-Sauna hell"}, "008_1": {"raum": "Vorraum / Flur", "stil": "Warmer Eingang"}, "008_2": {"raum": "Vorraum / Flur", "stil": "Kontrast schwarz-weiß"}, "036_1": {"raum": "Esszimmer / Fensterplatz", "stil": "Gemütliche Essecke"}, "036_2": {"raum": "Esszimmer / Fensterplatz", "stil": "Bibliothek"}, "034_1": {"raum": "Garten – Hütte & Mauer", "stil": "Grüne Mauer & Lounge"}, "034_2": {"raum": "Garten – Hütte & Mauer", "stil": "Mediterran"}, "038_1": {"raum": "Terrasse", "stil": "Outdoor-Wohnzimmer"}, "038_2": {"raum": "Terrasse", "stil": "Modern minimal"}, "033_1": {"raum": "Garten – Rasenfläche", "stil": "Naturgarten"}, "033_2": {"raum": "Garten – Rasenfläche", "stil": "Spiel & Grill"}}, REPO="MonacoDansn/haus-design", KEY="haus-feedback-v1";
+let FERN={};   /* id -> letzte Bewertung aus gesendeten Feedback-Issues */
 let st={karten:{},raum:{},allgemein:""};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const speichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){};zaehlen()};
 const k=id=>st.karten[id]||(st.karten[id]={v:null,chips:[],text:""});
-document.querySelectorAll('.vgl input').forEach(r=>r.addEventListener('input',()=>r.parentElement.style.setProperty('--pos',r.value+'%')));
+const setzen=(v,pos,anim)=>{v.classList.toggle('anim',!!anim);v.style.setProperty('--pos',pos+'%');v.querySelector('input').value=pos;
+  v.querySelector('.umsch').textContent=pos>50?'Nachher ⇄':'Vorher ⇄'};
+document.querySelectorAll('.vgl').forEach(v=>{setzen(v,0);
+  v.querySelector('input').addEventListener('input',e=>setzen(v,e.target.value));
+  v.querySelector('.umsch').onclick=e=>{e.stopPropagation();setzen(v,+v.querySelector('input').value>50?0:100,true)}});
+let alleVorher=false;
+document.getElementById('alleum').onclick=()=>{alleVorher=!alleVorher;document.querySelectorAll('.vgl').forEach(v=>setzen(v,alleVorher?100:0,true));
+  document.getElementById('alleum').textContent=alleVorher?'Alle: Nachher zeigen':'Alle: Vorher zeigen'};
 function zeichnen(a){const s=st.karten[a.dataset.id]||{};a.classList.toggle('ja',s.v==='ja');a.classList.toggle('nein',s.v==='nein');
   a.querySelectorAll('.chip').forEach(c=>c.classList.toggle('an',(s.chips||[]).includes(c.dataset.v)));
   const t=a.querySelector('textarea');if(document.activeElement!==t)t.value=s.text||""}
 document.querySelectorAll('.var').forEach(a=>{const id=a.dataset.id;
-  a.querySelector('.ja').onclick=()=>{const s=k(id);s.v=s.v==='ja'?null:'ja';zeichnen(a);speichern();filtern()};
-  a.querySelector('.nein').onclick=()=>{const s=k(id);s.v=s.v==='nein'?null:'nein';zeichnen(a);speichern();filtern()};
+  a.querySelector('.ja').onclick=()=>{const s=k(id);s.v=s.v==='ja'?null:'ja';zeichnen(a);speichern();ordnen()};
+  a.querySelector('.nein').onclick=()=>{const s=k(id);s.v=s.v==='nein'?null:'nein';zeichnen(a);speichern();ordnen()};
   a.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const s=k(id),i=s.chips.indexOf(c.dataset.v);i<0?s.chips.push(c.dataset.v):s.chips.splice(i,1);zeichnen(a);speichern()});
   a.querySelector('textarea').oninput=e=>{k(id).text=e.target.value;speichern()};zeichnen(a)});
 document.querySelectorAll('.raumtext').forEach(t=>{t.value=st.raum[t.dataset.raum]||"";t.oninput=()=>{st.raum[t.dataset.raum]=t.value;speichern()}});
@@ -1454,7 +1544,18 @@ let filter="alle";
 function filtern(){document.querySelectorAll('.var').forEach(a=>{const v=(st.karten[a.dataset.id]||{}).v;
   a.classList.toggle('versteckt',filter==='ja'?v!=='ja':filter==='nein'?v!=='nein':filter==='offen'?!!v:false)});
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('versteckt',!s.querySelector('.var:not(.versteckt)')))}
-document.querySelectorAll('.filter button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('an',x===b));filtern()});
+document.querySelectorAll('.filter button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.filter button[data-f]').forEach(x=>x.classList.toggle('an',x===b));filtern()});
+document.querySelectorAll('.var').forEach((a,i)=>a.dataset.idx=i);
+const bewertung=id=>{const s=st.karten[id];return s&&s.v?s.v:FERN[id]||null};
+function ordnen(){document.querySelectorAll('section').forEach(sec=>{const haupt=sec.querySelector('.grid'),arch=sec.querySelector('.archiv');if(!arch)return;
+  const ag=arch.querySelector('.grid'),alle=[...sec.querySelectorAll('.var')].sort((x,y)=>x.dataset.idx-y.dataset.idx);
+  alle.forEach(a=>{const ziel=bewertung(a.dataset.id)==='nein'?ag:haupt;ziel.appendChild(a);if(!(st.karten[a.dataset.id]||{}).v)a.classList.toggle('nein',ziel===ag)});
+  const n=ag.children.length;arch.querySelector('.n').textContent=n;arch.classList.toggle('versteckt',!n)});filtern()}
+async function fernLaden(){try{const r=await fetch(`https://api.github.com/repos/${REPO}/issues?labels=feedback&state=all&per_page=100&sort=created&direction=asc`);
+  if(!r.ok)return;const liste=await r.json(),neu={};
+  for(const is of liste){const m=(is.body||"").match(/```json\s*([\s\S]*?)```/);if(!m)continue;
+    try{const d=JSON.parse(m[1]);for(const[id,s]of Object.entries(d.karten||{}))if(s&&s.v)neu[id]=s.v}catch(e){}}
+  FERN=Object.assign({},FERN,neu);ordnen()}catch(e){}}
 const voll=s=>s&&(s.v||(s.chips&&s.chips.length)||(s.text&&s.text.trim()));
 function zaehlen(){const n=Object.values(st.karten).filter(voll).length,r=Object.values(st.raum).filter(t=>t.trim()).length;
   document.getElementById('zahl').textContent=n||r?`${n} Bilder mit Feedback${r?`, ${r} Raum-Notizen`:""}`:"Noch kein Feedback"}
@@ -1480,6 +1581,6 @@ document.getElementById('senden').onclick=async()=>{const t=text(),jetzt=new Dat
   window.open(`https://github.com/${REPO}/issues/new?labels=feedback&title=${encodeURIComponent(titel)}&body=${encodeURIComponent(body)}`,'_blank');
   st.gesendet=jetzt.toISOString();speichern();dlg.close()};
 document.getElementById('zuruck').onclick=()=>{if(confirm("Alle Bewertungen und Texte auf diesem Gerät löschen?")){st={karten:{},raum:{},allgemein:""};speichern();location.reload()}};
-zaehlen();
+zaehlen();ordnen();fernLaden();
 </script>
 </body></html>
