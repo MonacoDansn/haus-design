@@ -1,6 +1,7 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>Umgestaltung Haus</title>
 <style>
 :root{--bg:#f6f3ee;--fg:#2a2622;--mut:#7a7168;--card:#fff;--acc:#8a6a45;--ja:#2f7d4a;--nein:#b3402f;--line:#8883}
@@ -20,8 +21,10 @@ section{max-width:1300px;margin:auto;padding:24px 16px} h2{margin:.2em 0 .4em} h
 .vgl{position:relative;user-select:none;aspect-ratio:3/4;background:#8882} .vgl>img{display:block;width:100%;height:100%;object-fit:cover}
 .vor{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)} .vor img{width:100%;height:100%;object-fit:cover}
 .griff{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;box-shadow:0 0 4px #0008;pointer-events:none}
-.griff::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#333;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;box-shadow:0 0 6px #0006}
-.vgl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.griff::after{content:"⇆";position:absolute;top:calc(100% - 24px);left:50%;transform:translate(-50%,-50%);background:#fff;color:#333;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;box-shadow:0 0 6px #0006}
+.spur{position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,#0008);pointer-events:none}
+.spur::before{content:"";position:absolute;left:14px;right:14px;top:50%;height:4px;border-radius:2px;background:#fff9}
+.vgl input{position:absolute;left:0;right:0;bottom:0;width:100%;height:48px;opacity:0;cursor:ew-resize;margin:0;touch-action:none;z-index:2}
 .tag{position:absolute;top:8px;background:#000a;color:#fff;font-size:.75rem;padding:2px 8px;border-radius:4px} .l{left:8px} .r{right:8px}
 .txt{padding:12px 16px 16px} .txt h3{margin:0 0 6px;color:var(--acc)} .txt h3 small{color:var(--mut);font-weight:400;font-size:.75rem}
 details summary{cursor:pointer;color:var(--mut);font-size:.9rem} ul{margin:4px 0 0;padding-left:18px} li{margin:2px 0;font-size:.92rem}
@@ -42,7 +45,7 @@ dialog::backdrop{background:#0007} dialog h3{margin-top:0} dialog .knoepfe{displ
 dialog button{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;cursor:pointer}
 dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 .hinweis{color:var(--mut);font-size:.85rem}
-.umsch{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;border:none;border-radius:99px;background:#000b;color:#fff;font:inherit;font-size:.85rem;padding:6px 14px;cursor:pointer}
+.umsch{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:3;border:none;border-radius:99px;background:#000b;color:#fff;font:inherit;font-size:.85rem;padding:6px 14px;cursor:pointer}
 .vgl.anim .vor{transition:clip-path .25s} .vgl.anim .griff{transition:left .25s}
 .archiv{margin-top:18px;border-top:1px dashed var(--line);padding-top:8px} .archiv summary{font-size:1rem}
 .archiv .var{opacity:.8}
@@ -50,7 +53,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
 .versteckt{display:none!important}
 </style></head><body>
 <header><h1>Umgestaltung – Designvorschläge</h1>
-<p>Die Bilder zeigen den Vorschlag (Nachher). Mit <b>Vorher ⇄</b> im Bild schnell umschalten, oder den Regler ziehen. Mit 👎 bewertete Bilder wandern ins Archiv am Ende des Raums. Bewerte mit 👍/👎, tippe Vorschläge an oder schreib eigene Ideen – unten auf <b>Feedback senden</b>. KI-Visualisierungen, Maße und Materialien sind Richtwerte.</p></header>
+<p>Die Bilder zeigen den Vorschlag (Nachher). Mit <b>Vorher ⇄</b> oben im Bild schnell umschalten, oder den Regler am unteren Bildrand ziehen. Mit 👎 bewertete Bilder wandern ins Archiv am Ende des Raums. Bewerte mit 👍/👎, tippe Vorschläge an oder schreib eigene Ideen – unten auf <b>Feedback senden</b>. KI-Visualisierungen, Maße und Materialien sind Richtwerte.</p></header>
 <nav><a href="#r020">Wohnzimmer</a><a href="#r022">Wohn-/Essbereich mit Stiege</a><a href="#r022b">Offene Küche mit Hochinsel, Eichen-Theke &amp; Sitzbank</a><a href="#r024">Kaminecke</a><a href="#r037">Küche</a><a href="#r012">Badezimmer – Dusche statt Wanne</a><a href="#r014">Badezimmer (Mosaikwand) – Dusche statt Wanne</a><a href="#r026">Gäste-WC</a><a href="#r015">Schlafzimmer – Einbauschrank</a><a href="#r013">Schlafzimmer – Bettwand</a><a href="#r016">Galerie / Homeoffice</a><a href="#r042">Kinder-/Jugendzimmer</a><a href="#r019">Dachgalerie</a><a href="#r045">Kellerraum</a><a href="#r003">Saunabereich</a><a href="#r008">Vorraum / Flur</a><a href="#r036">Esszimmer / Fensterplatz</a><a href="#r034">Garten – Hütte &amp; Mauer</a><a href="#r038">Terrasse</a><a href="#r033">Garten – Rasenfläche</a></nav>
 <div class="filter" role="group" aria-label="Filter">
   <button type="button" data-f="alle" class="an">Alle</button><button type="button" data-f="ja">👍 Gefällt</button>
@@ -63,7 +66,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/020_1.jpg?v=850d597d" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/020.jpg?v=c3659a2b" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -82,7 +85,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/020_2.jpg?v=a5900302" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/020.jpg?v=c3659a2b" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -101,7 +104,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/020_3.jpg?v=3fa38b3a" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/020.jpg?v=c3659a2b" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -120,7 +123,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/020_4.jpg?v=952e4e83" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/020.jpg?v=c3659a2b" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -139,7 +142,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/022_1.jpg?v=4b9d9581" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022.jpg?v=416f3379" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -158,7 +161,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/022_2.jpg?v=1f2d095e" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022.jpg?v=416f3379" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -177,7 +180,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/022_3.jpg?v=7d651a15" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022.jpg?v=416f3379" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -196,7 +199,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/022b_1.jpg?v=26f8e29e" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg?v=b7b307cd" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_1_detail.jpg?v=d7a006d4" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_1_detail.jpg?v=d7a006d4" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
@@ -215,7 +218,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/022b_2.jpg?v=59559bd4" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/022b.jpg?v=b7b307cd" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div><a href="img/nachher/022b_2_detail.jpg?v=5717a4fc" target="_blank" title="Detail groß öffnen"><img src="img/nachher/022b_2_detail.jpg?v=5717a4fc" alt="Küche im Detail" loading="lazy" style="display:block;width:100%;border-top:3px solid #fff"></a>
@@ -234,7 +237,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/024_1.jpg?v=2ba26e96" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/024.jpg?v=0234b615" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -253,7 +256,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/024_2.jpg?v=cc7de9d4" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/024.jpg?v=0234b615" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -272,7 +275,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/037_1.jpg?v=8ea5922c" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/037.jpg?v=b20f8a1c" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -291,7 +294,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/037_2.jpg?v=1b4442c2" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/037.jpg?v=b20f8a1c" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -310,7 +313,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/037_3.jpg?v=5bc289fb" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/037.jpg?v=b20f8a1c" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -329,7 +332,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/037_4.jpg?v=09e4b138" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/037.jpg?v=b20f8a1c" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -348,7 +351,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/012_1.jpg?v=7f5ac45d" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg?v=76b2a044" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -367,7 +370,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/012_2.jpg?v=7b437af2" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg?v=76b2a044" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -386,7 +389,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/012_3.jpg?v=02c5d881" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg?v=76b2a044" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -405,7 +408,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/012_4.jpg?v=24761dd0" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg?v=76b2a044" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -424,7 +427,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/012_5.jpg?v=4ebe21b6" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg?v=76b2a044" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -443,7 +446,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/012_6.jpg?v=6fdf7321" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/012.jpg?v=76b2a044" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -462,7 +465,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/014_1.jpg?v=d1e9d7d7" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/014.jpg?v=d9dc79b8" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -481,7 +484,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/014_2.jpg?v=53ff61fe" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/014.jpg?v=d9dc79b8" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -500,7 +503,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/014_3.jpg?v=bf9e4ddb" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/014.jpg?v=d9dc79b8" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -519,7 +522,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/026_1.jpg?v=714c6541" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/026.jpg?v=9d0e90ce" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -538,7 +541,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/026_2.jpg?v=5372835e" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/026.jpg?v=9d0e90ce" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -557,7 +560,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_1.jpg?v=50d46425" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -576,7 +579,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_2.jpg?v=55b9d85c" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -595,7 +598,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_3.jpg?v=785f1dea" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -614,7 +617,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_4.jpg?v=cd8cbc9e" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -633,7 +636,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_5.jpg?v=dac17449" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -652,7 +655,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_6.jpg?v=b64a7511" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -671,7 +674,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_7.jpg?v=8b9125d9" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -690,7 +693,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_8.jpg?v=f1d03264" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -709,7 +712,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_9.jpg?v=2be088a4" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -728,7 +731,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/015_10.jpg?v=58ee29cc" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/015.jpg?v=6828e5a2" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -747,7 +750,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/013_1.jpg?v=a635d00f" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/013.jpg?v=055a2ad9" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -766,7 +769,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/013_2.jpg?v=c5448917" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/013.jpg?v=055a2ad9" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -785,7 +788,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/016_1.jpg?v=a94d9fae" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/016.jpg?v=a038ab81" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -804,7 +807,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/016_2.jpg?v=ee8433a9" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/016.jpg?v=a038ab81" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -823,7 +826,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/042_1.jpg?v=8db5af43" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/042.jpg?v=56d11a0c" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -842,7 +845,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/042_2.jpg?v=e29d7ca5" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/042.jpg?v=56d11a0c" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -861,7 +864,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/042_3.jpg?v=8070eec3" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/042.jpg?v=56d11a0c" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -880,7 +883,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/019_1.jpg?v=3afd370c" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/019.jpg?v=4ba4db37" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -899,7 +902,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/019_2.jpg?v=2ebfa672" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/019.jpg?v=4ba4db37" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -918,7 +921,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/045_1.jpg?v=be3cf91a" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/045.jpg?v=e463c63e" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -937,7 +940,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/045_2.jpg?v=87e54f9c" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/045.jpg?v=e463c63e" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -956,7 +959,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/045_3.jpg?v=aeaf35a9" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/045.jpg?v=e463c63e" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -975,7 +978,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/003_1.jpg?v=5ff3ee3a" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/003.jpg?v=b8b5dbbb" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -994,7 +997,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/003_2.jpg?v=ff9598c4" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/003.jpg?v=b8b5dbbb" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1013,7 +1016,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/008_1.jpg?v=d2555e27" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/008.jpg?v=4fc58966" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1032,7 +1035,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/008_2.jpg?v=1a09fd61" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/008.jpg?v=4fc58966" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1051,7 +1054,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/036_1.jpg?v=4c6ad1d1" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/036.jpg?v=63f627e4" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1070,7 +1073,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/036_2.jpg?v=820bfe85" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/036.jpg?v=63f627e4" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1089,7 +1092,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/034_1.jpg?v=64af350c" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/034.jpg?v=03066783" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1108,7 +1111,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/034_2.jpg?v=0ebd72f0" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/034.jpg?v=03066783" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1127,7 +1130,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/038_1.jpg?v=31919116" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/038.jpg?v=cba50d35" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1146,7 +1149,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/038_2.jpg?v=185e917d" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/038.jpg?v=cba50d35" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1165,7 +1168,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/033_1.jpg?v=9b9e3b0b" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/033.jpg?v=b81abbf3" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
@@ -1184,7 +1187,7 @@ dialog .senden{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
           <img src="img/nachher/033_2.jpg?v=9f172c8a" alt="Nachher" loading="lazy">
           <div class="vor"><img src="img/vorher/033.jpg?v=b81abbf3" alt="Vorher" loading="lazy"></div>
           <span class="tag l">Vorher</span><span class="tag r">Nachher</span>
-          <div class="griff"></div>
+          <div class="spur"></div><div class="griff"></div>
           <input type="range" min="0" max="100" value="0" aria-label="Vorher/Nachher">
           <button type="button" class="umsch">Vorher ⇄</button>
         </div>
