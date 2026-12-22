@@ -1,0 +1,28 @@
+:root{--bg:#f6f3ee;--fg:#2a2622;--mut:#7a7168;--card:#fff;--acc:#8a6a45;--line:#8883}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a18;--fg:#eee8e0;--mut:#a59b90;--card:#272421;--acc:#d2aa78}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,sans-serif;padding-bottom:48px}
+header.kopf{max-width:1300px;margin:auto;padding:20px 16px 4px}
+h1{margin:0;font-size:1.8rem;text-wrap:balance}
+header.kopf p{color:var(--mut);margin:.3em 0 0;max-width:72ch}
+header.kopf p.pfad{font-size:.9rem;margin:0 0 4px} .pfad a{color:var(--acc)}
+main{max-width:1300px;margin:auto;padding:4px 16px}
+h2{margin:1.6em 0 0;font-size:1.35rem;scroll-margin-top:12px}
+h2+p{color:var(--mut);margin:.2em 0 0}
+h3{margin:1.2em 0 0;font-size:1.05rem;color:var(--mut);font-weight:600}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px;margin-top:10px}
+.kacheln.gross{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:20px;margin-top:16px}
+.kachel{display:flex;flex-direction:column;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002;color:inherit;text-decoration:none;border:2px solid transparent}
+.kachel:hover,.kachel:focus-visible{border-color:var(--acc);outline:none}
+.kachel img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#8882}
+.kachel .txt{padding:10px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.kachel b{font-size:1.05rem;color:var(--acc);text-wrap:balance}
+.kacheln.gross .kachel b{font-size:1.25rem}
+.kachel span span{color:var(--mut);font-size:.9rem}
+.kachel .stand:empty{display:none}
+.kachel .stand{color:var(--fg);font-size:.85rem}
+.hinweis{color:var(--mut);font-size:.9rem;max-width:72ch}
+.skizzen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:18px;margin-top:14px}
+figure{margin:0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}
+figure img{display:block;width:100%;height:auto;background:#fff}
+figcaption{padding:8px 14px 12px}
