@@ -3,13 +3,13 @@
   'use strict';
   var G = window.StiegeGeo, Z = window.StiegeZeichnung;
   var SCHLUESSEL = 'stiege-aufmass-v1';
-  var STANDARD = { ueberstand: 30, schuerze: 45, rueckkantung: 25, staerke: 11, fugeWand: 3, fugeHinten: 0, altUeberstand: 0, setzstufe: 0 };
+  var STANDARD = { ueberstand: 30, schuerze: 45, rueckkantung: 25, staerke: 11, fugeWand: 2, fugeHinten: 0, altUeberstand: 0, setzstufe: 0 };
   var EINST = [
     { key: 'ueberstand', name: 'Überstand', hilfe: 'So weit steht die neue Vorderkante vor der Setzstufe darunter.' },
     { key: 'schuerze', name: 'Schürze', hilfe: 'Sichtbare Höhe der gefalteten Vorderkante. 0 ergibt ein flaches Brett ohne Faltung.' },
     { key: 'rueckkantung', name: 'Rückkantung', hilfe: 'Streifen, der unten wieder nach hinten gefaltet wird. 0 heißt keine.' },
     { key: 'staerke', name: 'Materialstärke', hilfe: 'Dicke der Parkettbretter.' },
-    { key: 'fugeWand', name: 'Wandfuge je Seite', hilfe: 'Luft zwischen Brett und Wand, links und rechts. Du misst von Wand zu Wand, die Seite zieht die Fuge ab. Bei verklebtem Parkett 3 mm, bei unebenen Wänden 5 mm.' },
+    { key: 'fugeWand', name: 'Wandfuge je Seite', hilfe: 'Luft zwischen Brett und Wand, links und rechts. Du misst von Wand zu Wand, die Seite zieht die Fuge ab. Bei verklebtem Parkett und geraden Wänden 2 mm, sonst 3 bis 5 mm.' },
     { key: 'fugeHinten', name: 'Fuge hinten', hilfe: 'Luft zur nächsten Setzstufe. Stößt das Brett an eine neue Setzstufenverkleidung, hier deren Dicke eintragen.' },
     { key: 'altUeberstand', name: 'Alter Überstand', hilfe: 'So weit steht die alte Stufenkante heute über die Setzstufe darunter vor. Einmal messen, 0 wenn bündig.' },
     { key: 'setzstufe', name: 'Neue Setzstufe', hilfe: 'Dicke einer neuen Verkleidung der Setzstufen. 0, wenn die Setzstufen bleiben, wie sie sind.' }
@@ -217,9 +217,13 @@
       }
       r.kontrolle.forEach(function (k) {
         var a = Math.abs(k.abw), kl = a > 6 ? 'schlecht' : a > 3 ? 'pruefen' : 'gut';
-        var urteil = a > 6 ? 'Das ist zu viel, bitte die Stufe nachmessen.' : a > 3 ? 'Brauchbar, nachmessen empfohlen.' : 'Passt.';
+        var urteil = a > 6 ? 'Das ist zu viel, bitte die Stufe nachmessen.' : a > 3 ? 'Brauchbar, nachmessen empfohlen.' : a > (Number(zustand.einst.fugeWand) || 0) ? 'Für die Form in Ordnung.' : 'Passt.';
         h += '<p class="' + kl + '">Kontrolle ' + k.key + ': gemessen ' + z1(k.gemessen) + ', aus den anderen Maßen ' + z1(k.berechnet) + ', Abweichung <b>' + z1(a) + ' mm</b>. ' + urteil + '</p>';
       });
+      var fuge = Number(zustand.einst.fugeWand) || 0;
+      if (r.kontrolle.length && r.maxAbw > fuge && r.maxAbw <= 6) {
+        h += '<p class="pruefen">Die Abweichung ist größer als die Wandfuge von ' + z1(fuge) + ' mm. Besser nachmessen, sonst kann das Brett an der Wand klemmen.</p>';
+      }
       var bb = c.abw.bbox;
       h += '<p>Zuschnitt für dieses Brett: <b>' + Z.mm(bb.laenge) + ' × ' + Z.mm(bb.breite) + ' mm</b> (Länge entlang der Vorderkante). Die Zeichnung steht unten bei den Zeichnungen.</p>';
       if (i > 0) {
