@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stiege aufmessen</title>
+<style>
+:root{--bg:#f6f3ee;--fg:#2a2622;--mut:#7a7168;--card:#fff;--acc:#8a6a45;--acc2:#b4531f;--ja:#2f7d4a;--nein:#b3402f;--warn:#a8770f;--blau:#2f6690;
+  --line:#8884;--holz:#e9d3b0;--holz2:#f3e6cf;--wand:#cfc8be;--setz:#b9c4cf;--gutbg:#dcefe2;--warnbg:#f6e7c1;--schlechtbg:#f5d6d0}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a18;--fg:#eee8e0;--mut:#a59b90;--card:#272421;--acc:#d2aa78;--acc2:#f08a4b;--ja:#5fbf7f;--nein:#e0735f;--warn:#e0b04a;--blau:#7fb3d8;
+  --line:#aaa4;--holz:#5a4630;--holz2:#43362a;--wand:#4a4640;--setz:#3f4a55;--gutbg:#1f3a2a;--warnbg:#463a17;--schlechtbg:#4a2620}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,sans-serif;padding-bottom:60px}
+header.seite{padding:26px 16px 8px;max-width:1100px;margin:auto}
+h1{margin:0;font-size:1.8rem} header.seite p{color:var(--mut);margin:.3em 0 0}
+header.seite a{color:var(--acc)}
+#fortschritt{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:99px;background:var(--card);color:var(--fg);font-size:.9rem}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px;display:flex;gap:8px;overflow-x:auto;max-width:1100px;margin:auto;border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;color:var(--fg);text-decoration:none;padding:4px 12px;border-radius:99px;background:var(--card)}
+section{max-width:1100px;margin:auto;padding:22px 16px 6px;scroll-margin-top:50px}
+h2{margin:.2em 0 .5em;font-size:1.35rem} h3{margin:0;font-size:1.1rem} h3 small{color:var(--mut);font-weight:400;font-size:.85rem;margin-left:6px}
+h4{margin:.2em 0 .3em;font-size:.95rem}
+.kasten{background:var(--card);border-radius:12px;box-shadow:0 1px 4px #0002;padding:16px}
+.klein{font-size:.85rem;color:var(--mut);margin:.3em 0}
+details.kasten>summary{cursor:pointer;font-weight:600}
+details.kasten ol,details.kasten ul{padding-left:1.3em;margin:.5em 0} details.kasten li{margin:.35em 0}
+button,select,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)} button:disabled{opacity:.4;cursor:default}
+button.haupt{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){button.haupt{color:#1c1a18}}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+select,input[type=text]{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 9px;font-size:16px}
+input.falsch,.feld.falsch input{border-color:var(--nein);background:var(--schlechtbg)}
+
+.raster2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px;align-items:start}
+.feld{display:grid;grid-template-columns:auto minmax(0,1fr) 92px auto;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;border:1px solid transparent}
+.feld .k{min-width:30px;text-align:center;font-weight:700;color:var(--blau);border:1px solid var(--blau);border-radius:99px;padding:0 6px;font-size:.85rem}
+.feld.frei .k{color:var(--mut);border-color:var(--mut)}
+.feld .n{line-height:1.25} .feld .n small{display:block;color:var(--mut);font-size:.8rem}
+.feld input{width:92px;text-align:right} .feld .e,.mitEinheit .e{color:var(--mut);font-size:.85rem}
+.feld.an{border-color:var(--acc2);background:var(--bg)}
+#einstFelder .feld{grid-template-columns:minmax(0,1fr) 92px auto}
+#einstInfo p{margin:.5em 0} p.warn,p.pruefen{color:var(--warn)} p.schlecht{color:var(--nein)} p.gut{color:var(--ja)}
+
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{width:42px;height:42px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:600}
+.chip.offen{border-style:dashed;border-color:var(--acc)}
+.chip.gut{border-color:var(--ja);background:var(--gutbg)} .chip.pruefen{border-color:var(--warn);background:var(--warnbg)}
+.chip.schlecht,.chip.fehler{border-color:var(--nein);background:var(--schlechtbg)}
+.chip.an{outline:3px solid var(--acc2);outline-offset:2px}
+.legende{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--mut);margin:-6px 0 12px}
+.legende i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--line);margin-right:5px;vertical-align:-1px}
+.legende .gut{border-color:var(--ja);background:var(--gutbg)} .legende .pruefen{border-color:var(--warn);background:var(--warnbg)}
+.legende .schlecht{border-color:var(--nein);background:var(--schlechtbg)} .legende .offen{border-style:dashed;border-color:var(--acc)}
+
+.kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.blaettern{display:flex;gap:6px}
+.zeile{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 12px;max-width:640px}
+.zeile label{display:flex;flex-direction:column;font-size:.82rem;color:var(--mut);gap:2px} .zeile label.breit{grid-column:1/-1}
+.zeile select{width:100%} .mitEinheit{display:flex;align-items:center;gap:6px} .mitEinheit input{width:80px;text-align:right}
+.seitenHinweis{margin:.4em 0 12px}
+.zweispaltig{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:16px;align-items:start}
+.skizzeFeld{background:var(--bg);border-radius:10px;padding:4px}
+svg{display:block;width:100%;height:auto}
+.ergebnis{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg)} .ergebnis p{margin:.3em 0}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.notiz{display:flex;flex-direction:column;font-size:.82rem;color:var(--mut);gap:2px;margin-top:12px} .notiz input{width:100%}
+.unterAufmass{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+.planFeld{max-width:420px}
+.werkzeuge{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+.werkzeuge label{display:flex;align-items:center;gap:6px}
+.karte{background:var(--card);border-radius:12px;box-shadow:0 1px 4px #0002;padding:14px;margin-bottom:18px;border:2px solid transparent}
+.karte.pruefen{border-color:var(--warn)} .karte.schlecht{border-color:var(--nein)}
+.karte header p{margin:.1em 0 .6em;color:var(--mut);font-size:.9rem}
+.rollen{overflow-x:auto} .rollen svg{min-width:520px}
+.unterZeichnung{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px;margin-top:8px}
+.unterZeichnung p{margin:.3em 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem} th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600} .r{text-align:right;font-variant-numeric:tabular-nums} tfoot td{font-weight:600;border-bottom:none}
+tr.fehltnoch td{color:var(--mut)}
+table.punkte{width:auto;min-width:230px}
+.leerHinweis{color:var(--mut)}
+#datenMeldung{min-height:1.5em;color:var(--acc)}
+
+.sk-txt{font-size:11px;fill:var(--mut)} .sk-ecke{font-size:12px;font-weight:700;fill:var(--fg)}
+.sk-poly{fill:var(--holz)} .sk-kante{stroke:var(--fg);stroke-width:1.4} .sk-vorne{stroke:var(--acc);stroke-width:4.5;stroke-linecap:round}
+.sk-offen{stroke-dasharray:5 4} .sk-wand{fill:var(--wand)} .sk-setz{fill:var(--setz)} .sk-punkt{fill:var(--fg)}
+.mass{cursor:pointer} .mass line{stroke:var(--blau);stroke-width:1.5} .mass.diag line{stroke-dasharray:6 4}
+.mass.kante line{stroke:transparent;stroke-width:14}
+.mass rect{fill:var(--card);stroke:var(--blau);stroke-width:1} .mass-txt{font-size:11px;font-weight:600;fill:var(--fg)}
+.mass.frei line,.mass.frei rect{stroke:var(--mut)}
+.mass.an line{stroke:var(--acc2);stroke-width:3.5} .mass.an rect{fill:var(--acc2);stroke:var(--acc2)} .mass.an .mass-txt{fill:#fff}
+.br-rahmen{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:2 4}
+.br-flaeche{fill:var(--holz2)} .br-tritt{fill:var(--holz)} .br-kontur{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round}
+.br-falz{stroke:var(--acc2);stroke-width:1.5;stroke-dasharray:8 5} .br-diag{stroke:var(--mut);stroke-width:.8;stroke-dasharray:3 4}
+.br-mass{font-size:12px;fill:var(--fg);paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round}
+.br-diagtxt{font-size:11px;fill:var(--mut)} .br-gesamt{font-weight:700}
+.br-ecke{font-size:11px;font-weight:700;fill:var(--acc);paint-order:stroke;stroke:var(--holz);stroke-width:3px;stroke-linejoin:round}
+.br-nrk{fill:var(--card);stroke:var(--mut);stroke-width:.8} .br-nr{font-size:9.5px;fill:var(--fg)} .br-bem{fill:none;stroke:var(--fg);stroke-width:.9}
+.ub{cursor:pointer} .ub polygon{fill:var(--holz);stroke:var(--fg);stroke-width:1.2;stroke-linejoin:round}
+.ub.plan polygon{fill:none;stroke:var(--mut);stroke-dasharray:4 3} .ub.gut polygon{fill:var(--gutbg)}
+.ub.pruefen polygon{fill:var(--warnbg)} .ub.schlecht polygon{fill:var(--schlechtbg)} .ub.an polygon{stroke:var(--acc2);stroke-width:2.6}
+.ub-nr{font-size:11px;fill:var(--fg)}
+.pr-alt{fill:var(--wand);stroke:var(--mut);stroke-width:.8} .pr-setz{fill:var(--setz);stroke:var(--mut);stroke-width:.8}
+.pr-brett{fill:var(--holz);stroke:var(--acc);stroke-width:1.4;stroke-linejoin:round} .pr-gehrung{stroke:var(--acc);stroke-width:1}
+.pr-bem{fill:none;stroke:var(--fg);stroke-width:.9} .pr-hilf{stroke:var(--mut);stroke-width:.7;stroke-dasharray:3 3}
+.pr-txt{font-size:12px;fill:var(--fg)} .pr-fett{font-weight:700}
+
+@media (max-width:760px){
+  .raster2,.zweispaltig{grid-template-columns:minmax(0,1fr)}
+  .skizzeFeld{position:sticky;top:48px;z-index:3;box-shadow:0 2px 6px #0003} svg.skizze{max-height:40vh}
+  .feld{grid-template-columns:auto minmax(0,1fr) 84px auto} .feld input{width:84px}
+}
+@media print{
+  :root{--bg:#fff;--fg:#000;--mut:#555;--card:#fff;--acc:#6b4a25;--acc2:#a03d0c;--line:#999;--holz:#eadcc4;--holz2:#f6efe2;--wand:#ddd;--setz:#ccd;--gutbg:#fff;--warnbg:#fff;--schlechtbg:#fff}
+  body{padding:0;font-size:11pt} nav,header.seite p,#fortschritt,#anleitung,#profilBereich,#aufmass,#daten,.werkzeuge{display:none}
+  section{padding:0 0 8px;max-width:none} .karte,.kasten{box-shadow:none;border:1px solid #999;break-inside:avoid}
+  .karte{break-after:page} .rollen{overflow:visible} .rollen svg{min-width:0} #uebersicht{break-after:page} .planFeld{max-width:300px}
+}
+</style>
+</head>
+<body>
+<header class="seite">
+  <h1>Stiege aufmessen</h1>
+  <p>Stufe für Stufe messen, Maße eintragen, Zeichnungen für die Stufenbretter bekommen. <a href="../">Zur Haus-Seite</a></p>
+  <span id="fortschritt"></span>
+</header>
+<nav aria-label="Abschnitte">
+  <a href="#anleitung">Anleitung</a><a href="#profilBereich">Stufenprofil</a><a href="#aufmass">Aufmaß</a><a href="#uebersicht">Übersicht</a><a href="#zeichnungen">Zeichnungen</a><a href="#daten">Daten</a>
+</nav>
+
+<section id="anleitung">
+  <h2>Anleitung</h2>
+  <details class="kasten" open>
+    <summary>So misst du die Stiege auf</summary>
+    <p><b>Was du brauchst:</b> Meterstab oder Maßband, Bleistift, Malerkrepp. Für die Diagonalen hilft eine zweite Person.</p>
+    <ol>
+      <li><b>Nummerieren:</b> Kleb auf jede Stufe ein Stück Malerkrepp mit ihrer Nummer. Stufe 1 ist die unterste.</li>
+      <li><b>Blickrichtung:</b> Du stehst immer vor der Stufe und schaust die Stiege hinauf. Links und rechts gelten aus dieser Sicht. Die Ecken heißen VL (vorne links), VR (vorne rechts), HR (hinten rechts) und HL (hinten links). Die Eckstufe in der Kurve hat zusätzlich die Wandecke E.</li>
+      <li><b>Wo gemessen wird:</b> auf der Trittfläche der alten Stufe. Vorne an der vorderen Kante der alten Stufe, hinten dort, wo die Trittfläche an die nächste Setzstufe stößt, seitlich direkt an der Wand (am Putz, nicht an der Sockelleiste). Du misst also von Wand zu Wand, die Luft zur Wand zieht die Seite selbst ab.</li>
+      <li><b>Reihenfolge:</b> zuerst die Kanten, dann die Diagonalen. Für die Diagonalen den Meterstab genau in die Ecken schieben und auf den Millimeter ablesen.</li>
+      <li><b>Eintragen:</b> Tippst du in ein Feld, zeigt die Skizze daneben, zwischen welchen Ecken dieses Maß zu nehmen ist. Aus den Kanten und einer Diagonale rechnet die Seite die genaue Form, ganz ohne Winkelmesser.</li>
+      <li><b>Kontrolle:</b> Die letzte Diagonale jeder Stufe ist ein Kontrollmaß. Bis 3 mm Abweichung passt die Messung, darüber lieber nachmessen.</li>
+      <li><b>Alter Überstand:</b> Einmal für die ganze Stiege messen, wie weit die alte Stufenkante über die Setzstufe darunter vorsteht, und beim Stufenprofil eintragen.</li>
+      <li><b>Übersicht ansehen:</b> Dort setzt die Seite alle Stufen zusammen. Sieht das Bild aus wie die echte Stiege, stimmen die Maße im Großen.</li>
+      <li><b>Zeichnungen:</b> für jedes Stufenbrett eine Zeichnung mit Maßen, zum Drucken oder als DXF-Datei für die Tischlerei.</li>
+    </ol>
+    <p><b>Worauf du achten solltest</b></p>
+    <ul>
+      <li><b>Luft zur Wand:</b> Vorgabe sind 3 mm je Seite, das Brett wird also 6 mm kürzer als das Wandmaß. Bei vollflächig mit Parkettkleber verklebtem Parkett reicht das. Bei sehr unebenen Wänden, oder wenn ohnehin eine Sockelleiste darüberkommt, stell beim Stufenprofil 5 mm ein. Die Fuge schließt du danach mit Acryl oder deckst sie mit der Leiste ab.</li>
+      <li>Wände sind selten gerade. Schneide für die gewendelten Stufen und die Eckstufe zuerst eine Kartonschablone nach der Zeichnung und leg sie auf die Stufe.</li>
+      <li>Die Maße der Zeichnungen gelten an der Sichtseite des Parketts. Die Gehrungen werden von der Rückseite geschnitten, dafür gibt es bei den Zeichnungen die gespiegelte Ansicht.</li>
+      <li>Der neue Belag macht die unterste Steigung um die Materialstärke höher und die oberste um die Materialstärke niedriger, wenn die Böden unten und oben bleiben, wie sie sind. Ungleiche Steigungen sind eine Stolperfalle.</li>
+      <li>Die Seite rechnet nur mit deinen Maßen und kennt die Stiege nicht. Prüf jede Zeichnung an der Stufe, bevor du zuschneidest.</li>
+      <li>Die Maße bleiben nur in diesem Browser auf diesem Gerät gespeichert. Sichere sie unter Daten als Datei.</li>
+    </ul>
+    <p class="klein">Als Vorlage ist die Stiege mit 14 Stufen angelegt: Stufe 1 als Antritt, Stufen 2 bis 5 gewendelt (Stufe 3 als Eckstufe), Stufen 6 bis 14 gerade. Form und Anzahl lassen sich im Aufmaß ändern.</p>
+  </details>
+</section>
+
+<section id="profilBereich">
+  <h2>Stufenprofil</h2>
+  <div class="kasten raster2">
+    <div>
+      <div id="einstFelder"></div>
+      <div id="einstInfo"></div>
+    </div>
+    <div>
+      <div id="profil"></div>
+      <p class="klein">Schnitt durch die Vorderkante: Das Parkett wird auf Gehrung zur Schürze gefaltet und unten zurückgekantet. Alle Maße in Millimeter, an der Sichtseite gemessen.</p>
+    </div>
+  </div>
+</section>
+
+<section id="aufmass">
+  <h2>Aufmaß</h2>
+  <div id="chips" role="group" aria-label="Stufe wählen"></div>
+  <div class="legende"><span><i class="offen"></i>angefangen</span><span><i class="gut"></i>gemessen</span><span><i class="pruefen"></i>nachmessen empfohlen</span><span><i class="schlecht"></i>Maße passen nicht</span></div>
+  <div id="stufe" class="kasten"></div>
+  <div class="unterAufmass">
+    <button type="button" data-akt="hinzufuegen">Stufe oben anfügen</button>
+    <button type="button" data-akt="entfernen">Letzte Stufe entfernen</button>
+  </div>
+</section>
+
+<section id="uebersicht">
+  <h2>Übersicht</h2>
+  <div class="kasten raster2">
+    <div id="planText"></div>
+    <div class="planFeld"><div id="plan"></div><p class="klein">Blick von oben. Die Stufen sind aus deinen Maßen aneinandergesetzt. Antippen öffnet die Stufe im Aufmaß.</p></div>
+  </div>
+</section>
+
+<section id="zeichnungen">
+  <h2>Zeichnungen der Stufenbretter</h2>
+  <div class="werkzeuge">
+    <label><input type="checkbox" id="gespiegelt"> Ansicht von der Rückseite (gespiegelt, zum Anreißen der Gehrungen)</label>
+    <button type="button" class="haupt" data-akt="drucken">Drucken</button>
+    <button type="button" data-akt="dxf">Als DXF speichern</button>
+  </div>
+  <p class="klein">Durchgezogen: Schnittkante. Gestrichelt in Orange: Gehrungslinie, an der gefaltet wird. Heller Streifen unter der Vorderkante: Schürze, darunter die Rückkantung. Gepunkteter Rahmen: kleinstes Rechteck für den Zuschnitt.</p>
+  <div id="karten"></div>
+  <h3>Zuschnittliste</h3>
+  <div id="zuschnitt" class="kasten" style="margin-top:8px"></div>
+</section>
+
+<section id="daten">
+  <h2>Daten</h2>
+  <div class="kasten">
+    <p>Die Maße liegen nur in diesem Browser. Sichere sie als Datei, bevor du das Gerät wechselst oder den Browserverlauf löschst.</p>
+    <p id="speicherHinweis" class="schlecht" hidden>Dieser Browser erlaubt kein Speichern (zum Beispiel im privaten Modus). Sichere die Maße als Datei, sonst sind sie nach dem Schließen weg.</p>
+    <div class="knoepfe">
+      <button type="button" class="haupt" data-akt="export">Als Datei sichern</button>
+      <button type="button" data-akt="import">Sicherung laden</button>
+      <button type="button" data-akt="zuruecksetzen">Alles zurücksetzen</button>
+      <input type="file" id="importDatei" accept="application/json,.json" hidden>
+    </div>
+    <p id="datenMeldung" role="status"></p>
+  </div>
+</section>
+
+<script src="geometrie.js?v=5"></script>
+<script src="zeichnung.js?v=5"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
