@@ -64,3 +64,11 @@ test('Übersicht und Profil bleiben bei Randwerten gültig', () => {
 test('Text wird maskiert', () => {
   assert.equal(Z.esc('<b>"x"&'), '&lt;b&gt;&quot;x&quot;&amp;');
 });
+
+test('Profil zeichnet die Leiste nur, wenn ein Hohlraum da ist', () => {
+  const mit = Z.profil(EINST);
+  assert.match(mit, /class="pr-leiste"/); assert.match(mit, /Leiste 19 × 23/);
+  const ohne = Z.profil({ ...EINST, altUeberstand: 20 });
+  assert.doesNotMatch(ohne, /pr-leiste/);
+  assert.doesNotMatch(Z.profil({ ...EINST, schuerze: 0 }), /pr-leiste/);
+});

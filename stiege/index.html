@@ -7,9 +7,9 @@
 <title>Stiege aufmessen</title>
 <style>
 :root{--bg:#f6f3ee;--fg:#2a2622;--mut:#7a7168;--card:#fff;--acc:#8a6a45;--acc2:#b4531f;--ja:#2f7d4a;--nein:#b3402f;--warn:#a8770f;--blau:#2f6690;
-  --line:#8884;--holz:#e9d3b0;--holz2:#f3e6cf;--wand:#cfc8be;--setz:#b9c4cf;--gutbg:#dcefe2;--warnbg:#f6e7c1;--schlechtbg:#f5d6d0}
+  --line:#8884;--holz:#e9d3b0;--holz2:#f3e6cf;--leiste:#f2dc8a;--wand:#cfc8be;--setz:#b9c4cf;--gutbg:#dcefe2;--warnbg:#f6e7c1;--schlechtbg:#f5d6d0}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1a18;--fg:#eee8e0;--mut:#a59b90;--card:#272421;--acc:#d2aa78;--acc2:#f08a4b;--ja:#5fbf7f;--nein:#e0735f;--warn:#e0b04a;--blau:#7fb3d8;
-  --line:#aaa4;--holz:#5a4630;--holz2:#43362a;--wand:#4a4640;--setz:#3f4a55;--gutbg:#1f3a2a;--warnbg:#463a17;--schlechtbg:#4a2620}}
+  --line:#aaa4;--holz:#5a4630;--holz2:#43362a;--leiste:#7a6a2c;--wand:#4a4640;--setz:#3f4a55;--gutbg:#1f3a2a;--warnbg:#463a17;--schlechtbg:#4a2620}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,sans-serif;padding-bottom:60px}
 header.seite{padding:26px 16px 8px;max-width:1100px;margin:auto}
@@ -108,6 +108,7 @@ table.punkte{width:auto;min-width:230px}
 .pr-brett{fill:var(--holz);stroke:var(--acc);stroke-width:1.4;stroke-linejoin:round} .pr-gehrung{stroke:var(--acc);stroke-width:1}
 .pr-bem{fill:none;stroke:var(--fg);stroke-width:.9} .pr-hilf{stroke:var(--mut);stroke-width:.7;stroke-dasharray:3 3}
 .pr-txt{font-size:12px;fill:var(--fg)} .pr-fett{font-weight:700}
+.pr-leiste{fill:var(--leiste);stroke:var(--fg);stroke-width:1} .pr-leistex{fill:none;stroke:var(--fg);stroke-width:.7} .pr-zeiger{stroke:var(--fg);stroke-width:.8}
 
 @media (max-width:760px){
   .raster2,.zweispaltig{grid-template-columns:minmax(0,1fr)}
@@ -115,7 +116,7 @@ table.punkte{width:auto;min-width:230px}
   .feld{grid-template-columns:auto minmax(0,1fr) 84px auto} .feld input{width:84px}
 }
 @media print{
-  :root{--bg:#fff;--fg:#000;--mut:#555;--card:#fff;--acc:#6b4a25;--acc2:#a03d0c;--line:#999;--holz:#eadcc4;--holz2:#f6efe2;--wand:#ddd;--setz:#ccd;--gutbg:#fff;--warnbg:#fff;--schlechtbg:#fff}
+  :root{--bg:#fff;--fg:#000;--mut:#555;--card:#fff;--acc:#6b4a25;--acc2:#a03d0c;--line:#999;--holz:#eadcc4;--holz2:#f6efe2;--leiste:#f2dc8a;--wand:#ddd;--setz:#ccd;--gutbg:#fff;--warnbg:#fff;--schlechtbg:#fff}
   body{padding:0;font-size:11pt} nav,header.seite p,#fortschritt,#anleitung,#profilBereich,#aufmass,#daten,.werkzeuge{display:none}
   section{padding:0 0 8px;max-width:none} .karte,.kasten{box-shadow:none;border:1px solid #999;break-inside:avoid}
   .karte{break-after:page} .rollen{overflow:visible} .rollen svg{min-width:0} #uebersicht{break-after:page} .planFeld{max-width:300px}
@@ -151,6 +152,7 @@ table.punkte{width:auto;min-width:230px}
     <p><b>Worauf du achten solltest</b></p>
     <ul>
       <li><b>Luft zur Wand:</b> Vorgabe sind 2 mm je Seite, das Brett wird also 4 mm kürzer als das Wandmaß. Bei vollflächig mit Parkettkleber verklebtem Parkett und geraden Wänden reicht das. So wenig Luft verzeiht aber kaum Messfehler: Die Kontrolle sollte dann höchstens 2 mm abweichen. Bei unebenen Wänden, oder wenn ohnehin eine Sockelleiste darüberkommt, stell beim Stufenprofil 3 bis 5 mm ein. Die Fuge schließt du danach mit Acryl oder deckst sie mit der Leiste ab.</li>
+      <li><b>Hinterfütterung:</b> Ist die alte Stufe vorne bündig mit der Setzstufe, bleibt hinter der Schürze ein Hohlraum. Dort gehört eine Leiste hinein, an die Setzstufe geklebt oder geschraubt und oben bündig mit der alten Stufe. Sie trägt den Überstand, wenn man auf die Kante tritt. Auf Mauerwerk hält sie mit Montagekleber oder mit Dübeln und Schrauben. Befestige sie, bevor du die Setzstufen lackierst, oder kleb den Streifen beim Lackieren ab: Kleber hält auf Lack nur so gut wie der Lack auf der Wand. Querschnitt und Längen stehen beim Stufenprofil und in der Zuschnittliste.</li>
       <li>Wände sind selten gerade. Schneide für die gewendelten Stufen und die Eckstufe zuerst eine Kartonschablone nach der Zeichnung und leg sie auf die Stufe.</li>
       <li>Die Maße der Zeichnungen gelten an der Sichtseite des Parketts. Die Gehrungen werden von der Rückseite geschnitten, dafür gibt es bei den Zeichnungen die gespiegelte Ansicht.</li>
       <li>Der neue Belag macht die unterste Steigung um die Materialstärke höher und die oberste um die Materialstärke niedriger, wenn die Böden unten und oben bleiben, wie sie sind. Ungleiche Steigungen sind eine Stolperfalle.</li>
@@ -170,7 +172,7 @@ table.punkte{width:auto;min-width:230px}
     </div>
     <div>
       <div id="profil"></div>
-      <p class="klein">Schnitt durch die Vorderkante: Das Parkett wird auf Gehrung zur Schürze gefaltet und unten zurückgekantet. Alle Maße in Millimeter, an der Sichtseite gemessen.</p>
+      <p class="klein">Schnitt durch die Vorderkante: Das Parkett wird auf Gehrung zur Schürze gefaltet und unten zurückgekantet. Gelb mit Kreuz: die Leiste zur Hinterfütterung (Tiefe × Höhe). Alle Maße in Millimeter, an der Sichtseite gemessen.</p>
     </div>
   </div>
 </section>
@@ -222,8 +224,8 @@ table.punkte{width:auto;min-width:230px}
   </div>
 </section>
 
-<script src="geometrie.js?v=5"></script>
-<script src="zeichnung.js?v=5"></script>
-<script src="app.js?v=8"></script>
+<script src="geometrie.js?v=9"></script>
+<script src="zeichnung.js?v=10"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

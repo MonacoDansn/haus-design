@@ -208,3 +208,16 @@ test('DXF enthält Kontur, Gehrungslinien und den Namen', () => {
   assert.equal((d.match(/\r\nLINE\r\n/g) || []).length, 8 + 2);
   assert.match(d, /GEHRUNG/); assert.match(d, /Stufe 6/); assert.match(d, /EOF\r\n$/);
 });
+
+test('Leiste zur Hinterfütterung: Hohlraum hinter der Schürze', () => {
+  const e = { ueberstand: 30, schuerze: 45, rueckkantung: 25, staerke: 11, altUeberstand: 0, setzstufe: 0 };
+  const l = G.leiste(e);
+  nah(l.tiefe, 19); nah(l.hoehe, 23);
+  assert.equal(l.noetig, true); assert.equal(l.mitAlterKante, false);
+  nah(G.leiste({ ...e, rueckkantung: 0 }).hoehe, 34, 1e-9, 'ohne Rückkantung bis zur Unterkante');
+  nah(G.leiste({ ...e, setzstufe: 11 }).tiefe, 19, 1e-9, 'neue Setzstufe ändert den Hohlraum nicht');
+  const alt = G.leiste({ ...e, altUeberstand: 20 });
+  nah(alt.tiefe, -1); assert.equal(alt.noetig, false); assert.equal(alt.mitAlterKante, true);
+  assert.equal(G.leiste({ ...e, schuerze: 0 }).noetig, false);
+  assert.equal(G.leiste({}).noetig, false);
+});

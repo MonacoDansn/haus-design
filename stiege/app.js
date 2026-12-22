@@ -138,6 +138,14 @@
     var e = zustand.einst, h = G.hinweise(e), html = '';
     html += '<p>Die neue Vorderkante liegt <b>' + z1(G.zugabeVorne(e)) + ' mm</b> vor der alten Stufenkante (Überstand plus neue Setzstufe minus alter Überstand).</p>';
     h.forEach(function (x) { html += '<p class="warn">' + Z.esc(x.text) + '</p>'; });
+    var l = G.leiste(e);
+    if (l.noetig && !l.mitAlterKante) {
+      html += '<p><b>Hinterfütterung:</b> Hinter der Schürze bleibt ein Hohlraum von <b>' + z1(l.tiefe) + ' × ' + z1(l.hoehe) + ' mm</b> (Tiefe × Höhe). Dort gehört eine Leiste hinein, sonst trägt das Parkett den Überstand allein. Die Leiste etwa 1 mm kleiner hobeln, an die Setzstufe kleben oder schrauben, oben bündig mit der alten Stufe. Die Längen stehen in der Zuschnittliste.</p>';
+    } else if (l.noetig) {
+      html += '<p><b>Hinterfütterung:</b> Zwischen Schürze und alter Stufenkante bleiben <b>' + z1(l.tiefe) + ' mm</b> Luft, die Schürze ist innen ' + z1(l.hoehe) + ' mm hoch. Füll den Spalt mit einem Futterstreifen aus. Wie viel Platz unter der alten Kante bleibt, hängt von ihrer Dicke ab.</p>';
+    } else if (Number(e.schuerze) > 0) {
+      html += '<p><b>Hinterfütterung:</b> Hinter der Schürze bleibt kein nennenswerter Hohlraum, eine Leiste ist nicht nötig.</p>';
+    }
     $('einstInfo').innerHTML = html;
     $('profil').innerHTML = Z.profil(e);
   }
@@ -259,16 +267,19 @@
       ? '<p>' + drText + ' Bei einer Viertelwendelung sollten es ungefähr 90° sein.</p>'
       : '<p>Gestrichelte Stufen sind noch nicht gemessen und nach dem Plan gezeichnet. ' + drText + '</p>';
 
+    var lst = G.leiste(zustand.einst), leisteSumme = 0;
     var zeilen = '', summe = 0, karten = '', breite = Math.max(420, Math.min(900, ($('karten').clientWidth || 720) - 28));
     zustand.stufen.forEach(function (st, i) {
       var c = erg[i];
       if (!c.r.ok) {
-        zeilen += '<tr class="fehltnoch"><td>' + (i + 1) + '</td><td>' + Z.esc(formName(st)) + '</td><td colspan="3">' + STATUSTEXT[c.status] + '</td></tr>';
+        zeilen += '<tr class="fehltnoch"><td>' + (i + 1) + '</td><td>' + Z.esc(formName(st)) + '</td><td colspan="' + (lst.noetig ? 4 : 3) + '">' + STATUSTEXT[c.status] + '</td></tr>';
         return;
       }
       var bb = c.abw.bbox, fl = bb.laenge * bb.breite / 1e6, F = c.fertig.punkte, w = G.winkel(F), f = G.FORMEN[st.form];
       summe += fl;
-      zeilen += '<tr><td>' + (i + 1) + '</td><td>' + Z.esc(formName(st)) + '</td><td class="r">' + Z.mm(bb.laenge) + '</td><td class="r">' + Z.mm(bb.breite) + '</td><td class="r">' + fl.toFixed(2).replace('.', ',') + '</td></tr>';
+      var leisteLang = G.dist(F[0], F[1]);
+      if (lst.noetig) leisteSumme += leisteLang;
+      zeilen += '<tr><td>' + (i + 1) + '</td><td>' + Z.esc(formName(st)) + '</td><td class="r">' + Z.mm(bb.laenge) + '</td><td class="r">' + Z.mm(bb.breite) + '</td><td class="r">' + fl.toFixed(2).replace('.', ',') + '</td>' + (lst.noetig ? '<td class="r">' + Z.mm(leisteLang) + '</td>' : '') + '</tr>';
       var tab = '<table class="punkte"><thead><tr><th>Nr.</th><th>Punkt</th><th class="r">X</th><th class="r">Y</th></tr></thead><tbody>';
       c.abw.kontur.forEach(function (p, n) {
         tab += '<tr><td>' + (n + 1) + '</td><td>' + c.abw.namen[n] + '</td><td class="r">' + Z.mm(p.x) + '</td><td class="r">' + Z.mm(p.y) + '</td></tr>';
@@ -281,6 +292,7 @@
       if (c.status === 'schlecht') hinw.push('Die Kontrolle dieser Stufe weicht stark ab. Vor dem Zuschnitt nachmessen.');
       if (c.status === 'pruefen') hinw.push('Die Kontrolle dieser Stufe weicht um ' + z1(c.r.maxAbw) + ' mm ab.');
       if (!c.r.kontrolle.length) hinw.push('Ohne Kontrollmaß gemessen.');
+      if (lst.noetig) hinw.push('Leiste zur Hinterfütterung: ' + z1(lst.tiefe) + ' × ' + z1(lst.hoehe) + ' mm, Länge ' + Z.mm(leisteLang) + ' mm, Enden nach dem Wandwinkel schneiden.');
       if (st.notiz) hinw.push('Notiz: ' + st.notiz);
       karten += '<article class="karte ' + c.status + '"><header><h3>Stufe ' + (i + 1) + ' <small>' + Z.esc(formName(st)) + '</small></h3>' +
         '<p>Zuschnitt ' + Z.mm(bb.laenge) + ' × ' + Z.mm(bb.breite) + ' mm' + (zustand.gespiegelt ? ' · Ansicht von der Rückseite' : ' · Ansicht von oben') + '</p></header>' +
@@ -289,8 +301,10 @@
         '<div><h4>Winkel der Trittfläche</h4><p>' + wtxt + '</p>' + hinw.map(function (x) { return '<p class="klein">' + Z.esc(x) + '</p>'; }).join('') + '</div></div></article>';
     });
     $('karten').innerHTML = karten || '<p class="leerHinweis">Sobald eine Stufe vollständig gemessen ist, erscheint hier ihre Zeichnung.</p>';
-    $('zuschnitt').innerHTML = '<table><thead><tr><th>Stufe</th><th>Form</th><th class="r">Länge mm</th><th class="r">Breite mm</th><th class="r">Fläche m²</th></tr></thead><tbody>' + zeilen +
-      '</tbody><tfoot><tr><td colspan="4">Summe der Zuschnittflächen (ohne Verschnitt)</td><td class="r">' + summe.toFixed(2).replace('.', ',') + '</td></tr></tfoot></table>';
+    $('zuschnitt').innerHTML = '<table><thead><tr><th>Stufe</th><th>Form</th><th class="r">Länge mm</th><th class="r">Breite mm</th><th class="r">Fläche m²</th>' + (lst.noetig ? '<th class="r">Leiste mm</th>' : '') + '</tr></thead><tbody>' + zeilen +
+      '</tbody><tfoot><tr><td colspan="4">Summe (ohne Verschnitt)</td><td class="r">' + summe.toFixed(2).replace('.', ',') + '</td>' +
+      (lst.noetig ? '<td class="r">' + (leisteSumme / 1000).toFixed(2).replace('.', ',') + ' m</td>' : '') + '</tr></tfoot></table>' +
+      (lst.noetig ? '<p class="klein">Leiste zur Hinterfütterung: Querschnitt ' + z1(lst.tiefe) + ' × ' + z1(lst.hoehe) + ' mm (Tiefe × Höhe des Hohlraums, etwa 1 mm kleiner hobeln). Die Länge entspricht der fertigen Vorderkante der Stufe.</p>' : '');
     $('gespiegelt').checked = !!zustand.gespiegelt;
   }
 

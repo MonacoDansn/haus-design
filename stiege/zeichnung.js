@@ -234,6 +234,16 @@
       o.push('<line class="pr-gehrung" x1="' + n1(xV) + '" y1="' + n1(yO) + '" x2="' + n1(xV + d) + '" y2="' + n1(yT) + '"/>');
       if (rk > 0) o.push('<line class="pr-gehrung" x1="' + n1(xV) + '" y1="' + n1(yU) + '" x2="' + n1(xV + d) + '" y2="' + n1(yU - d) + '"/>');
     }
+    var lst = G.leiste(e);
+    if (lst.noetig) {
+      var lx1 = xV + d, lx2 = alt > 0 ? xR - alt * s : xN, ly1 = yT, ly2 = rk > 0 ? yU - d : yU;
+      if (lx2 - lx1 > 2 && ly2 - ly1 > 2) {
+        o.push('<rect class="pr-leiste" x="' + n1(lx1) + '" y="' + n1(ly1) + '" width="' + n1(lx2 - lx1) + '" height="' + n1(ly2 - ly1) + '"/>');
+        o.push('<path class="pr-leistex" d="M' + n1(lx1) + ' ' + n1(ly1) + 'L' + n1(lx2) + ' ' + n1(ly2) + 'M' + n1(lx2) + ' ' + n1(ly1) + 'L' + n1(lx1) + ' ' + n1(ly2) + '"/>');
+        o.push('<line class="pr-zeiger" x1="' + n1(lx2 - 4) + '" y1="' + n1(yT + 13) + '" x2="' + n1(xR + 7) + '" y2="' + n1(yT + 13) + '"/>');
+        o.push(text(xR + 10, yT + 17, 'Leiste ' + n1(lst.tiefe) + ' × ' + n1(lst.hoehe), 'pr-txt pr-fett', ''));
+      }
+    }
     var yM = yO - 14;
     o.push('<path class="pr-bem" d="M' + n1(xV) + ' ' + n1(yM - 4) + 'V' + n1(yM + 4) + 'M' + n1(xN) + ' ' + n1(yM - 4) + 'V' + n1(yM + 4) + 'M' + n1(xV) + ' ' + n1(yM) + 'H' + n1(xN) + '"/>');
     o.push('<line class="pr-hilf" x1="' + n1(xN) + '" y1="' + n1(yM) + '" x2="' + n1(xN) + '" y2="' + n1(yT + nase + 30) + '"/>');
@@ -249,9 +259,9 @@
       o.push('<path class="pr-bem" d="M' + n1(xV) + ' ' + n1(yK - 4) + 'V' + n1(yK + 4) + 'M' + n1(xV + rk * s) + ' ' + n1(yK - 4) + 'V' + n1(yK + 4) + 'M' + n1(xV) + ' ' + n1(yK) + 'H' + n1(xV + rk * s) + '"/>');
       o.push(text(xV + rk * s + 2, yK + 20, 'Rückkantung ' + mm(e.rueckkantung || 0), 'pr-txt', ' text-anchor="end"'));
     }
-    o.push(text(W - 20, yT + 40, 'alte Stufe', 'pr-txt', ' text-anchor="end"'));
+    o.push(text(W - 20, yT + 44, 'alte Stufe', 'pr-txt', ' text-anchor="end"'));
     if (alt > 0) o.push(text(xR + 8, yT + nase + 18, 'alter Überstand ' + mm(e.altUeberstand), 'pr-txt', ''));
-    if (setz > 0) o.push(text(xR + 8, H - 20, 'neue Setzstufe ' + n1(e.setzstufe), 'pr-txt', ''));
+    o.push(text(xR + 8, H - 20, setz > 0 ? 'neue Setzstufe ' + n1(e.setzstufe) : 'Setzstufe', 'pr-txt', ''));
     o.push('</svg>');
     return o.join('');
   }

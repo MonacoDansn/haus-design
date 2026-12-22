@@ -295,6 +295,16 @@
   /* Um wie viel die neue Vorderkante vor der alten Stufenkante liegt. */
   function zugabeVorne(e) { return zahl(e.ueberstand) + zahl(e.setzstufe) - zahl(e.altUeberstand); }
 
+  /* Hohlraum hinter der Schürze, in den die Leiste zur Hinterfütterung gehört.
+     tiefe: von der Innenseite der Schürze bis zur Setzstufe (oder bis zur alten Stufenkante, wenn sie vorsteht),
+     hoehe: von der Unterseite des Bretts bis zur Rückkantung (oder bis zur Unterkante der Schürze). */
+  function leiste(e) {
+    var st = zahl(e.staerke), sch = zahl(e.schuerze), rk = sch > 0 ? zahl(e.rueckkantung) : 0, alt = zahl(e.altUeberstand);
+    var tiefe = zahl(e.ueberstand) - st + (alt > 0 ? zahl(e.setzstufe) - alt : 0);
+    var hoehe = sch - st - (rk > 0 ? st : 0);
+    return { tiefe: tiefe, hoehe: hoehe, noetig: sch > 0 && tiefe >= 3 && hoehe >= 3, mitAlterKante: alt > 0 };
+  }
+
   function kantenVersatz(formId, einst, stufe) {
     stufe = stufe || {};
     return FORMEN[formId].kanten.map(function (art) {
@@ -397,6 +407,6 @@
   return {
     FORMEN: FORMEN, P: P, dist: dist, lokal: lokal, flaeche: flaeche, spiegeln: spiegeln, winkel: winkel, konvex: konvex,
     dreieck: dreieck, masseAus: masseAus, loesen: loesen, versetzen: versetzen, zugabeVorne: zugabeVorne,
-    kantenVersatz: kantenVersatz, fertig: fertig, abwicklung: abwicklung, kette: kette, hinweise: hinweise, dxf: dxf
+    leiste: leiste, kantenVersatz: kantenVersatz, fertig: fertig, abwicklung: abwicklung, kette: kette, hinweise: hinweise, dxf: dxf
   };
 });
