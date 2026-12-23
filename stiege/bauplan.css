@@ -15,9 +15,13 @@
 .bp-kanten li{padding:7px 10px;border-radius:8px;background:var(--bg);border-left:5px solid var(--warn)}
 .bp-kanten li.gerade{border-left-color:var(--ja)}
 .bp-rahmen{background:var(--bg);border-radius:10px;padding:6px;margin-top:10px}
-.bp-teil{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.bp-teil h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;font-size:1.05rem}
-.bp-teil h4 small{color:var(--mut);font-weight:400;font-size:.85rem}
+.bp-falt{margin:.3em 0;padding:8px 12px;border-radius:10px;background:var(--card);box-shadow:0 1px 4px #0002}
+.bp-stufe h4{margin:20px 0 4px;font-size:1.12rem;border-top:2px solid var(--line);padding-top:12px}
+.bp-stufe h4+.klein{margin-top:0}
+.bp-teil,.bp-brett{margin-top:12px;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.bp-teil h5,.bp-brett h5{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 6px;font-size:1.05rem}
+.bp-brett h5 small{color:var(--mut);font-weight:400;font-size:.85rem;flex-basis:100%;order:6}
+.bp-bnr{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:8px;border:2px solid var(--acc);font-weight:700}
 .bp-id{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700}
 .bp-id.bp-fremd{background:var(--leiste);color:#2a2622}
 .bp-mass{flex-basis:100%;order:5;font-size:1.3rem;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums}
@@ -42,8 +46,13 @@ button.bp-schnitt{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap
 .bp-txt{font-size:12px;fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round}
 .bp-fett{font-weight:700} .bp-leise{fill:var(--mut);font-size:11px}
 .bp-winkel{font-size:11px;font-weight:700;fill:var(--acc2);paint-order:stroke;stroke:var(--holz);stroke-width:3px;stroke-linejoin:round}
+.bp-winkel.bp-frei{stroke:var(--bg)}
 .bp-idk{fill:var(--acc)} .bp-idt{font-size:11px;font-weight:700;fill:#fff}
 .bp-nrk{fill:var(--card);stroke:var(--mut);stroke-width:.8} .bp-nr{font-size:10px;font-weight:600;fill:var(--fg)}
+.bp-alt{fill:var(--wand);stroke:var(--mut);stroke-width:.7} .bp-leiste{fill:var(--leiste);stroke:var(--fg);stroke-width:.7}
+.bp-fuge{fill:var(--blau)} .bp-fugenlinie{stroke:var(--blau);stroke-width:2.2} .bp-bem{fill:none;stroke:var(--fg);stroke-width:.9}
+.bp-roh{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3} .bp-nase{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:2 2}
+.bp-rest{fill:var(--wand);opacity:.55} .bp-saege{stroke:var(--nein);stroke-width:1.4;stroke-dasharray:3 2}
 @media (prefers-color-scheme:dark){.bp-id,.bp-idt{color:#1c1a18;fill:#1c1a18} .bp-id.bp-fremd{color:#eee8e0}}
 
 @media (min-width:900px){

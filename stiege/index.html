@@ -131,7 +131,7 @@ table.punkte{width:auto;min-width:230px}
   .karte{break-after:page} .rollen{overflow:visible} .rollen svg{min-width:0} #uebersicht{break-after:page} .planFeld{max-width:300px}
 }
 </style>
-<link rel="stylesheet" href="bauplan.css?v=1">
+<link rel="stylesheet" href="bauplan.css?v=2">
 </head>
 <body>
 <script src="../menu.js" defer data-sperre="input,select,textarea,[data-akt='hinzufuegen'],[data-akt='entfernen'],[data-akt='import'],[data-akt='zuruecksetzen'],[data-akt='leeren'],[data-akt='tokenEntfernen'],[data-akt='handyVerbinden']"></script>
@@ -158,12 +158,12 @@ table.punkte{width:auto;min-width:230px}
       <li><b>Kontrolle:</b> Die letzte Diagonale jeder Stufe ist ein Kontrollmaß. Bis 3 mm Abweichung passt die Messung, darüber lieber nachmessen.</li>
       <li><b>Alter Überstand:</b> Einmal für die ganze Stiege messen, wie weit die alte Stufenkante über die Setzstufe darunter vorsteht, und beim Stufenprofil eintragen.</li>
       <li><b>Übersicht ansehen:</b> Dort setzt die Seite alle Stufen zusammen. Sieht das Bild aus wie die echte Stiege, stimmen die Maße im Großen.</li>
-      <li><b>Bauplan:</b> Für jede gemessene Stufe zeigt der Bauplan, aus welchen Parkettbrettern sie besteht: Länge, Breite und Winkel jedes Teils, jeden Schnitt der Reihe nach für die Tischkreissäge und welches Teil aus welchem Brett kommt. Am Handy lassen sich die Schnitte abhaken.</li>
+      <li><b>Bauplan:</b> Für jede gemessene Stufe zeigt der Bauplan die Stufe im Schnitt und von oben mit allen Winkeln, wie sich jedes Brett aufteilt (Vorderbrett, Schürze und Rückkantung kommen aus einem Brett), jedes Teil einzeln und jeden Schnitt der Reihe nach für die Tischkreissäge. Am Handy lassen sich die Schnitte abhaken.</li>
       <li><b>Zeichnungen:</b> für jedes Stufenbrett eine Zeichnung mit Maßen, zum Drucken oder als DXF-Datei für die Tischlerei.</li>
     </ol>
     <p><b>Worauf du achten solltest</b></p>
     <ul>
-      <li><b>Luft zur Wand:</b> Die Seite hält die Fuge zu jeder Wand zwischen 1 und 4 mm und wünscht sich 2 mm, das Band stellst du beim Bauplan ein. Läuft eine Wand nur leicht schief, bleibt der Schnitt gerade mit 90° und die Fuge wandert in diesem Band. Erst wenn das nicht reicht, gibt es einen Winkelschnitt. So wenig Luft verzeiht kaum Messfehler: Die Kontrolle sollte höchstens so weit abweichen wie die engste Fuge, sonst warnt die Seite. Die Fuge schließt du danach mit Acryl oder deckst sie mit einer Leiste ab.</li>
+      <li><b>Luft zur Wand:</b> Die Seite baut eher groß: An der engsten Stelle plant sie 1 mm Luft, an der weitesten höchstens 4 mm, das Band stellst du beim Bauplan ein. Läuft eine Wand nur leicht schief, bleibt der Schnitt gerade mit 90° und die Fuge wandert in diesem Band. Erst wenn das nicht reicht, gibt es einen Winkelschnitt. Wo es vor Ort zu eng wird, nimmst du mit dem Hobel ab. Weicht die Kontrolle einer Stufe stärker ab als die engste Fuge, warnt die Seite. Die Fuge schließt du danach mit Acryl oder deckst sie mit einer Leiste ab.</li>
       <li><b>Hinterfütterung:</b> Ist die alte Stufe vorne bündig mit der Setzstufe, bleibt hinter der Schürze ein Hohlraum. Dort gehört eine Leiste hinein, an die Setzstufe geklebt oder geschraubt und oben bündig mit der alten Stufe. Sie trägt den Überstand, wenn man auf die Kante tritt. Auf Mauerwerk hält sie mit Montagekleber oder mit Dübeln und Schrauben. Befestige sie, bevor du die Setzstufen lackierst, oder kleb den Streifen beim Lackieren ab: Kleber hält auf Lack nur so gut wie der Lack auf der Wand. Querschnitt und Längen stehen beim Stufenprofil und in der Zuschnittliste.</li>
       <li>Wände sind selten gerade. Schneide für die gewendelten Stufen und die Eckstufe zuerst eine Kartonschablone nach der Zeichnung und leg sie auf die Stufe.</li>
       <li>Die Maße der Zeichnungen gelten an der Sichtseite des Parketts. Die Gehrungen werden von der Rückseite geschnitten, dafür gibt es bei den Zeichnungen die gespiegelte Ansicht.</li>
@@ -210,7 +210,7 @@ table.punkte{width:auto;min-width:230px}
 
 <section id="bauplan">
   <h2>Bauplan für den Zuschnitt</h2>
-  <p class="klein">Jede Stufe besteht aus Parkettbrettern, die gleich mit der Vorderkante laufen: vorne das Vorderbrett mit der Gehrung, dahinter die weiteren Reihen, dazu Schürze und Rückkantung. Alle Maße in Millimeter an der Sichtseite. Am Queranschlag ist 0° der rechte Winkel. Grüner Rand: gerader Schnitt. Gelber Rand: Winkelschnitt. Tipp einen Schnitt an, um ihn abzuhaken.</p>
+  <p class="klein">Jede Stufe besteht aus Parkettbrettern, die gleich mit der Vorderkante laufen. Aus dem ersten Brett, dem Faltbrett, kommen nebeneinander das Vorderbrett, die Schürze und die Rückkantung, dahinter folgen die weiteren Reihen. Alle Maße in Millimeter an der Sichtseite. Am Queranschlag ist 0° der rechte Winkel. Grüner Rand: gerader Schnitt. Gelber Rand: Winkelschnitt. Tipp einen Schnitt an, um ihn abzuhaken.</p>
   <details class="kasten bp-einstKasten">
     <summary>Einstellungen: Bretter, Fugenband, Sägeblatt</summary>
     <div id="bpEinst"></div>
@@ -262,13 +262,13 @@ table.punkte{width:auto;min-width:230px}
 </section>
 
 <p id="standMeldung" role="status" hidden></p>
-<script src="geometrie.js?v=10"></script>
+<script src="geometrie.js?v=11"></script>
 <script src="zeichnung.js?v=11"></script>
 <script src="speicher.js?v=1"></script>
 <script src="abgleich.js?v=3"></script>
 <script src="qr.js?v=1"></script>
-<script src="zuschnitt.js?v=1"></script>
-<script src="bauplan.js?v=1"></script>
-<script src="app.js?v=17"></script>
+<script src="zuschnitt.js?v=2"></script>
+<script src="bauplan.js?v=2"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

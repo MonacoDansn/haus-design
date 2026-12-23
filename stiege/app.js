@@ -9,23 +9,22 @@
     setItem: function (k, v) { window.localStorage.setItem(k, v); }
   }, SCHLUESSEL);
   var STANDARD = { ueberstand: 30, schuerze: 45, rueckkantung: 25, staerke: 11, fugeWand: 2, fugeHinten: 0, altUeberstand: 0, setzstufe: 0,
-    fugeMin: 1, fugeMax: 4, brettBreite: 170, brettLaenge: 1800, reiheVorne: 140, saegeblatt: 3 };
+    fugeMin: 1, fugeMax: 4, brettBreite: 170, brettLaenge: 1800, blatt: 5, vorderbrett: 0 };
   var EINST = [
     { key: 'ueberstand', name: 'Überstand', hilfe: 'So weit steht die neue Vorderkante vor der Setzstufe darunter.' },
     { key: 'schuerze', name: 'Schürze', hilfe: 'Sichtbare Höhe der gefalteten Vorderkante. 0 ergibt ein flaches Brett ohne Faltung.' },
-    { key: 'rueckkantung', name: 'Rückkantung', hilfe: 'Streifen, der unten wieder nach hinten gefaltet wird. 0 heißt keine.' },
+    { key: 'rueckkantung', name: 'Rückkantung', hilfe: 'Streifen, der unten wieder nach hinten gefaltet wird. 0 heißt keine. Im Bauplan gilt das Maß als Wunsch: Die Rückkantung wird so breit, wie im Faltbrett Platz bleibt.' },
     { key: 'staerke', name: 'Materialstärke', hilfe: 'Dicke der Parkettbretter.' },
-    { key: 'fugeWand', name: 'Wandfuge je Seite', hilfe: 'Gewünschte Luft zwischen Brett und Wand, links und rechts. Du misst von Wand zu Wand, die Seite zieht die Fuge ab. Für gerade Schnitte darf sie in dem Band wandern, das beim Bauplan eingestellt ist.' },
-    { key: 'fugeHinten', name: 'Fuge hinten', hilfe: 'Kleinste Luft zur nächsten Setzstufe. Läuft sie leicht schief, bleibt der Längsschnitt gerade und die Fuge wird an einem Ende größer. Stößt das Brett an eine neue Setzstufenverkleidung, hier deren Dicke eintragen.' },
+    { key: 'fugeHinten', name: 'Fuge hinten', hilfe: 'Kleinste Luft zur nächsten Setzstufe. Läuft sie leicht schief, bleibt der Längsschnitt gerade und die Fuge wird an einem Ende größer. Stößt das Brett an eine neue Setzstufenverkleidung, hier deren Dicke eintragen. Die Luft zur Wand links und rechts stellst du beim Bauplan ein.' },
     { key: 'altUeberstand', name: 'Alter Überstand', hilfe: 'So weit steht die alte Stufenkante heute über die Setzstufe darunter vor. Einmal messen, 0 wenn bündig.' },
     { key: 'setzstufe', name: 'Neue Setzstufe', hilfe: 'Dicke einer neuen Verkleidung der Setzstufen. 0, wenn die Setzstufen bleiben, wie sie sind.' },
     /* wo: 'bauplan' = diese Felder stehen im Abschnitt Bauplan */
-    { key: 'fugeMin', wo: 'bauplan', name: 'Fuge zur Wand mindestens', hilfe: 'So eng darf die Fuge an ihrer engsten Stelle werden.' },
-    { key: 'fugeMax', wo: 'bauplan', name: 'Fuge zur Wand höchstens', hilfe: 'So weit darf sie an ihrer weitesten Stelle werden. In diesem Band wählt die Seite gerade Schnitte, wo es geht.' },
+    { key: 'fugeMin', wo: 'bauplan', name: 'Fuge zur Wand mindestens', hilfe: 'So eng plant die Seite die Fuge an ihrer engsten Stelle. Die Teile werden damit eher groß, zu Enges nimmst du vor Ort mit dem Hobel ab.' },
+    { key: 'fugeMax', wo: 'bauplan', name: 'Fuge zur Wand höchstens', hilfe: 'So weit darf sie an ihrer weitesten Stelle werden. In diesem Band bleiben die Schnitte gerade mit 90°, erst darüber gibt es einen Winkelschnitt.' },
     { key: 'brettBreite', wo: 'bauplan', name: 'Brettbreite nutzbar', hilfe: 'Breite der Sichtseite, nachdem die Nase weggeschnitten ist.' },
     { key: 'brettLaenge', wo: 'bauplan', max: 10000, name: 'Brettlänge', hilfe: 'Länge eines Parkettbretts.' },
-    { key: 'reiheVorne', wo: 'bauplan', name: 'Breite Vorderbrett', hilfe: 'Sichtbare Breite der vordersten Reihe, auf jeder Stufe gleich. Die restliche Tiefe wird in gleich breite Reihen geteilt.' },
-    { key: 'saegeblatt', wo: 'bauplan', name: 'Sägeblatt', hilfe: 'Schnittbreite des Sägeblatts. Sie zählt bei der Verteilung der Teile auf die Bretter.' }
+    { key: 'blatt', wo: 'bauplan', name: 'Sägeblatt', hilfe: 'Schnittbreite des Sägeblatts. So viel kostet jeder gerade Schnitt, ein Gehrungsschnitt mit 45° das 1,41-fache.' },
+    { key: 'vorderbrett', wo: 'bauplan', name: 'Breite Vorderbrett', hilfe: 'Sichtbare Breite der vordersten Reihe, auf jeder Stufe gleich. 0 heißt: Die Seite wählt sie so, dass Vorderbrett, Schürze und Rückkantung aus einem Brett kommen.' }
   ];
 
   /* Abgleich mit dem Repository: Die Maße liegen dort als Datei in einem eigenen Zweig. */
@@ -359,7 +358,7 @@
       }
       r.kontrolle.forEach(function (k) {
         var a = Math.abs(k.abw), kl = a > 6 ? 'schlecht' : a > 3 ? 'pruefen' : 'gut';
-        var urteil = a > 6 ? 'Das ist zu viel, bitte die Stufe nachmessen.' : a > 3 ? 'Brauchbar, nachmessen empfohlen.' : a > (Number(zustand.einst.fugeWand) || 0) ? 'Für die Form in Ordnung.' : 'Passt.';
+        var urteil = a > 6 ? 'Das ist zu viel, bitte die Stufe nachmessen.' : a > 3 ? 'Brauchbar, nachmessen empfohlen.' : a > (Number(zustand.einst.fugeMin) || 0) ? 'Für die Form in Ordnung.' : 'Passt.';
         h += '<p class="' + kl + '">Kontrolle ' + k.key + ': gemessen ' + z1(k.gemessen) + ', aus den anderen Maßen ' + z1(k.berechnet) + ', Abweichung <b>' + z1(a) + ' mm</b>. ' + urteil + '</p>';
       });
       var fuge = Infinity;                       // engste Stelle der geplanten Wandfugen

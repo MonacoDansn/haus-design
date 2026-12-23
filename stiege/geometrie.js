@@ -315,13 +315,14 @@
     });
   }
 
-  /* Fugenband: zwischen welchen Werten die Luft zur Wand liegen darf. Ohne fugeMin und fugeMax gilt genau die Wandfuge. */
+  /* Fugenband: zwischen welchen Werten die Luft zur Wand liegen darf. Ohne fugeMin und fugeMax gilt genau die Wandfuge.
+     Mit Band wird eher groß gebaut: Die engste Stelle bekommt die kleinste erlaubte Fuge, zu Enges nimmt der Hobel ab. */
   function fugenband(e) {
     var ziel = zahl(e.fugeWand);
-    var a = (typeof e.fugeMin === 'number' && isFinite(e.fugeMin)) ? e.fugeMin : ziel;
-    var b = (typeof e.fugeMax === 'number' && isFinite(e.fugeMax)) ? e.fugeMax : ziel;
+    var hatBand = (typeof e.fugeMin === 'number' && isFinite(e.fugeMin)) && (typeof e.fugeMax === 'number' && isFinite(e.fugeMax));
+    var a = hatBand ? e.fugeMin : ziel, b = hatBand ? e.fugeMax : ziel;
     var lo = Math.max(0, Math.min(a, b)), hi = Math.max(a, b, lo);
-    return { lo: lo, hi: hi, ziel: Math.max(lo, Math.min(hi, ziel)) };
+    return { lo: lo, hi: hi, ziel: hatBand ? lo : ziel, gross: hatBand };
   }
 
   function drehen(u, grad) {
@@ -401,7 +402,9 @@
         var d = (mass - ziele[j]) * schraeg;           // um d nach innen: das Maß wird kleiner, die Fuge um d größer
         if (Math.abs(d) < 1e-9) return true;
         var g1 = L.q + d - L.s1, g2 = L.q + d - L.s2;
-        if (Math.min(g1, g2) >= L.lo - 1e-9 && Math.max(g1, g2) <= L.hi + 1e-9) { L.q += d; setzen(k); return true; }
+        // Eher groß bauen: Beim Runden auf ganze Millimeter darf die engste Stelle bis 0,5 mm unter die kleinste Fuge gehen, nie unter 0.
+        var unten = band.gross ? Math.max(Math.min(L.lo, 0), L.lo - 0.5) : L.lo;
+        if (Math.min(g1, g2) >= unten - 1e-9 && Math.max(g1, g2) <= L.hi + 1e-9) { L.q += d; setzen(k); return true; }
       }
       return false;
     }
