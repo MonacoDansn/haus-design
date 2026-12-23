@@ -16,7 +16,8 @@
     {pfad:'', titel:'Start'},
     {pfad:'raeume/', titel:'Vorher/Nachher'},
     {pfad:'badumbau/', titel:'Bad-Umbau', auch:['bad/']},
-    {pfad:'stiege/', titel:'Treppenmaße'}
+    {pfad:'stiege/', titel:'Treppenmaße'},
+    {pfad:'zufahrt/', titel:'Zufahrt'}
   ];
   var hier = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
   function aktiv(s){

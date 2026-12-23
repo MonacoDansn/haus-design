@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Baut die Haus-Seite: Startseite, Raum-Übersicht, je Raum eine Unterseite, Übersicht Bad-Umbau.
+"""Baut die Haus-Seite: Startseite, Raum-Übersicht, je Raum eine Unterseite, Übersichten Bad-Umbau und Zufahrt.
 
 Aufruf im Hauptordner des Repos:   python werkzeug/bauen.py
+Interaktiven Lageplan übernehmen:  python werkzeug/bauen.py --lageplan <Datei.html>
 
 Quelle ist alle.html: alle Räume auf einer Seite, so wie sie früher als index.html erzeugt wurde.
 Kommt von dort eine neue Fassung, wird sie als alle.html abgelegt und dieses Skript neu gestartet.
@@ -10,10 +11,17 @@ Kommt von dort eine neue Fassung, wird sie als alle.html abgelegt und dieses Skr
 Erzeugt:  index.html, haus.css,
           raeume/index.html, raeume/<Nr>/index.html, raeume/vorschlaege.css, raeume/vorschlaege.js,
           badumbau/index.html, badumbau/skizzen/index.html,
-          img/vorschau/<Nr>.jpg, img/vorschau/vorher-nachher.jpg, img/vorschau/skizzen.jpg
+          zufahrt/index.html, zufahrt/archiv/index.html,
+          img/vorschau/<Nr>.jpg, img/vorschau/vorher-nachher.jpg, img/vorschau/skizzen.jpg,
+          img/vorschau/zufahrt-*.jpg (aus Seite 1 der PDFs, braucht das Python-Paket PyMuPDF)
 Bleibt unberührt:  bad/, stiege/, menu.js, alle.html und alle übrigen Bilder.
-Die Vorschaubilder bad3d.jpg, stahlrahmen.jpg, stiege.jpg, komponentenliste.jpg und materialliste.jpg
-in img/vorschau/ werden von Hand abgelegt (Bildschirmfotos).
+Die Vorschaubilder bad3d.jpg, stahlrahmen.jpg, stiege.jpg, komponentenliste.jpg, materialliste.jpg
+und zufahrt-lageplan-interaktiv.jpg in img/vorschau/ werden von Hand abgelegt (Bildschirmfotos).
+
+Zufahrt: Die PDFs werden von Hand nach zufahrt/plaene/ (aktuell) und zufahrt/archiv/ (überholt) kopiert
+und unten in ZUFAHRT bzw. ZUFAHRT_ARCHIV eingetragen. Der interaktive Lageplan ist im Original ein
+HTML-Bruchstück ohne Kopf, das Schriften von Google nachlädt: --lageplan macht daraus
+zufahrt/lageplan/index.html als eigene Seite ohne fremde Nachladungen und mit dem Menü.
 """
 import hashlib
 import html
@@ -56,6 +64,74 @@ SKIZZEN = {
     "07_duschwand_aussen_heizkoerper_dachfenster": "Duschwand außen mit Heizkörper und Dachfenster",
 }
 
+# Zufahrt und Garage. Je Kachel: Ziel ab dem Hauptordner, Vorschaubild, Titel, Text, Stand,
+# Ausschnitt von Seite 1 für das Vorschaubild (Anteile der Seite: links, oben, rechts, unten; None = Bild von Hand)
+PLAN_HOCH = (0.045, 0.030, 0.700, 0.377)    # Planentwürfe: Blatt 1 im Hochformat, oben die Garage
+STUDIE_QUER = (0.034, 0.100, 0.630, 0.732)  # Studien und Lageplan: Blatt 1 im Querformat, links die Karte
+ZP = "zufahrt/plaene/"
+ZA = "zufahrt/archiv/"
+ZUFAHRT = [
+    ("Aktuelle Entwürfe", "Zwei Wege zum Abstellplatz auf Kellerniveau: mit Garage (Plan B) oder ohne Garage (Plan C).", [
+        (ZP + "Planentwurf_B_Doppelgarage_5Stufen_Burgfriedstrasse114_Rev3.pdf", "zufahrt-plan-b.jpg",
+         "Plan B: Doppelgarage mit Gründach (PDF)",
+         "Doppelgarage am Westgiebel, 5 Stufen unter dem Keller, Rasen auf dem Dach. Zufahrt 57,1 m, höchstens 9,4 %.",
+         "Rev. 3 vom 16.10.2026 · 4 Blätter A3", PLAN_HOCH),
+        (ZP + "Planentwurf_C_Parkflaeche_Kellerzugang_Burgfriedstrasse114.pdf", "zufahrt-plan-c.jpg",
+         "Plan C: Parkfläche mit Kellerzugang (PDF)",
+         "Ohne Garage: ebene Parkfläche für 2 Pkw, neuer Kellerzugang, Böschungen statt Mauern, kein Abtransport von Aushub. "
+         "Zufahrt 59,8 m, höchstens 11,9 %.",
+         "Stand 14.12.2026 · 3 Blätter A3", (0.045, 0.030, 0.820, 0.441)),
+    ]),
+    ("Grundlagen und Studien", "Lageplan, Flächen und der frühere Stand mit Carport.", [
+        (ZP + "Uebersicht_Gst3222_Restflaeche_Burgfriedstrasse114.pdf", "zufahrt-uebersicht.jpg",
+         "Übersicht Grundstück 3222 (PDF)",
+         "Was vom Hang über der Steinmauer bleibt, wenn die Zufahrt nach Plan B gebaut ist: Flächen, Schnitt und Ideen zur Nutzung.",
+         "Stand 16.10.2026 · 1 Blatt A3", (0.033, 0.100, 0.633, 0.737)),
+        (ZP + "Lageplan_Staudenweg29_Gst3222.pdf", "zufahrt-lageplan.jpg",
+         "Lageplan Grundstück 3222 (PDF)",
+         "Grenzen, Gelände, Gefälle, Stützmauer und Zäune, dazu Geländeschnitte, Grenzlängen und Grenzpunkte.",
+         "Stand 15.10.2026 · 2 Blätter A3", (0.033, 0.150, 0.600, 0.751)),
+        ("zufahrt/lageplan/", "zufahrt-lageplan-interaktiv.jpg",
+         "Lageplan interaktiv",
+         "Derselbe Lageplan zum Umschalten: Gelände oder Luftbild, Höhenlinien, Gefälle und Schnitte.",
+         "Stand 15.10.2026", None),
+        (ZP + "Zufahrtsstudie_Burgfriedstrasse114_RevC.pdf", "zufahrt-studie-c.jpg",
+         "Zufahrtsstudie Rev. C (PDF)",
+         "Früherer Stand mit Carport statt Garage: zwei Lagen im Vergleich, noch mit angenommener Kellerhöhe.",
+         "Stand 15.10.2026 · 2 Blätter A3", (0.110, 0.060, 0.550, 0.527)),
+    ]),
+]
+ZUFAHRT_ARCHIV = [
+    (ZA + "Planentwurf_B_Doppelgarage_5Stufen_Burgfriedstrasse114_Rev2.pdf", "zufahrt-archiv-b-rev2.jpg",
+     "Plan B, Rev. 2 (PDF)", "Wie Rev. 3, noch ohne die Flügelmauern am Tor. Abgelöst durch Rev. 3.",
+     "16.10.2026 · 4 Blätter A3", PLAN_HOCH),
+    (ZA + "Planentwurf_B_Doppelgarage_5Stufen_Burgfriedstrasse114.pdf", "zufahrt-archiv-b-5stufen.jpg",
+     "Plan B, 5 Stufen, erste Fassung (PDF)", "Erste Fassung mit 5 Stufen, Betonsteinpflaster, noch ohne die spätere Entwässerung.",
+     "16.10.2026 · 4 Blätter A3", PLAN_HOCH),
+    (ZA + "Planentwurf_B_Doppelgarage_4Stufen_Burgfriedstrasse114.pdf", "zufahrt-archiv-b-4stufen.jpg",
+     "Plan B, 4 Stufen (PDF)", "Vorgänger mit 4 Stufen, lichte Höhe 2,38 m, Zufahrt höchstens 9,5 %.",
+     "16.10.2026 · 4 Blätter A3", PLAN_HOCH),
+    (ZA + "Planentwurf_A_Doppelgarage_stufenlos_Burgfriedstrasse114.pdf", "zufahrt-archiv-a.jpg",
+     "Plan A: stufenlos (verworfen, PDF)", "Verworfen. Garage auf Kellerniveau ohne Stufen, lichte Höhe 2,20 m, Zufahrt höchstens 10,9 %.",
+     "16.10.2026 · 4 Blätter A3", PLAN_HOCH),
+    (ZA + "Planentwurf_Doppelgarage_Zufahrt_Burgfriedstrasse114_v1.pdf", "zufahrt-archiv-v1.jpg",
+     "Erster Garagenentwurf (PDF)", "Garage stufenlos, Dach als Terrasse, Zufahrt gerade am Zaun mit höchstens 12,4 %.",
+     "16.10.2026 · 4 Blätter A3", PLAN_HOCH),
+    (ZA + "Zufahrtsstudie_Burgfriedstrasse114_RevB.pdf", "zufahrt-archiv-studie-b.jpg",
+     "Zufahrtsstudie Rev. B (PDF)", "Varianten Ost und Süd auf Kellerniveau. Die Variante Ost über den Weg der Wohnanlage ist nicht möglich und verworfen.",
+     "15.10.2026 · 2 Blätter A3", STUDIE_QUER),
+    (ZA + "Zufahrtsstudie_Burgfriedstrasse114_RevA.pdf", "zufahrt-archiv-studie-a.jpg",
+     "Zufahrtsstudie Rev. A (PDF)", "Erste Studie: Zufahrt zu einem Stell- und Wendeplatz oder bis auf Hausniveau.",
+     "15.10.2026 · 2 Blätter A3", STUDIE_QUER),
+]
+ZUFAHRT_HINWEIS = ('<p class="hinweis"><b>Entwurf, kein Einreichplan.</b> Alle Pläne sind Studien als Grundlage für die weitere Planung. '
+                   "Einen Einreichplan muss ein befugter Planverfasser prüfen und unterfertigen. Die Grenzen stammen aus dem Grenzkataster, "
+                   "Gelände und Höhen aus dem Laserscan: vor der Planung vor Ort einmessen lassen.</p>")
+ZUFAHRT_QUELLEN = ('<p class="hinweis">Datengrundlagen der Pläne: Kataster © <a href="https://www.bev.gv.at/">BEV</a> (CC BY 4.0) · '
+                   "Geländemodell aus dem Laserscan © Land Salzburg, SAGIS · "
+                   'Luftbild: Datenquelle <a href="https://www.basemap.at/">basemap.at</a> (CC BY 4.0). '
+                   "Die Pläne sind daraus abgeleitet und bearbeitet.</p>")
+
 # Bedienelemente der Raumseiten, die erst nach dem PIN reagieren (siehe menu.js)
 SPERRE = ".daumen button,.chip,#zuruck,#senden,textarea"
 
@@ -72,17 +148,21 @@ h2{margin:1.6em 0 0;font-size:1.35rem;scroll-margin-top:12px}
 h2+p{color:var(--mut);margin:.2em 0 0}
 h3{margin:1.2em 0 0;font-size:1.05rem;color:var(--mut);font-weight:600}
 .kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px;margin-top:10px}
-.kacheln.gross{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:20px;margin-top:16px}
+.kacheln.gross{grid-template-columns:repeat(4,1fr);gap:20px;margin-top:16px}
+.kacheln.mittel{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:20px}
+@media (max-width:1100px){.kacheln.gross{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.kacheln.gross{grid-template-columns:1fr}}
 .kachel{display:flex;flex-direction:column;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002;color:inherit;text-decoration:none;border:2px solid transparent}
 .kachel:hover,.kachel:focus-visible{border-color:var(--acc);outline:none}
 .kachel img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#8882}
 .kachel .txt{padding:10px 14px 14px;display:flex;flex-direction:column;gap:2px}
 .kachel b{font-size:1.05rem;color:var(--acc);text-wrap:balance}
-.kacheln.gross .kachel b{font-size:1.25rem}
+.kacheln.gross .kachel b,.kacheln.mittel .kachel b{font-size:1.2rem}
 .kachel span span{color:var(--mut);font-size:.9rem}
 .kachel .stand:empty{display:none}
 .kachel .stand{color:var(--fg);font-size:.85rem}
 .hinweis{color:var(--mut);font-size:.9rem;max-width:72ch}
+.hinweis a{color:var(--acc)} .hinweis b{color:var(--fg)}
 .skizzen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:18px;margin-top:14px}
 figure{margin:0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}
 figure img{display:block;width:100%;height:auto;background:#fff}
@@ -143,6 +223,51 @@ def collage(quellen, ziel, feld=(400, 300)):
     blatt.save(ziel, quality=80, optimize=True)
 
 
+def pdf_vorschau(pdf, ziel, ausschnitt, groesse=(720, 540)):
+    """Vorschaubild aus Seite 1 eines PDF. ausschnitt = (links, oben, rechts, unten) als Anteile der Seite."""
+    if ziel.exists() and ziel.stat().st_mtime >= pdf.stat().st_mtime:
+        return True
+    try:
+        import fitz  # PyMuPDF
+    except ImportError:
+        return False
+    from PIL import Image, ImageOps
+    blatt = fitz.open(str(pdf))[0]
+    r = blatt.rect
+    x0, y0, x1, y1 = ausschnitt
+    clip = fitz.Rect(r.x0 + x0 * r.width, r.y0 + y0 * r.height, r.x0 + x1 * r.width, r.y0 + y1 * r.height)
+    zoom = 2.0 * groesse[0] / clip.width
+    pm = blatt.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=clip, alpha=False)
+    bild = Image.frombytes("RGB", (pm.width, pm.height), pm.samples)
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ImageOps.fit(bild, groesse, Image.LANCZOS, centering=(0.5, 0.5)).save(ziel, quality=84, optimize=True)
+    return True
+
+
+def lageplan_uebernehmen(quelle_pfad):
+    """Macht aus dem interaktiven Lageplan (HTML-Bruchstück ohne Kopf) die Seite zufahrt/lageplan/index.html."""
+    text = lies(quelle_pfad)
+    text, n = re.subn(r'<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', "", text)
+    fremd = [u for u in re.findall(r'https?://[^\s"\'<>)]+', text) if "www.w3.org" not in u]
+    assert not fremd, "Der Lageplan lädt noch Fremdes nach: %s" % fremd[:3]
+    assert "<html" not in text.lower() and "<body" not in text.lower(), "erwartet wird ein Bruchstück ohne html und body"
+    schnitt = text.find("</style>") + len("</style>")
+    assert schnitt > len("</style>") and "<title>" in text[:schnitt], "Titel und Stil am Anfang nicht gefunden"
+    seite_html = """<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+%s
+<style>:root{--fg:var(--ink);--card:var(--sheet);--line:var(--rule);--acc:var(--slope)}</style>
+</head><body>
+%s
+<script src="../../menu.js" defer></script>
+</body></html>
+""" % (text[:schnitt].strip(), text[schnitt:].strip())
+    schreib(ROOT / "zufahrt" / "lageplan" / "index.html", seite_html)
+    print("Lageplan übernommen: zufahrt/lageplan/index.html (%d Schrift-Verweise entfernt)" % n)
+
+
 def kachel(ziel, bild, titel, text="", zusatz=""):
     return ('<a class="kachel" href="%s"><img src="%s" alt="" loading="lazy" width="720" height="540">'
             '<span class="txt"><b>%s</b>%s%s</span></a>' % (ziel, bild, titel, "<span>%s</span>" % text if text else "", zusatz))
@@ -167,6 +292,10 @@ def seite(titel, rel, kopf, inhalt, vers, skript=""):
 
 
 def main():
+    if len(sys.argv) > 1:
+        if len(sys.argv) == 3 and sys.argv[1] == "--lageplan":
+            return lageplan_uebernehmen(Path(sys.argv[2]))
+        sys.exit("Aufruf: python werkzeug/bauen.py   oder   python werkzeug/bauen.py --lageplan <Datei.html>")
     quelle_pfad = ROOT / "alle.html"
     if not quelle_pfad.exists():
         sys.exit("alle.html fehlt: die Seite mit allen Räumen als alle.html in den Hauptordner legen.")
@@ -232,7 +361,16 @@ def main():
     skizzen = sorted((ROOT / "badumbau" / "skizzen").glob("*.png"))
     if skizzen:
         vorschau(skizzen[0], vdir / "skizzen.jpg", rand=True)
-    for name in ["vorher-nachher.jpg", "stiege.jpg"] + [b[1] for b in BAD]:
+    zufahrt_alle = [k for _, _, liste in ZUFAHRT for k in liste] + ZUFAHRT_ARCHIV
+    for ziel, bild, _, _, _, ausschnitt in zufahrt_alle:
+        if not (ROOT / ziel).exists():
+            print("Hinweis: Datei fehlt:", ziel)
+        elif ausschnitt and not pdf_vorschau(ROOT / ziel, vdir / bild, ausschnitt):
+            print("Hinweis: PyMuPDF fehlt, Vorschaubild nicht erzeugt:", "img/vorschau/" + bild)
+    archivbilder = [vdir / k[1] for k in ZUFAHRT_ARCHIV if (vdir / k[1]).exists()]
+    if len(archivbilder) >= 4:
+        collage([archivbilder[i] for i in (3, 0, 5, 4)] if len(archivbilder) >= 6 else archivbilder[:4], vdir / "zufahrt-archiv.jpg")
+    for name in ["vorher-nachher.jpg", "stiege.jpg", "zufahrt-archiv.jpg"] + [b[1] for b in BAD] + [k[1] for k in zufahrt_alle]:
         if not (vdir / name).exists():
             print("Hinweis: Vorschaubild fehlt:", "img/vorschau/" + name)
 
@@ -285,8 +423,31 @@ def main():
         return "<div class=\"kacheln\">\n" + "\n".join(
             kachel(rel + ziel, "%simg/vorschau/%s" % (rel, bild), titel, text) for ziel, bild, titel, text in BAD) + "\n</div>"
 
+    def plankachel(rel, k):
+        ziel, bild, titel, text, stand, _ = k
+        return kachel(rel + ziel, "%simg/vorschau/%s" % (rel, bild), titel, text, '<span class="stand">%s</span>' % stand)
+
+    archivkachel = ("zufahrt/archiv/", "zufahrt-archiv.jpg", "Archiv",
+                    "Ältere Fassungen zum Nachschlagen: frühere Garagenentwürfe, die verworfene Variante A und die ersten Zufahrtsstudien.",
+                    "%d Pläne" % len(ZUFAHRT_ARCHIV), None)
+
+    def zufahrtkacheln(rel, gegliedert):
+        teile = []
+        if gegliedert:
+            for i, (titel, text, liste) in enumerate(ZUFAHRT):
+                teile.append('<h2>%s</h2>\n<p>%s</p>\n<div class="kacheln%s">' % (titel, text, "" if i else " mittel"))
+                teile += [plankachel(rel, k) for k in liste]
+                teile.append("</div>")
+            teile.append('<h2>Ältere Fassungen</h2>\n<p>Abgelöste und verworfene Stände.</p>\n<div class="kacheln">')
+            teile += [plankachel(rel, archivkachel), "</div>"]
+        else:
+            teile.append('<div class="kacheln">')
+            teile += [plankachel(rel, k) for _, _, liste in ZUFAHRT for k in liste] + [plankachel(rel, archivkachel), "</div>"]
+        return "\n".join(teile)
+
     n_vor = sum(r["anzahl"] for r in raeume)
     start = """<div class="kacheln gross">
+%s
 %s
 %s
 %s
@@ -296,14 +457,18 @@ def main():
 %s
 <h2 id="badumbau">Bad-Umbau</h2>
 <p>Planung des neuen Bads im Obergeschoss.</p>
+%s
+<h2 id="zufahrt">Zufahrt und Garage</h2>
+<p>Entwürfe für die Zufahrt auf Kellerniveau, mit Garage oder mit Parkfläche.</p>
 %s""" % (
         kachel("raeume/", "img/vorschau/vorher-nachher.jpg", "Vorher/Nachher", "%d Räume mit %d Vorschlägen, mit Vorschaubild je Raum." % (len(raeume), n_vor)),
         kachel("badumbau/", "img/vorschau/bad3d.jpg", "Bad-Umbau", "3D-Modell, Stahlrahmen, Skizzen, Komponentenliste und Materialliste."),
         kachel("stiege/", "img/vorschau/stiege.jpg", "Treppenmaße", "Die Stiege Stufe für Stufe aufmessen und Zeichnungen für die Stufenbretter bekommen."),
-        raumkacheln(""), badkacheln(""))
+        kachel("zufahrt/", "img/vorschau/zufahrt-plan-b.jpg", "Zufahrt und Garage", "Pläne für die Zufahrt auf Kellerniveau: Doppelgarage mit Gründach oder Parkfläche mit Kellerzugang, dazu Lageplan und Studien."),
+        raumkacheln(""), badkacheln(""), zufahrtkacheln("", False))
     schreib(ROOT / "index.html", seite(
         "Umgestaltung Haus", "",
-        "<h1>Umgestaltung Haus</h1><p>Alle Umbaupläne an einem Ort: die Vorher/Nachher-Vorschläge je Raum, der Bad-Umbau mit 3D-Modell und Unterlagen, und das Aufmaß der Stiege.</p>",
+        "<h1>Umgestaltung Haus</h1><p>Alle Umbaupläne an einem Ort: die Vorher/Nachher-Vorschläge je Raum, der Bad-Umbau mit 3D-Modell und Unterlagen, das Aufmaß der Stiege und die Pläne für Zufahrt und Garage.</p>",
         start, vers, STAND_JS))
 
     schreib(ROOT / "raeume" / "index.html", seite(
@@ -333,7 +498,22 @@ def main():
             'Geplant ist es inzwischen mittig an der Türwand, so wie im <a href="../../bad/">3D-Modell</a>.</p>\n'
             '<div class="skizzen">\n' + bilder + "\n</div>", vers))
 
-    print("gebaut: %d Räume, %d Vorschläge, %d Bereiche" % (len(raeume), n_vor, len(gruppen)))
+    schreib(ROOT / "zufahrt" / "index.html", seite(
+        "Zufahrt und Garage · Umgestaltung Haus", "../",
+        '<p class="pfad"><a href="../">Start</a> › Zufahrt und Garage</p><h1>Zufahrt und Garage</h1>'
+        "<p>Entwürfe für eine Zufahrt vom Staudenweg auf Kellerniveau, über den Grünstreifen an der Grenze zum Grundstück 3222: "
+        "mit Doppelgarage unter einem Rasendach oder als Parkfläche mit neuem Kellerzugang.</p>",
+        ZUFAHRT_HINWEIS + "\n" + zufahrtkacheln("../", True) + "\n" + ZUFAHRT_QUELLEN, vers))
+
+    schreib(ROOT / "zufahrt" / "archiv" / "index.html", seite(
+        "Archiv · Zufahrt und Garage", "../../",
+        '<p class="pfad"><a href="../../">Start</a> › <a href="../">Zufahrt und Garage</a> › Archiv</p><h1>Archiv Zufahrt und Garage</h1>'
+        "<p>Ältere Fassungen zum Nachschlagen. Maßgeblich sind die aktuellen Entwürfe auf der Seite davor.</p>",
+        ZUFAHRT_HINWEIS + '\n<div class="kacheln">\n' + "\n".join(plankachel("../../", k) for k in ZUFAHRT_ARCHIV) + "\n</div>\n"
+        + ZUFAHRT_QUELLEN, vers))
+
+    print("gebaut: %d Räume, %d Vorschläge, %d Bereiche, %d Pläne zur Zufahrt"
+          % (len(raeume), n_vor, len(gruppen), len(zufahrt_alle)))
 
 
 if __name__ == "__main__":
