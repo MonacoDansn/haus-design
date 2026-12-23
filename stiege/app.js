@@ -95,7 +95,12 @@
      Was dort von der Vorlage abweicht, gilt als Eingabe und bekommt die Zeit 1. */
   function gespeicherterStand() {
     var roh = SP.lesen(), z = pruefeZustand(roh);
-    if (z && roh.einstZeit === undefined) A.altbestand(z, neuerZustand());
+    if (z && roh.einstZeit === undefined) {
+      // Die erste Fassung der Seite hatte 3 mm Wandfuge als Vorgabe, gewünscht sind 2 mm. Ein alter Stand, der noch die
+      // 3 mm trägt, würde sie sonst beim ersten Abgleich als eigene Einstellung auf alle Geräte bringen.
+      if (z.einst.fugeWand === 3) z.einst.fugeWand = STANDARD.fugeWand;
+      A.altbestand(z, neuerZustand());
+    }
     return z;
   }
   function laden() {

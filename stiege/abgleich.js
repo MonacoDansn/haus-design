@@ -3,8 +3,9 @@
 
    Grundsatz: Jeder Teil des Stands trägt die Zeit seiner letzten Änderung (jede Stufe, die Einstellungen, die Anzahl
    der Stufen). Beim Mischen zweier Stände gilt je Teil die spätere Änderung. So gehen Maße vom Handy nicht verloren,
-   nur weil am PC inzwischen etwas anderes geändert wurde. Bei gleicher Zeit gilt der Stand aus dem Repository,
-   damit alle Geräte beim selben Stand landen. Zeit 0 heißt: unberührte Vorlage. */
+   nur weil am PC inzwischen etwas anderes geändert wurde. Bei gleicher Zeit gewinnt die Stufe mit mehr eingetragenen
+   Maßen, sonst der Stand aus dem Repository, damit alle Geräte beim selben Stand landen.
+   Zeit 0 heißt: unberührte Vorlage. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -79,13 +80,19 @@
     return z;
   }
 
-  /* Mischt den Stand des Geräts mit dem aus dem Repository. Ergebnis ist ein neues Dokument. */
+  function anzahlMasse(s) {
+    return Object.keys(s.masse).filter(function (k) { return String(s.masse[k]).trim() !== ''; }).length;
+  }
+
+  /* Mischt den Stand des Geräts mit dem aus dem Repository. Ergebnis ist ein neues Dokument.
+     Gleiche Zeit kommt vor allem beim ersten Abgleich alter Stände vor (alle mit Zeit 1): Dann darf eine Stufe,
+     an der auf einem Gerät nur etwas umgestellt wurde, die gemessene Stufe des anderen Geräts nicht verdrängen. */
   function mischen(lokal, fern) {
     var l = dokument(lokal), f = dokument(fern);
     var n = (l.anzahlZeit > f.anzahlZeit ? l : f).stufen.length, stufen = [];
     for (var i = 0; i < n; i++) {
       var a = l.stufen[i], b = f.stufen[i];
-      stufen.push(!b ? a : !a ? b : (a.zeit > b.zeit ? a : b));
+      stufen.push(!b ? a : !a ? b : ((a.zeit > b.zeit || (a.zeit === b.zeit && anzahlMasse(a) > anzahlMasse(b))) ? a : b));
     }
     return {
       format: 'stiege-aufmass', version: 1,

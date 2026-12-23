@@ -110,6 +110,15 @@ test('Bei gleicher Zeit gilt der Stand aus dem Repository, damit alle Geräte be
   assert.equal(A.mischen(A.dokument(lokal), A.dokument(fern)).stufen[0].notiz, 'fern');
 });
 
+test('Bei gleicher Zeit gewinnt die Stufe mit mehr eingetragenen Maßen, egal von welcher Seite sie kommt', () => {
+  // erster Abgleich zweier alter Stände: am Handy gemessen, am PC nur die linke Seite umgestellt, beide mit Zeit 1
+  const handy = zustand(2), pc = zustand(2);
+  handy.stufen[0].masse = { ...MASSE }; handy.stufen[0].zeit = 1;
+  pc.stufen[0].links = 'offen'; pc.stufen[0].zeit = 1;
+  assert.deepEqual(A.mischen(A.dokument(handy), A.dokument(pc)).stufen[0].masse, MASSE, 'Handy gleicht ab, PC war zuerst im Repository');
+  assert.deepEqual(A.mischen(A.dokument(pc), A.dokument(handy)).stufen[0].masse, MASSE, 'PC gleicht ab, Handy war zuerst im Repository');
+});
+
 test('Mischen verändert seine Eingaben nicht', () => {
   const a = A.dokument(zustand(2)), b = A.dokument(zustand(2));
   b.stufen[0].masse = { v: '5' }; b.stufen[0].zeit = 9;
