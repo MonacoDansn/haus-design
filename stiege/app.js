@@ -3,6 +3,11 @@
   'use strict';
   var G = window.StiegeGeo, Z = window.StiegeZeichnung;
   var SCHLUESSEL = 'stiege-aufmass-v1';
+  /* Zugriff erst beim Aufruf, weil schon window.localStorage in manchen Browsern einen Fehler wirft. */
+  var SP = window.StiegeSpeicher.speicher({
+    getItem: function (k) { return window.localStorage.getItem(k); },
+    setItem: function (k, v) { window.localStorage.setItem(k, v); }
+  }, SCHLUESSEL);
   var STANDARD = { ueberstand: 30, schuerze: 45, rueckkantung: 25, staerke: 11, fugeWand: 2, fugeHinten: 0, altUeberstand: 0, setzstufe: 0 };
   var EINST = [
     { key: 'ueberstand', name: 'Überstand', hilfe: 'So weit steht die neue Vorderkante vor der Setzstufe darunter.' },
@@ -73,14 +78,30 @@
   }
 
   function laden() {
-    try {
-      var roh = window.localStorage.getItem(SCHLUESSEL);
-      if (roh) { var z = pruefeZustand(JSON.parse(roh)); if (z) return z; }
-    } catch (e) { /* Speicher nicht lesbar: mit der Vorlage starten */ }
-    return neuerZustand();
+    return pruefeZustand(SP.lesen()) || neuerZustand();   // nichts gespeichert oder nicht lesbar: mit der Vorlage starten
   }
-  function speichern() {
-    try { window.localStorage.setItem(SCHLUESSEL, JSON.stringify(zustand)); $('speicherHinweis').hidden = true; }
+  var standTimer = null;
+  function standMeldung(txt) {
+    var el = $('standMeldung');
+    window.clearTimeout(standTimer);
+    el.textContent = txt; el.hidden = !txt;
+    if (txt) standTimer = window.setTimeout(function () { el.hidden = true; }, 20000);
+  }
+  /* Übernimmt den gespeicherten Stand, wenn inzwischen ein anderer Tab oder ein anderes Fenster gespeichert hat.
+     Ohne das würde eine Seite, die noch einen alten Stand zeigt, beim nächsten Antippen die neueren Maße überschreiben. */
+  function abgleichen(beimSpeichern) {
+    if (!SP.fremdGeaendert()) return false;
+    var z = pruefeZustand(SP.lesen());
+    if (!z) return false;                                   // fremder Stand unbrauchbar: den eigenen behalten
+    zustand = z; aktivesMass = null; allesZeigen();
+    standMeldung('In einem anderen Tab oder Fenster wurde inzwischen etwas geändert. Diese Seite zeigt jetzt den neuesten Stand.' +
+      (beimSpeichern ? ' Deine letzte Eingabe hier wurde deshalb nicht übernommen, bitte wiederhole sie.' : ''));
+    return true;
+  }
+  /* erzwingen: Sicherung laden und Zurücksetzen ersetzen den Stand bewusst, auch wenn ein anderer Tab gespeichert hat. */
+  function speichern(erzwingen) {
+    if (!erzwingen && abgleichen(true)) return;
+    try { SP.schreiben(zustand); $('speicherHinweis').hidden = true; }
     catch (e) { $('speicherHinweis').hidden = false; }
   }
 
@@ -203,7 +224,7 @@
     var punkte = r.ok ? r.punkte : vorlagePunkte(st);
     var zahlen = {};
     Object.keys(c.werte).forEach(function (k) { if (isFinite(c.werte[k])) zahlen[k] = c.werte[k]; });
-    $('skizze').innerHTML = Z.messskizze(st.form, punkte, { aktiv: aktivesMass, werte: zahlen, fehlend: r.fehlend, links: st.links, rechts: st.rechts });
+    $('skizze').innerHTML = Z.messskizze(st.form, punkte, { aktiv: aktivesMass, werte: zahlen, fehlend: r.fehlend, links: st.links, rechts: st.rechts, winkel: r.ok });
 
     Array.prototype.forEach.call(document.querySelectorAll('#stufe [data-feld]'), function (el) {
       var k = el.getAttribute('data-feld');
@@ -232,6 +253,8 @@
       if (r.kontrolle.length && r.maxAbw > fuge && r.maxAbw <= 6) {
         h += '<p class="pruefen">Die Abweichung ist größer als die Wandfuge von ' + z1(fuge) + ' mm. Besser nachmessen, sonst kann das Brett an der Wand klemmen.</p>';
       }
+      h += '<p>Winkel der Ecken: <b>' + Z.winkelText(st.form, r.punkte) + '</b></p>' +
+        '<p class="klein">Innenwinkel der Trittfläche, aus deinen Maßen gerechnet, sie stehen auch in der Skizze. 1 mm Messfehler verändert den Winkel an einer 250 mm langen Seite um etwa 0,2°.</p>';
       var bb = c.abw.bbox;
       h += '<p>Zuschnitt für dieses Brett: <b>' + Z.mm(bb.laenge) + ' × ' + Z.mm(bb.breite) + ' mm</b> (Länge entlang der Vorderkante). Die Zeichnung steht unten bei den Zeichnungen.</p>';
       if (i > 0) {
@@ -275,7 +298,7 @@
         zeilen += '<tr class="fehltnoch"><td>' + (i + 1) + '</td><td>' + Z.esc(formName(st)) + '</td><td colspan="' + (lst.noetig ? 4 : 3) + '">' + STATUSTEXT[c.status] + '</td></tr>';
         return;
       }
-      var bb = c.abw.bbox, fl = bb.laenge * bb.breite / 1e6, F = c.fertig.punkte, w = G.winkel(F), f = G.FORMEN[st.form];
+      var bb = c.abw.bbox, fl = bb.laenge * bb.breite / 1e6, F = c.fertig.punkte;
       summe += fl;
       var leisteLang = G.dist(F[0], F[1]);
       if (lst.noetig) leisteSumme += leisteLang;
@@ -285,7 +308,7 @@
         tab += '<tr><td>' + (n + 1) + '</td><td>' + c.abw.namen[n] + '</td><td class="r">' + Z.mm(p.x) + '</td><td class="r">' + Z.mm(p.y) + '</td></tr>';
       });
       tab += '</tbody></table>';
-      var wtxt = f.ecken.map(function (name, n) { return name + ' ' + z1(w[n]) + '°'; }).join(' · ');
+      var wtxt = Z.winkelText(st.form, F);
       var hinw = [];
       if (st.links === 'offen') hinw.push('Linke Seite offen: die Schürze endet an der Kante, eine seitliche Blende ist nicht gezeichnet.');
       if (st.rechts === 'offen') hinw.push('Rechte Seite offen: die Schürze endet an der Kante, eine seitliche Blende ist nicht gezeichnet.');
@@ -364,7 +387,7 @@
         try { z = pruefeZustand(JSON.parse(String(leser.result))); } catch (e) { z = null; }
         if (!z) { meldung('Die Datei konnte nicht gelesen werden. Es muss eine Sicherung dieser Seite sein.'); }
         else if (window.confirm('Die Maße aus der Datei ersetzen alles, was jetzt eingetragen ist. Fortfahren?')) {
-          zustand = z; aktivesMass = null; speichern(); allesZeigen(); meldung('Sicherung geladen: ' + z.stufen.length + ' Stufen.');
+          zustand = z; aktivesMass = null; speichern(true); allesZeigen(); meldung('Sicherung geladen: ' + z.stufen.length + ' Stufen.');
         }
         t.value = '';
       };
@@ -384,6 +407,7 @@
   });
 
   document.addEventListener('click', function (ev) {
+    if (ev.target.id === 'standMeldung') { standMeldung(''); return; }   // Antippen blendet die Meldung aus
     var chip = ev.target.closest('[data-stufe]');
     if (chip) {
       geheZu(Number(chip.getAttribute('data-stufe')));
@@ -429,7 +453,7 @@
       $('importDatei').click();
     } else if (akt === 'zuruecksetzen') {
       if (window.confirm('Wirklich alle Maße und Einstellungen löschen und mit der Vorlage neu beginnen?')) {
-        zustand = neuerZustand(); aktivesMass = null; speichern(); allesZeigen(); meldung('Alles zurückgesetzt.');
+        zustand = neuerZustand(); aktivesMass = null; speichern(true); allesZeigen(); meldung('Alles zurückgesetzt.');
       }
     }
   });
@@ -442,6 +466,10 @@
       if (Math.abs(b - letzteBreite) > 40) { letzteBreite = b; zeigeAusgabe(); }
     }, 300);
   });
+
+  window.addEventListener('storage', function (ev) { if (ev.key === SCHLUESSEL) abgleichen(false); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) abgleichen(false); });
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) abgleichen(false); });
 
   zustand = laden();
   allesZeigen();

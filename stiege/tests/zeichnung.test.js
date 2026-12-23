@@ -72,3 +72,46 @@ test('Profil zeichnet die Leiste nur, wenn ein Hohlraum da ist', () => {
   assert.doesNotMatch(ohne, /pr-leiste/);
   assert.doesNotMatch(Z.profil({ ...EINST, schuerze: 0 }), /pr-leiste/);
 });
+
+test('Winkel werden immer mit einer Nachkommastelle und Komma geschrieben', () => {
+  assert.equal(Z.grad(90), '90,0°');
+  assert.equal(Z.grad(89.96), '90,0°');
+  assert.equal(Z.grad(77.34), '77,3°');
+  assert.equal(Z.grad(135.06), '135,1°');
+});
+
+test('Winkeltext nennt jede Ecke mit ihrem Innenwinkel', () => {
+  // Rechteck: vier rechte Winkel
+  assert.equal(Z.winkelText('viereck', [P(0, 0), P(1000, 0), P(1000, 250), P(0, 250)]),
+    'VL 90,0° · VR 90,0° · HR 90,0° · HL 90,0°');
+  // Linke Wand läuft auf 250 mm um 10 mm nach rechts: arctan(10/250) = 2,29°, also 87,7° vorne und 92,3° hinten
+  assert.equal(Z.winkelText('viereck', [P(0, 0), P(1000, 0), P(1000, 250), P(10, 250)]),
+    'VL 87,7° · VR 90,0° · HR 90,0° · HL 92,3°');
+  // Hinterkante 250 mm länger als die Vorderkante, linke Seite unter 45° nach außen
+  assert.equal(Z.winkelText('viereck', [P(0, 0), P(1000, 0), P(1000, 250), P(-250, 250)]),
+    'VL 135,0° · VR 90,0° · HR 90,0° · HL 45,0°');
+});
+
+test('Winkeltext der Eckstufe enthält auch die Wandecke E', () => {
+  const txt = Z.winkelText('eck_rechts', FORMEN.eck_rechts);
+  assert.match(txt, /^VL \d+,\d° · VR \d+,\d° · E 90,0° · HR \d+,\d° · HL \d+,\d°$/);
+  const summe = txt.match(/\d+,\d/g).reduce((s, t) => s + parseFloat(t.replace(',', '.')), 0);
+  assert.ok(Math.abs(summe - 540) < 0.3, 'Winkelsumme im Fünfeck 540°, gerechnet ' + summe);
+});
+
+test('Messskizze zeigt auf Wunsch den Winkel an jeder Ecke', () => {
+  const recht = [P(0, 0), P(1000, 0), P(1000, 250), P(0, 250)];
+  const mit = Z.messskizze('viereck', recht, { winkel: true });
+  sauber(mit, 'Messskizze mit Winkeln');
+  assert.equal((mit.match(/class="sk-winkel"[^>]*>90,0°<\/text>/g) || []).length, 4);
+  const schief = Z.messskizze('viereck', [P(0, 0), P(1000, 0), P(1000, 250), P(10, 250)], { winkel: true });
+  assert.match(schief, />87,7°<\/text>/); assert.match(schief, />92,3°<\/text>/);
+  const eck = Z.messskizze('eck_rechts', G.lokal(FORMEN.eck_rechts), { winkel: true });
+  sauber(eck, 'Messskizze Eckstufe mit Winkeln');
+  assert.equal((eck.match(/class="sk-winkel"/g) || []).length, 5);
+});
+
+test('Messskizze ohne berechnete Form zeigt keine Winkel', () => {
+  const svg = Z.messskizze('viereck', [P(0, 0), P(1000, 0), P(1000, 250), P(0, 250)], { fehlend: ['d1'] });
+  assert.doesNotMatch(svg, /sk-winkel|°/);
+});

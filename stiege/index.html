@@ -84,8 +84,11 @@ tr.fehltnoch td{color:var(--mut)}
 table.punkte{width:auto;min-width:230px}
 .leerHinweis{color:var(--mut)}
 #datenMeldung{min-height:1.5em;color:var(--acc)}
+#standMeldung{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;width:max-content;max-width:min(92vw,640px);margin:0;padding:10px 16px;
+  border-radius:12px;background:var(--warnbg);color:var(--fg);border:1px solid var(--warn);box-shadow:0 4px 14px #0004;cursor:pointer}
 
 .sk-txt{font-size:11px;fill:var(--mut)} .sk-ecke{font-size:12px;font-weight:700;fill:var(--fg)}
+.sk-winkel{font-size:11px;font-weight:600;fill:var(--acc2);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
 .sk-poly{fill:var(--holz)} .sk-kante{stroke:var(--fg);stroke-width:1.4} .sk-vorne{stroke:var(--acc);stroke-width:4.5;stroke-linecap:round}
 .sk-offen{stroke-dasharray:5 4} .sk-wand{fill:var(--wand)} .sk-setz{fill:var(--setz)} .sk-punkt{fill:var(--fg)}
 .mass{cursor:pointer} .mass line{stroke:var(--blau);stroke-width:1.5} .mass.diag line{stroke-dasharray:6 4}
@@ -117,7 +120,7 @@ table.punkte{width:auto;min-width:230px}
 }
 @media print{
   :root{--bg:#fff;--fg:#000;--mut:#555;--card:#fff;--acc:#6b4a25;--acc2:#a03d0c;--line:#999;--holz:#eadcc4;--holz2:#f6efe2;--leiste:#f2dc8a;--wand:#ddd;--setz:#ccd;--gutbg:#fff;--warnbg:#fff;--schlechtbg:#fff}
-  body{padding:0;font-size:11pt} nav,header.seite p,#fortschritt,#anleitung,#profilBereich,#aufmass,#daten,.werkzeuge{display:none}
+  body{padding:0;font-size:11pt} nav,header.seite p,#fortschritt,#anleitung,#profilBereich,#aufmass,#daten,.werkzeuge,#standMeldung{display:none}
   section{padding:0 0 8px;max-width:none} .karte,.kasten{box-shadow:none;border:1px solid #999;break-inside:avoid}
   .karte{break-after:page} .rollen{overflow:visible} .rollen svg{min-width:0} #uebersicht{break-after:page} .planFeld{max-width:300px}
 }
@@ -144,7 +147,7 @@ table.punkte{width:auto;min-width:230px}
       <li><b>Blickrichtung:</b> Du stehst immer vor der Stufe und schaust die Stiege hinauf. Links und rechts gelten aus dieser Sicht. Die Ecken heißen VL (vorne links), VR (vorne rechts), HR (hinten rechts) und HL (hinten links). Die Eckstufe in der Kurve hat zusätzlich die Wandecke E.</li>
       <li><b>Wo gemessen wird:</b> auf der Trittfläche der alten Stufe. Vorne an der vorderen Kante der alten Stufe, hinten dort, wo die Trittfläche an die nächste Setzstufe stößt, seitlich direkt an der Wand (am Putz, nicht an der Sockelleiste). Du misst also von Wand zu Wand, die Luft zur Wand zieht die Seite selbst ab.</li>
       <li><b>Reihenfolge:</b> zuerst die Kanten, dann die Diagonalen. Für die Diagonalen den Meterstab genau in die Ecken schieben und auf den Millimeter ablesen.</li>
-      <li><b>Eintragen:</b> Tippst du in ein Feld, zeigt die Skizze daneben, zwischen welchen Ecken dieses Maß zu nehmen ist. Aus den Kanten und einer Diagonale rechnet die Seite die genaue Form, ganz ohne Winkelmesser.</li>
+      <li><b>Eintragen:</b> Tippst du in ein Feld, zeigt die Skizze daneben, zwischen welchen Ecken dieses Maß zu nehmen ist. Aus den Kanten und einer Diagonale rechnet die Seite die genaue Form, ganz ohne Winkelmesser. Sobald die Form steht, zeigt sie dir die Winkel der Ecken auf eine Nachkommastelle, in der Skizze und darunter.</li>
       <li><b>Kontrolle:</b> Die letzte Diagonale jeder Stufe ist ein Kontrollmaß. Bis 3 mm Abweichung passt die Messung, darüber lieber nachmessen.</li>
       <li><b>Alter Überstand:</b> Einmal für die ganze Stiege messen, wie weit die alte Stufenkante über die Setzstufe darunter vorsteht, und beim Stufenprofil eintragen.</li>
       <li><b>Übersicht ansehen:</b> Dort setzt die Seite alle Stufen zusammen. Sieht das Bild aus wie die echte Stiege, stimmen die Maße im Großen.</li>
@@ -225,8 +228,10 @@ table.punkte{width:auto;min-width:230px}
   </div>
 </section>
 
+<p id="standMeldung" role="status" hidden></p>
 <script src="geometrie.js?v=9"></script>
-<script src="zeichnung.js?v=10"></script>
-<script src="app.js?v=9"></script>
+<script src="zeichnung.js?v=11"></script>
+<script src="speicher.js?v=1"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

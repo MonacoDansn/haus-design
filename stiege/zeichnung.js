@@ -9,6 +9,13 @@
 
   function n1(v) { return String(Math.round(v * 10) / 10); }
   function mm(v) { return String(Math.round(v)); }
+  /* Winkel in Grad, immer mit einer Nachkommastelle und Komma. */
+  function gradTxt(v) { return (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') + '°'; }
+  /* Innenwinkel aller Ecken als Text: VL 90,0° · VR 90,0° ... Punkte in mm, gegen den Uhrzeigersinn. */
+  function winkelText(formId, punkte) {
+    var w = G.winkel(punkte);
+    return G.FORMEN[formId].ecken.map(function (name, i) { return name + ' ' + gradTxt(w[i]); }).join(' · ');
+  }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function pfad(pts) { return pts.map(function (p) { return n1(p.x) + ',' + n1(p.y); }).join(' '); }
   function mitte(pts) {
@@ -53,7 +60,7 @@
   }
 
   /* Messskizze einer Stufe: zeigt, zwischen welchen Ecken jedes Maß genommen wird.
-     opt: { aktiv, werte, fehlend, links, rechts, W } */
+     opt: { aktiv, werte, fehlend, links, rechts, W, winkel }. winkel: true schreibt den Innenwinkel an jede Ecke. */
   function messskizze(formId, punkte, opt) {
     opt = opt || {};
     var f = G.FORMEN[formId], W = opt.W || 400, n = punkte.length;
@@ -114,10 +121,12 @@
     gruppen.sort(function (x, y) { return (x.an ? 1 : 0) - (y.an ? 1 : 0); });
     gruppen.forEach(function (x) { o.push(x.g); });
 
+    var wk = opt.winkel ? G.winkel(punkte) : null;
     for (var e = 0; e < n; e++) {
-      var ep = plus(S[e], eckeAussen(S, e, C), 16);
+      var ea = eckeAussen(S, e, C), ep = plus(S[e], ea, 16);
       o.push('<circle class="sk-punkt" cx="' + n1(S[e].x) + '" cy="' + n1(S[e].y) + '" r="2.6"/>');
       o.push(text(ep.x, ep.y, f.ecken[e], 'sk-ecke', ' text-anchor="middle" dominant-baseline="central"'));
+      if (wk) o.push(text(ep.x, ep.y + (ea.y < 0 ? -12 : 12), gradTxt(wk[e]), 'sk-winkel', ' text-anchor="middle" dominant-baseline="central"'));
     }
     o.push(text(W / 2, R.H - 12, 'Du stehst hier und schaust die Stiege hinauf', 'sk-txt sk-fuss', ' text-anchor="middle"'));
     o.push('</svg>');
@@ -266,5 +275,5 @@
     return o.join('');
   }
 
-  return { messskizze: messskizze, brett: brett, uebersicht: uebersicht, profil: profil, mm: mm, esc: esc };
+  return { messskizze: messskizze, brett: brett, uebersicht: uebersicht, profil: profil, mm: mm, esc: esc, grad: gradTxt, winkelText: winkelText };
 });
