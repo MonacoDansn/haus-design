@@ -5,23 +5,29 @@
   "altUeberstand": 0,
   "fugeHinten": 0,
   "fugeWand": 2,
-  "rueckkantung": 25,
-  "schuerze": 45,
+  "rueckkantung": 17,
+  "schuerze": 40,
   "setzstufe": 0,
   "staerke": 11,
-  "ueberstand": 30
+  "ueberstand": 20
  },
- "einstZeit": 0,
- "anzahlZeit": 0,
+ "einstZeit": 1,
+ "anzahlZeit": 1,
  "stufen": [
   {
    "form": "viereck",
-   "links": "wand",
+   "links": "offen",
    "rechts": "wand",
    "zugabeLinks": 0,
    "zugabeRechts": 0,
-   "masse": {},
-   "notiz": "",
+   "masse": {
+    "d1": "1335",
+    "h": "1280",
+    "l": "260",
+    "r": "260",
+    "v": "1200"
+   },
+   "notiz": "Oberste Stufe",
    "info": "Antrittsstufe, ragt in den Raum",
    "plan": [
     [
@@ -285,7 +291,14 @@
    "rechts": "wand",
    "zugabeLinks": 0,
    "zugabeRechts": 0,
-   "masse": {},
+   "masse": {
+    "d1": "1123",
+    "d2": "1110",
+    "h": "1084",
+    "l": "250",
+    "r": "253",
+    "v": "1097"
+   },
    "notiz": "",
    "info": "gerade",
    "plan": [
@@ -306,7 +319,7 @@
      2690
     ]
    ],
-   "zeit": 0
+   "zeit": 1
   },
   {
    "form": "viereck",
@@ -314,7 +327,14 @@
    "rechts": "wand",
    "zugabeLinks": 0,
    "zugabeRechts": 0,
-   "masse": {},
+   "masse": {
+    "d1": "1120",
+    "d2": "1115",
+    "h": "1090",
+    "l": "254",
+    "r": "252",
+    "v": "1090"
+   },
    "notiz": "",
    "info": "gerade",
    "plan": [
@@ -335,7 +355,7 @@
      2940
     ]
    ],
-   "zeit": 0
+   "zeit": 1
   },
   {
    "form": "viereck",
@@ -343,7 +363,14 @@
    "rechts": "wand",
    "zugabeLinks": 0,
    "zugabeRechts": 0,
-   "masse": {},
+   "masse": {
+    "d1": "1120",
+    "d2": "1120",
+    "h": "1094",
+    "l": "250",
+    "r": "251",
+    "v": "1092"
+   },
    "notiz": "",
    "info": "gerade",
    "plan": [
@@ -364,7 +391,7 @@
      3190
     ]
    ],
-   "zeit": 0
+   "zeit": 1
   },
   {
    "form": "viereck",
@@ -372,7 +399,14 @@
    "rechts": "wand",
    "zugabeLinks": 0,
    "zugabeRechts": 0,
-   "masse": {},
+   "masse": {
+    "d1": "1145",
+    "d2": "1100",
+    "h": "1110",
+    "l": "135",
+    "r": "360",
+    "v": "1092"
+   },
    "notiz": "",
    "info": "gerade",
    "plan": [
@@ -393,7 +427,7 @@
      3440
     ]
    ],
-   "zeit": 0
+   "zeit": 1
   },
   {
    "form": "viereck",
@@ -401,7 +435,14 @@
    "rechts": "wand",
    "zugabeLinks": 0,
    "zugabeRechts": 0,
-   "masse": {},
+   "masse": {
+    "d1": "1250",
+    "d2": "1087",
+    "h": "1185",
+    "l": "130",
+    "r": "405",
+    "v": "1108"
+   },
    "notiz": "",
    "info": "gerade",
    "plan": [
@@ -422,7 +463,25 @@
      3690
     ]
    ],
-   "zeit": 0
+   "zeit": 1
+  },
+  {
+   "form": "viereck",
+   "links": "offen",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {
+    "d1": "1335",
+    "h": "1280",
+    "l": "260",
+    "r": "290",
+    "v": "1200"
+   },
+   "notiz": "Letzte stufe, zwische l und v soll ein rechter winkel sein",
+   "info": "",
+   "plan": null,
+   "zeit": 1
   }
  ]
 }
