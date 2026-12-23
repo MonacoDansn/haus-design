@@ -115,3 +115,19 @@ test('Messskizze ohne berechnete Form zeigt keine Winkel', () => {
   const svg = Z.messskizze('viereck', [P(0, 0), P(1000, 0), P(1000, 250), P(0, 250)], { fehlend: ['d1'] });
   assert.doesNotMatch(svg, /sk-winkel|°/);
 });
+
+test('Messskizze zeigt jeden Winkel als Bogen und das aktive Winkelmaß mit Wert', () => {
+  const recht = [P(0, 0), P(1000, 0), P(1000, 250), P(0, 250)];
+  const ruhig = Z.messskizze('viereck', recht, {});
+  sauber(ruhig, 'Messskizze');
+  assert.equal((ruhig.match(/class="mass winkel frei"/g) || []).length, 4, 'ein Bogen je Ecke');
+  assert.doesNotMatch(ruhig, /∠/);
+  const aktiv = Z.messskizze('viereck', recht, { aktiv: 'wVL', werte: { wVL: 89.5 } });
+  sauber(aktiv, 'Messskizze mit Winkel');
+  assert.match(aktiv, /class="mass winkel frei an" data-key="wVL"/);
+  assert.match(aktiv, />∠VL 89,5°<\/text>/);
+  // die Brettzeichnung zeichnet für Winkel keine Diagonalen
+  const f = G.fertig('viereck', recht, EINST, {});
+  const brett = Z.brett('viereck', f.punkte, G.abwicklung('viereck', f.punkte, 45, 25), {});
+  assert.equal((brett.match(/class="br-diag"/g) || []).length, 2);
+});

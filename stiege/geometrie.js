@@ -48,6 +48,14 @@
     return out;
   }
 
+  /* Innenwinkel in Grad an der Ecke i. */
+  function innen(pts, i) {
+    var n = pts.length, v1 = sub(pts[(i + 1) % n], pts[i]), v2 = sub(pts[(i - 1 + n) % n], pts[i]);
+    var a = Math.atan2(cross(v1, v2), dot(v1, v2));
+    if (a < 0) a += 2 * Math.PI;
+    return a * 180 / Math.PI;
+  }
+
   function konvex(pts) {
     var n = pts.length;
     for (var i = 0; i < n; i++) {
@@ -148,6 +156,18 @@
     }
   };
 
+  /* Winkel als wahlweise Maße: der Innenwinkel jeder Ecke. Zusammen mit den beiden Kanten, die dort zusammenlaufen,
+     legt er den Abstand der beiden Nachbarecken fest und ersetzt so eine Diagonale. a und b sind die Nachbarecken. */
+  var ECKE_WO = { VL: 'vorne links', VR: 'vorne rechts', HR: 'hinten rechts', HL: 'hinten links', E: 'in der Wandecke' };
+  Object.keys(FORMEN).forEach(function (id) {
+    var f = FORMEN[id], n = f.ecken.length;
+    f.masse.forEach(function (m) { m.art = 'strecke'; });
+    f.ecken.forEach(function (name, i) {
+      f.masse.push({ key: 'w' + name, art: 'winkel', ecke: i, a: (i - 1 + n) % n, b: (i + 1) % n, zeichen: '∠' + name, name: 'Winkel ' + name,
+        text: 'Innenwinkel der Trittfläche ' + ECKE_WO[name] + ', zwischen den beiden Kanten, die dort zusammenlaufen', pflicht: false });
+    });
+  });
+
   // Auf welcher Seite der Bezugslinie jede konstruierte Ecke liegt, ergibt sich aus der Vorlage.
   Object.keys(FORMEN).forEach(function (id) {
     var f = FORMEN[id];
@@ -157,18 +177,10 @@
     });
   });
 
-  function massZwischen(f, a, b) {
-    for (var i = 0; i < f.masse.length; i++) {
-      var m = f.masse[i];
-      if ((m.a === a && m.b === b) || (m.a === b && m.b === a)) return m.key;
-    }
-    return null;
-  }
-
-  /* Maße, die sich aus einem bekannten Polygon ergeben (für Vorgabewerte und Tests). */
+  /* Maße, die sich aus einem bekannten Polygon ergeben (für Vorgabewerte und Tests): Strecken in mm, Winkel in Grad. */
   function masseAus(formId, pts) {
     var out = {};
-    FORMEN[formId].masse.forEach(function (m) { out[m.key] = dist(pts[m.a], pts[m.b]); });
+    FORMEN[formId].masse.forEach(function (m) { out[m.key] = m.art === 'winkel' ? innen(pts, m.ecke) : dist(pts[m.a], pts[m.b]); });
     return out;
   }
 
@@ -193,32 +205,43 @@
     return x;
   }
 
+  /* Gewicht eines Winkels im Ausgleich: 1 mm an einer Strecke wiegt so viel wie 1/300 rad, also rund 0,2°.
+     Das entspricht einem Maßband auf den Millimeter und einem Winkelmesser auf zwei Zehntelgrad. */
+  var W_WINKEL = 300;
+
   /* Ausgleich nach kleinsten Quadraten: verteilt Messfehler, wenn mehr Maße als nötig vorliegen.
-     Ecke 0 bleibt im Ursprung, Ecke 1 auf der x-Achse. */
-  function ausgleich(start, mess) {
+     beob: Strecken { a, b, wert } in mm und Winkel { ecke, wert } in Grad. Ecke 0 bleibt im Ursprung, Ecke 1 auf der x-Achse. */
+  function ausgleich(start, beob) {
     var n = start.length, pts = start.map(function (p) { return P(p.x, p.y); });
     var idx = [[1, 'x']];
     for (var i = 2; i < n; i++) { idx.push([i, 'x']); idx.push([i, 'y']); }
-    var m = idx.length;
+    var m = idx.length, H = 1e-4;
+    function reste() {
+      return beob.map(function (o) {
+        if (o.ecke !== undefined) return (innen(pts, o.ecke) - o.wert) * Math.PI / 180 * W_WINKEL;
+        return dist(pts[o.a], pts[o.b]) - o.wert;
+      });
+    }
     for (var it = 0; it < 40; it++) {
-      var JTJ = [], JTr = [];
-      for (var a0 = 0; a0 < m; a0++) { JTJ.push(new Array(m).fill(0)); JTr.push(0); }
-      for (var q = 0; q < mess.length; q++) {
-        var ms = mess[q], a = pts[ms.a], b = pts[ms.b], d = dist(a, b) || 1e-9, r = d - ms.wert;
-        var g = new Array(m).fill(0);
-        for (var k = 0; k < m; k++) {
-          var ix = idx[k];
-          if (ix[0] === ms.a) g[k] = (a[ix[1]] - b[ix[1]]) / d;
-          else if (ix[0] === ms.b) g[k] = (b[ix[1]] - a[ix[1]]) / d;
-        }
-        for (var k2 = 0; k2 < m; k2++) {
-          if (!g[k2]) continue;
-          JTr[k2] += g[k2] * r;
-          for (var j = 0; j < m; j++) JTJ[k2][j] += g[k2] * g[j];
-        }
+      var r0 = reste(), J = [], JTJ = [], JTr = [];
+      for (var k = 0; k < m; k++) {                       // Ableitungen durch kleine Verschiebung jeder Unbekannten
+        var ix = idx[k], alt = pts[ix[0]][ix[1]];
+        pts[ix[0]][ix[1]] = alt + H;
+        var r1 = reste();
+        pts[ix[0]][ix[1]] = alt;
+        J.push(r1.map(function (v, q) { return (v - r0[q]) / H; }));
       }
-      for (var k3 = 0; k3 < m; k3++) JTJ[k3][k3] += 1e-9;
-      var delta = gauss(JTJ, JTr.map(function (v) { return -v; }));
+      for (var k2 = 0; k2 < m; k2++) {
+        var zeile = [], sr = 0;
+        for (var j = 0; j < m; j++) {
+          var sj = 0;
+          for (var q = 0; q < r0.length; q++) sj += J[k2][q] * J[j][q];
+          zeile.push(sj + (j === k2 ? 1e-9 : 0));
+        }
+        for (var q2 = 0; q2 < r0.length; q2++) sr += J[k2][q2] * r0[q2];
+        JTJ.push(zeile); JTr.push(-sr);
+      }
+      var delta = gauss(JTJ, JTr);
       if (!delta) break;
       var gross = 0;
       for (var k4 = 0; k4 < m; k4++) { pts[idx[k4][0]][idx[k4][1]] += delta[k4]; gross = Math.max(gross, Math.abs(delta[k4])); }
@@ -227,49 +250,88 @@
     return pts;
   }
 
+  function leer(w) { return w === undefined || w === null || w === ''; }
+
   /* Berechnet die Eckpunkte einer Stufe aus den Maßen.
-     Ergebnis: { ok, punkte, kontrolle:[{key, gemessen, berechnet, abw}], maxAbw, rest, konvex, fehlend, ungueltig, fehler, konflikt } */
+     Nötig sind alle Kanten und so viele Diagonalen oder Winkel, dass die Form feststeht: eine bei vier Ecken, zwei bei fünf.
+     Jedes weitere Maß ist eine Kontrolle.
+     Ergebnis: { ok, punkte, kontrolle:[{ key, gemessen, berechnet, abw (mm), winkel, abwGrad }], maxAbw, rest, konvex,
+                 fehlend, winkelStatt, ungueltig, fehler, konflikt } */
   function loesen(formId, werte) {
     var f = FORMEN[formId];
     if (!f) return { ok: false, fehlend: [], ungueltig: [], fehler: ['Unbekannte Form.'] };
     werte = werte || {};
-    var fehlend = [], ungueltig = [];
+    var n = f.ecken.length, ungueltig = [], gegeben = [], D = {}, virt = {};
+    function paar(a, b) { return a < b ? a + '-' + b : b + '-' + a; }
+    function istKante(m) { var d = Math.abs(m.a - m.b); return m.art !== 'winkel' && (d === 1 || d === n - 1); }
     f.masse.forEach(function (m) {
       var w = werte[m.key];
-      if (w === undefined || w === null || w === '') { if (m.pflicht) fehlend.push(m.key); return; }
-      if (!(typeof w === 'number' && isFinite(w) && w > 0)) ungueltig.push(m.key);
+      if (leer(w)) return;
+      if (!(typeof w === 'number' && isFinite(w) && w > 0) || (m.art === 'winkel' && w >= 180)) { ungueltig.push(m.key); return; }
+      gegeben.push(m);
+      if (m.art !== 'winkel') D[paar(m.a, m.b)] = { wert: w, key: m.key };
     });
-    if (ungueltig.length) return { ok: false, fehlend: fehlend, ungueltig: ungueltig, fehler: ['Ungültiger Wert bei ' + ungueltig.join(', ') + '.'] };
-    if (fehlend.length) return { ok: false, fehlend: fehlend, ungueltig: [], fehler: [] };
+    var fehltKante = f.masse.filter(function (m) { return istKante(m) && leer(werte[m.key]); }).map(function (m) { return m.key; });
+    var hauptFehlt = f.masse.filter(function (m) { return m.pflicht && !istKante(m) && leer(werte[m.key]); }).map(function (m) { return m.key; });
+    if (ungueltig.length) return { ok: false, fehlend: fehltKante.concat(hauptFehlt), ungueltig: ungueltig, fehler: ['Ungültiger Wert bei ' + ungueltig.join(', ') + '.'] };
 
-    var pts = new Array(f.ecken.length);
-    pts[0] = P(0, 0); pts[1] = P(werte.v, 0);
-    for (var i = 0; i < f.aufbau.length; i++) {
-      var s = f.aufbau[i];
-      var p = dreieck(pts[s.a], pts[s.b], werte[s.da], werte[s.db], s.seite);
-      if (!p) {
-        var dritte = massZwischen(f, s.a, s.b);
-        var keys = [s.da, s.db].concat(dritte ? [dritte] : []);
-        return { ok: false, fehlend: [], ungueltig: [], konflikt: keys,
-          fehler: ['Die Maße ' + keys.join(', ') + ' passen nicht zusammen (sie ergeben kein Dreieck). Bitte diese Maße nachmessen.'] };
+    // Ein Winkel und seine beiden Kanten ergeben den Abstand der Nachbarecken (Kosinussatz).
+    gegeben.forEach(function (m) {
+      if (m.art !== 'winkel') return;
+      var k1 = D[paar(m.a, m.ecke)], k2 = D[paar(m.ecke, m.b)];
+      if (!k1 || !k2) return;
+      virt[m.key] = Math.sqrt(Math.max(0, k1.wert * k1.wert + k2.wert * k2.wert - 2 * k1.wert * k2.wert * Math.cos(werte[m.key] * Math.PI / 180)));
+      if (!D[paar(m.a, m.b)]) D[paar(m.a, m.b)] = { wert: virt[m.key], key: m.key };
+    });
+
+    // Ecken der Reihe nach aus je zwei Abständen zu schon gesetzten Ecken aufbauen: zuerst in der üblichen Reihenfolge, sonst jede andere.
+    var pts = new Array(n), benutzt = {}, konflikt = null, weiter = false;
+    if (D[paar(0, 1)]) { pts[0] = P(0, 0); pts[1] = P(D[paar(0, 1)].wert, 0); benutzt[D[paar(0, 1)].key] = true; weiter = true; }
+    while (weiter && !konflikt) {
+      weiter = false;
+      var kand = f.aufbau.map(function (s) { return [s.p, s.a, s.b]; });
+      for (var p = 2; p < n; p++) for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) kand.push([p, a, b]);
+      for (var c = 0; c < kand.length; c++) {
+        var kp = kand[c][0], ka = kand[c][1], kb = kand[c][2];
+        if (pts[kp] || !pts[ka] || !pts[kb] || kp === ka || kp === kb) continue;
+        var da = D[paar(kp, ka)], db = D[paar(kp, kb)];
+        if (!da || !db) continue;
+        var v = f.vorlage, seite = cross(sub(v[kb], v[ka]), sub(v[kp], v[ka])) >= 0 ? 1 : -1;
+        var q = dreieck(pts[ka], pts[kb], da.wert, db.wert, seite);
+        if (!q) { konflikt = [da.key, db.key].concat(D[paar(ka, kb)] ? [D[paar(ka, kb)].key] : []); break; }
+        pts[kp] = q; benutzt[da.key] = true; benutzt[db.key] = true; weiter = true;
+        break;
       }
-      pts[s.p] = p;
+    }
+    if (konflikt) {
+      return { ok: false, fehlend: [], ungueltig: [], konflikt: konflikt,
+        fehler: ['Die Maße ' + konflikt.join(', ') + ' passen nicht zusammen (sie ergeben kein Dreieck). Bitte diese Maße nachmessen.'] };
+    }
+    var alle = true;
+    for (var e = 0; e < n; e++) if (!pts[e]) alle = false;
+    if (!alle) {
+      // Reichen Diagonalen und Winkel der Zahl nach schon aus, fehlen nur noch die Kanten.
+      var steif = gegeben.length - gegeben.filter(istKante).length;
+      var fehlend = (fehltKante.length && steif >= n - 3) ? fehltKante : fehltKante.concat(hauptFehlt);
+      return { ok: false, fehlend: fehlend, winkelStatt: fehlend.some(function (k) { return hauptFehlt.indexOf(k) >= 0; }), ungueltig: [], fehler: [] };
     }
 
-    var kontrolle = [], mess = [], hatKontrolle = false;
-    f.masse.forEach(function (m) {
+    var kontrolle = [], beob = [];
+    gegeben.forEach(function (m) {
       var w = werte[m.key];
-      if (w === undefined || w === null || w === '') return;
-      mess.push({ a: m.a, b: m.b, wert: w, key: m.key });
-      if (!m.pflicht) {
+      beob.push(m.art === 'winkel' ? { ecke: m.ecke, wert: w, key: m.key } : { a: m.a, b: m.b, wert: w, key: m.key });
+      if (benutzt[m.key]) return;
+      if (m.art === 'winkel') {
+        var bw = innen(pts, m.ecke);
+        kontrolle.push({ key: m.key, winkel: true, gemessen: w, berechnet: bw, abwGrad: w - bw, abw: virt[m.key] - dist(pts[m.a], pts[m.b]) });
+      } else {
         var ber = dist(pts[m.a], pts[m.b]);
         kontrolle.push({ key: m.key, gemessen: w, berechnet: ber, abw: w - ber });
-        hatKontrolle = true;
       }
     });
-    if (hatKontrolle) pts = ausgleich(pts, mess);
+    if (kontrolle.length) pts = ausgleich(pts, beob);
     var rest = {}, maxAbw = 0;
-    mess.forEach(function (m) { rest[m.key] = m.wert - dist(pts[m.a], pts[m.b]); });
+    beob.forEach(function (o) { rest[o.key] = o.wert - (o.ecke !== undefined ? innen(pts, o.ecke) : dist(pts[o.a], pts[o.b])); });
     kontrolle.forEach(function (k) { maxAbw = Math.max(maxAbw, Math.abs(k.abw)); });
     return { ok: true, punkte: pts, kontrolle: kontrolle, maxAbw: maxAbw, rest: rest,
       konvex: konvex(pts) && flaeche(pts) > 0, fehlend: [], ungueltig: [], fehler: [] };
@@ -527,7 +589,7 @@
 
   return {
     FORMEN: FORMEN, P: P, dist: dist, lokal: lokal, flaeche: flaeche, spiegeln: spiegeln, winkel: winkel, konvex: konvex,
-    dreieck: dreieck, masseAus: masseAus, loesen: loesen, versetzen: versetzen, zugabeVorne: zugabeVorne,
+    dreieck: dreieck, innen: innen, masseAus: masseAus, loesen: loesen, versetzen: versetzen, zugabeVorne: zugabeVorne,
     leiste: leiste, kantenVersatz: kantenVersatz, fertig: fertig, abwicklung: abwicklung, kette: kette, hinweise: hinweise, dxf: dxf
   };
 });

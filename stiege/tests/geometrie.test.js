@@ -221,3 +221,87 @@ test('Leiste zur Hinterfütterung: Hohlraum hinter der Schürze', () => {
   assert.equal(G.leiste({ ...e, schuerze: 0 }).noetig, false);
   assert.equal(G.leiste({}).noetig, false);
 });
+
+// ---------- Winkel als Maße ----------
+const KANTEN4 = ['v', 'h', 'l', 'r'];
+const nur = (m, keys) => Object.fromEntries(keys.map(k => [k, m[k]]));
+
+test('Maße aus einer Form enthalten auch die Innenwinkel aller Ecken', () => {
+  const m = G.masseAus('viereck', [P(0, 0), P(1000, 0), P(1000, 250), P(10, 250)]);
+  nah(m.wVL, 87.7094, 1e-3); nah(m.wVR, 90); nah(m.wHR, 90); nah(m.wHL, 92.2906, 1e-3);
+  assert.deepEqual(G.FORMEN.eck_rechts.masse.filter(x => x.art === 'winkel').map(x => x.key), ['wVL', 'wVR', 'wE', 'wHR', 'wHL']);
+});
+
+test('Ein Winkel ersetzt die Diagonale: Rechteck aus vier Kanten und einem rechten Winkel', () => {
+  const r = G.loesen('viereck', { v: 1000, h: 1000, l: 250, r: 250, wVL: 90 });
+  assert.equal(r.ok, true);
+  nah(r.punkte[2].x, 1000, 1e-6); nah(r.punkte[2].y, 250, 1e-6); nah(r.punkte[3].x, 0, 1e-6); nah(r.punkte[3].y, 250, 1e-6);
+  assert.equal(r.kontrolle.length, 0);
+});
+
+test('Gewendelte Stufe: jeder der vier Winkel allein ergibt mit den Kanten dieselbe Form', () => {
+  const m = G.masseAus('viereck', T4);
+  for (const w of ['wVL', 'wVR', 'wHR', 'wHL']) {
+    const r = G.loesen('viereck', nur(m, KANTEN4.concat([w])));
+    assert.equal(r.ok, true, w);
+    alleAbstaendeGleich(r.punkte, T4, 1e-5);
+    assert.ok(G.flaeche(r.punkte) > 0 && r.konvex, w + ' richtig herum');
+  }
+  // auch die zweite Diagonale allein reicht jetzt
+  alleAbstaendeGleich(G.loesen('viereck', nur(m, KANTEN4.concat(['d2']))).punkte, T4, 1e-5);
+});
+
+test('Winkel zusätzlich zur Diagonale ist eine Kontrolle, in Grad und in Millimeter', () => {
+  const m = G.masseAus('viereck', [P(0, 0), P(1090, 0), P(1090, 252), P(0, 252)]);
+  const r = G.loesen('viereck', { ...nur(m, KANTEN4.concat(['d1'])), wVL: 90.5 });
+  assert.equal(r.ok, true);
+  assert.equal(r.kontrolle.length, 1);
+  const k = r.kontrolle[0];
+  assert.deepEqual([k.key, k.winkel], ['wVL', true]);
+  nah(k.berechnet, 90, 1e-6); nah(k.abwGrad, 0.5, 1e-6);
+  // 0,5° an der Ecke VL: die Diagonale VR nach HL wird um v·l·sin(90°)/d·0,5° = 2,14 mm länger
+  nah(k.abw, 1090 * 252 / Math.hypot(1090, 252) * 0.5 * Math.PI / 180, 0.02);
+  nah(r.maxAbw, k.abw, 1e-9);
+  // der Ausgleich verteilt den Widerspruch auf Winkel und Strecken
+  assert.ok(Math.abs(r.rest.wVL) > 0.05 && Math.abs(r.rest.wVL) < 0.5, 'Rest am Winkel ' + r.rest.wVL);
+  assert.ok(Math.abs(r.rest.d1) > 0.05, 'Rest an der Diagonale ' + r.rest.d1);
+});
+
+test('Stimmige Winkel und Strecken zusammen verändern die Form nicht', () => {
+  const r = G.loesen('viereck', G.masseAus('viereck', T4));
+  assert.equal(r.ok, true);
+  assert.equal(r.kontrolle.length, 5, 'zweite Diagonale und vier Winkel als Kontrolle');
+  nah(r.maxAbw, 0, 1e-6);
+  alleAbstaendeGleich(r.punkte, T4, 1e-5);
+});
+
+test('Was fehlt: Kanten immer, die Diagonale nur, wenn auch kein Winkel da ist', () => {
+  const ohne = G.loesen('viereck', { v: 1000, h: 1000, l: 250, r: 250 });
+  assert.deepEqual([ohne.ok, ohne.fehlend, ohne.winkelStatt], [false, ['d1'], true]);
+  const kante = G.loesen('viereck', { v: 1000, h: 1000, l: 250, wVL: 90 });
+  assert.deepEqual([kante.ok, kante.fehlend, kante.winkelStatt], [false, ['r'], false]);
+  assert.deepEqual(G.loesen('viereck', { wVL: 90 }).fehlend.sort(), ['h', 'l', 'r', 'v']);
+});
+
+test('Winkel müssen zwischen 0 und 180 Grad liegen und zu den Kanten passen', () => {
+  assert.deepEqual(G.loesen('viereck', { v: 1000, h: 1000, l: 250, r: 250, wVL: 180 }).ungueltig, ['wVL']);
+  assert.deepEqual(G.loesen('viereck', { v: 1000, h: 1000, l: 250, r: 250, wVL: 0 }).ungueltig, ['wVL']);
+  // bei 30° an VL liegt HL so weit rechts, dass r und h es nicht mehr erreichen
+  const r = G.loesen('viereck', { v: 1000, h: 400, l: 250, r: 250, wVL: 30 });
+  assert.equal(r.ok, false);
+  assert.ok(r.konflikt.includes('wVL'), 'der Winkel wird als Teil des Widerspruchs genannt: ' + r.konflikt);
+});
+
+test('Eckstufe: zwei Winkel ersetzen beide Diagonalen', () => {
+  const m = G.masseAus('eck_rechts', T3), kanten = ['v', 'h', 'l', 'r1', 'r2'];
+  for (const paar of [['wVR', 'wHL'], ['wE', 'd2'], ['wVR', 'wE'], ['wVL', 'wHR'], ['d1', 'wHL']]) {
+    const r = G.loesen('eck_rechts', nur(m, kanten.concat(paar)));
+    assert.equal(r.ok, true, paar.join(' + '));
+    alleAbstaendeGleich(r.punkte, T3, 1e-5);
+  }
+  // nur ein Maß zur Aussteifung reicht bei fünf Ecken nicht
+  const eins = G.loesen('eck_rechts', nur(m, kanten.concat(['wVR'])));
+  assert.deepEqual([eins.ok, eins.fehlend, eins.winkelStatt], [false, ['d1', 'd2'], true]);
+  // diese beiden Winkel legen die Form nicht Schritt für Schritt fest: Die Seite verlangt dann die Diagonalen
+  assert.deepEqual(G.loesen('eck_rechts', nur(m, kanten.concat(['wE', 'wHR']))).fehlend, ['d1', 'd2']);
+});

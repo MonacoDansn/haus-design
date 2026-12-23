@@ -100,6 +100,23 @@
 
     var gruppen = [];
     f.masse.forEach(function (ms) {
+      if (ms.art === 'winkel') {                       // Winkel: kleiner Bogen in der Ecke, beim aktiven Feld mit Schenkeln und Wert
+        var E0 = S[ms.ecke], r1 = richtung(E0, S[ms.a]), r2 = richtung(E0, S[ms.b]), an = opt.aktiv === ms.key, rad = an ? 30 : 18;
+        var q1 = plus(E0, r1, rad), q2 = plus(E0, r2, rad), dreh = (r1.x * r2.y - r1.y * r2.x) > 0 ? 1 : 0;
+        var bogen = 'M' + n1(q1.x) + ' ' + n1(q1.y) + 'A' + rad + ' ' + rad + ' 0 0 ' + dreh + ' ' + n1(q2.x) + ' ' + n1(q2.y);
+        var ww = werte[ms.key], wtxt = (ms.zeichen || ms.key) + ((an && typeof ww === 'number' && isFinite(ww)) ? ' ' + gradTxt(ww) : '');
+        var hb = { x: r1.x + r2.x, y: r1.y + r2.y }, hl = Math.hypot(hb.x, hb.y) || 1, wp = plus(E0, { x: hb.x / hl, y: hb.y / hl }, 52), wb = wtxt.length * 6.4 + 12;
+        var gw = '<g class="mass winkel frei' + (an ? ' an' : '') + (fehlend.indexOf(ms.key) >= 0 ? ' fehlt' : '') + '" data-key="' + ms.key + '">' +
+          '<path class="treffer" d="' + bogen + '"/><path class="bogen" d="' + bogen + '"/>';
+        if (an) {
+          gw += '<line x1="' + n1(E0.x) + '" y1="' + n1(E0.y) + '" x2="' + n1(plus(E0, r1, 46).x) + '" y2="' + n1(plus(E0, r1, 46).y) + '"/>' +
+            '<line x1="' + n1(E0.x) + '" y1="' + n1(E0.y) + '" x2="' + n1(plus(E0, r2, 46).x) + '" y2="' + n1(plus(E0, r2, 46).y) + '"/>' +
+            '<rect x="' + n1(wp.x - wb / 2) + '" y="' + n1(wp.y - 9) + '" width="' + n1(wb) + '" height="18" rx="9"/>' +
+            text(wp.x, wp.y, wtxt, 'mass-txt', ' text-anchor="middle" dominant-baseline="central"');
+        }
+        gruppen.push({ g: gw + '</g>', an: an });
+        return;
+      }
       var A = S[ms.a], B = S[ms.b], d = Math.abs(ms.a - ms.b), kante = (d === 1 || d === n - 1);
       var a, b, lp, l = Math.hypot(B.x - A.x, B.y - A.y), dir = richtung(A, B);
       if (kante) {
@@ -153,7 +170,7 @@
 
     f.masse.forEach(function (ms) {
       var d = Math.abs(ms.a - ms.b);
-      if (d === 1 || d === F.length - 1) return;
+      if (ms.art === 'winkel' || d === 1 || d === F.length - 1) return;
       var a = TF[ms.a], b = TF[ms.b], lp = zw(a, b, ms.t || 0.5);
       o.push('<line class="br-diag" x1="' + n1(a.x) + '" y1="' + n1(a.y) + '" x2="' + n1(b.x) + '" y2="' + n1(b.y) + '"/>');
       o.push(text(lp.x, lp.y, mm(G.dist(F[ms.a], F[ms.b])), 'br-mass br-diagtxt', ' text-anchor="middle" dominant-baseline="central"'));

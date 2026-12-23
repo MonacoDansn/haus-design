@@ -314,13 +314,20 @@
     });
     h += '</div><p class="klein seitenHinweis">Wand: Die Wandfuge wird abgezogen. Offen: kein Abzug, die Kante liegt frei, eine Zugabe ist möglich.</p>';
     h += '<div class="zweispaltig"><div id="skizze" class="skizzeFeld"></div><div class="felder">';
-    f.masse.forEach(function (m) {
-      var wert = st.masse[m.key] === undefined ? '' : st.masse[m.key];
-      h += '<label class="feld' + (m.pflicht ? '' : ' frei') + '" data-feld="' + m.key + '"><span class="k">' + m.key + '</span>' +
+    function massFeld(m) {
+      var wert = st.masse[m.key] === undefined ? '' : st.masse[m.key], grad = m.art === 'winkel';
+      return '<label class="feld' + (m.pflicht ? '' : ' frei') + '" data-feld="' + m.key + '"><span class="k">' + (m.zeichen || m.key) + '</span>' +
         '<span class="n">' + m.name + '<small>' + m.text + '</small></span>' +
         '<input type="text" inputmode="decimal" autocomplete="off" data-mass="' + m.key + '" value="' + Z.esc(wert) + '"' +
-        (richt ? ' placeholder="ca. ' + Z.mm(richt[m.key]) + '"' : '') + ' aria-label="' + m.name + ', ' + m.text + ', in Millimeter"><span class="e">mm</span></label>';
-    });
+        (richt ? ' placeholder="ca. ' + Z.mm(richt[m.key]) + '"' : '') + ' aria-label="' + m.name + ', ' + m.text + (grad ? ', in Grad' : ', in Millimeter') + '"><span class="e">' + (grad ? '°' : 'mm') + '</span></label>';
+    }
+    var winkelMasse = f.masse.filter(function (m) { return m.art === 'winkel'; });
+    h += f.masse.filter(function (m) { return m.art !== 'winkel'; }).map(massFeld).join('');
+    // Winkel sind eine zweite Art, die Form festzulegen: Jeder ersetzt eine Diagonale, jeder weitere ist eine Kontrolle.
+    h += '<details class="winkelFelder"' + (winkelMasse.some(function (m) { return st.masse[m.key] !== undefined; }) ? ' open' : '') + '>' +
+      '<summary>Winkel eintragen, statt oder zusätzlich zu den Diagonalen</summary>' +
+      '<p class="klein">Ein Winkel legt zusammen mit den Kanten die Form fest, genau wie eine Diagonale. Miss ihn mit Winkelmesser oder Schmiege auf der Trittfläche, an den beiden Kanten, die in der Ecke zusammenlaufen. Jedes weitere Maß, Winkel oder Diagonale, dient als Kontrolle. 0,1° entsprechen bei diesen Stufen etwa 0,4 mm.</p>' +
+      winkelMasse.map(massFeld).join('') + '</details>';
     h += '</div></div>';
     h += '<div id="ergebnis" class="ergebnis" aria-live="polite"></div>';
     h += '<div class="knoepfe">' +
@@ -349,17 +356,18 @@
     } else if (!r.ok && r.fehler.length) {
       h = r.fehler.map(function (x) { return '<p class="schlecht">' + Z.esc(x) + '</p>'; }).join('');
     } else if (!r.ok) {
-      h = '<p>Es fehlen noch: <b>' + r.fehlend.join(', ') + '</b></p>';
+      h = '<p>Es fehlen noch: <b>' + r.fehlend.join(', ') + '</b>' + (r.winkelStatt ? '. Statt der Diagonale geht auch ein Winkel.' : '') + '</p>';
     } else {
       if (!r.konvex) h += '<p class="schlecht">Die Form hat eine einspringende Ecke. Das ist bei Stufen unüblich, bitte die Maße prüfen.</p>';
       if (!r.kontrolle.length) {
-        var frei = f.masse.filter(function (m) { return !m.pflicht; })[0];
-        h += '<p>Form berechnet. Trag noch <b>' + frei.key + '</b> ein (' + frei.text + '), dann siehst du, wie genau die Messung ist.</p>';
+        var frei = f.masse.filter(function (m) { return m.art !== 'winkel' && st.masse[m.key] === undefined; })[0];
+        h += '<p>Form berechnet. Trag noch ' + (frei ? '<b>' + frei.key + '</b> (' + frei.text + ') oder einen Winkel' : 'einen Winkel') + ' ein, dann siehst du, wie genau die Messung ist.</p>';
       }
       r.kontrolle.forEach(function (k) {
         var a = Math.abs(k.abw), kl = a > 6 ? 'schlecht' : a > 3 ? 'pruefen' : 'gut';
         var urteil = a > 6 ? 'Das ist zu viel, bitte die Stufe nachmessen.' : a > 3 ? 'Brauchbar, nachmessen empfohlen.' : a > (Number(zustand.einst.fugeMin) || 0) ? 'Für die Form in Ordnung.' : 'Passt.';
-        h += '<p class="' + kl + '">Kontrolle ' + k.key + ': gemessen ' + z1(k.gemessen) + ', aus den anderen Maßen ' + z1(k.berechnet) + ', Abweichung <b>' + z1(a) + ' mm</b>. ' + urteil + '</p>';
+        if (k.winkel) h += '<p class="' + kl + '">Kontrolle Winkel ' + k.key.slice(1) + ': gemessen ' + Z.grad(k.gemessen) + ', aus den anderen Maßen ' + Z.grad(k.berechnet) + '. Das entspricht <b>' + z1(a) + ' mm</b> an der Diagonale. ' + urteil + '</p>';
+        else h += '<p class="' + kl + '">Kontrolle ' + k.key + ': gemessen ' + z1(k.gemessen) + ', aus den anderen Maßen ' + z1(k.berechnet) + ', Abweichung <b>' + z1(a) + ' mm</b>. ' + urteil + '</p>';
       });
       var fuge = Infinity;                       // engste Stelle der geplanten Wandfugen
       c.fertig.kanten.forEach(function (k) { if (k.art === 'wand') fuge = Math.min(fuge, k.fugeMin); });
@@ -520,7 +528,7 @@
 
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter' || !ev.target.matches || !ev.target.matches('[data-mass]')) return;
-    var alle = Array.prototype.slice.call(document.querySelectorAll('#stufe [data-mass]')), pos = alle.indexOf(ev.target);
+    var alle = Array.prototype.filter.call(document.querySelectorAll('#stufe [data-mass]'), function (el) { return el.offsetParent !== null; }), pos = alle.indexOf(ev.target);
     ev.preventDefault();
     if (pos >= 0 && pos < alle.length - 1) alle[pos + 1].focus(); else ev.target.blur();
   });

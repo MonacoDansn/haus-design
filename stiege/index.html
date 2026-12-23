@@ -101,6 +101,9 @@ table.punkte{width:auto;min-width:230px}
 .mass.kante line{stroke:transparent;stroke-width:14}
 .mass rect{fill:var(--card);stroke:var(--blau);stroke-width:1} .mass-txt{font-size:11px;font-weight:600;fill:var(--fg)}
 .mass.frei line,.mass.frei rect{stroke:var(--mut)}
+.mass.winkel path{fill:none} .mass.winkel .bogen{stroke:var(--mut);stroke-width:1.6} .mass.winkel .treffer{stroke:transparent;stroke-width:16}
+.mass.winkel.an .bogen{stroke:var(--acc2);stroke-width:3.5}
+.winkelFelder{margin-top:6px;padding:6px 8px;border:1px dashed var(--line);border-radius:8px} .winkelFelder summary{cursor:pointer;font-weight:600;padding:4px 0}
 .mass.an line{stroke:var(--acc2);stroke-width:3.5} .mass.an rect{fill:var(--acc2);stroke:var(--acc2)} .mass.an .mass-txt{fill:#fff}
 .br-rahmen{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:2 4}
 .br-flaeche{fill:var(--holz2)} .br-tritt{fill:var(--holz)} .br-kontur{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round}
@@ -156,6 +159,7 @@ table.punkte{width:auto;min-width:230px}
       <li><b>Reihenfolge:</b> zuerst die Kanten, dann die Diagonalen. Für die Diagonalen den Meterstab genau in die Ecken schieben und auf den Millimeter ablesen.</li>
       <li><b>Eintragen:</b> Tippst du in ein Feld, zeigt die Skizze daneben, zwischen welchen Ecken dieses Maß zu nehmen ist. Aus den Kanten und einer Diagonale rechnet die Seite die genaue Form, ganz ohne Winkelmesser. Sobald die Form steht, zeigt sie dir die Winkel der Ecken auf eine Nachkommastelle, in der Skizze und darunter.</li>
       <li><b>Kontrolle:</b> Die letzte Diagonale jeder Stufe ist ein Kontrollmaß. Bis 3 mm Abweichung passt die Messung, darüber lieber nachmessen.</li>
+      <li><b>Winkel statt Diagonale:</b> Wer einen Winkelmesser hat, kann statt der Diagonalen auch Winkel eintragen. Unter den Maßen jeder Stufe klappt „Winkel eintragen“ die Felder auf. Ein Winkel an einer Ecke ersetzt eine Diagonale, jedes weitere Maß wird zur Kontrolle. Leg den Winkelmesser auf die Trittfläche, an die beiden Kanten, die in der Ecke zusammenlaufen.</li>
       <li><b>Alter Überstand:</b> Einmal für die ganze Stiege messen, wie weit die alte Stufenkante über die Setzstufe darunter vorsteht, und beim Stufenprofil eintragen.</li>
       <li><b>Übersicht ansehen:</b> Dort setzt die Seite alle Stufen zusammen. Sieht das Bild aus wie die echte Stiege, stimmen die Maße im Großen.</li>
       <li><b>Bauplan:</b> Für jede gemessene Stufe zeigt der Bauplan die Stufe im Schnitt und von oben mit allen Winkeln, wie sich jedes Brett aufteilt (Vorderbrett, Schürze und Rückkantung kommen aus einem Brett), jedes Teil einzeln und jeden Schnitt der Reihe nach für die Tischkreissäge. Am Handy lassen sich die Schnitte abhaken.</li>
@@ -262,13 +266,13 @@ table.punkte{width:auto;min-width:230px}
 </section>
 
 <p id="standMeldung" role="status" hidden></p>
-<script src="geometrie.js?v=11"></script>
-<script src="zeichnung.js?v=11"></script>
+<script src="geometrie.js?v=12"></script>
+<script src="zeichnung.js?v=12"></script>
 <script src="speicher.js?v=1"></script>
 <script src="abgleich.js?v=3"></script>
 <script src="qr.js?v=1"></script>
 <script src="zuschnitt.js?v=2"></script>
 <script src="bauplan.js?v=2"></script>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
