@@ -7,329 +7,272 @@
 <title>Gehrung kleben</title>
 <style>
 :root{--bg:#f6f3ee;--fg:#2a2622;--mut:#7a7168;--card:#fff;--acc:#8a6a45;--acc2:#b4531f;--ja:#2f7d4a;--nein:#b3402f;--warn:#a8770f;--blau:#2f6690;
-  --line:#8884;--holz:#e9d3b0;--holz2:#f3e6cf;--nutz:#c99b5f;--leim:#fff7c2;--band:#7fb3d8;--kern:#cfc8be;--gutbg:#dcefe2;--schlechtbg:#f5d6d0}
+  --line:#8884;--holz2:#f3e6cf;--nutz:#c99b5f;--leim:#ffe45c;--band:#7fb3d8;--kern:#cfc8be;--krepp:#ead9a0;--gewebe:#8d949b}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1a18;--fg:#eee8e0;--mut:#a59b90;--card:#272421;--acc:#d2aa78;--acc2:#f08a4b;--ja:#5fbf7f;--nein:#e0735f;--warn:#e0b04a;--blau:#7fb3d8;
-  --line:#aaa4;--holz:#6b5439;--holz2:#4e3f30;--nutz:#a37a48;--leim:#e9dc8a;--band:#3f6f93;--kern:#4a4640;--gutbg:#1f3a2a;--schlechtbg:#4a2620}}
+  --line:#aaa4;--holz2:#4e3f30;--nutz:#a37a48;--leim:#e6cf4a;--band:#3f6f93;--kern:#4a4640;--krepp:#7a6c3c;--gewebe:#5d646b}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,sans-serif;padding-bottom:50px}
-header.seite{padding:22px 16px 6px;max-width:1100px;margin:auto}
-h1{margin:0;font-size:1.7rem} header.seite p{color:var(--mut);margin:.3em 0 0} a{color:var(--acc)}
-main{max-width:1100px;margin:auto;padding:6px 16px}
-h2{margin:26px 0 8px;font-size:1.3rem}
-.karte{background:var(--card);border-radius:12px;box-shadow:0 1px 4px #0002;padding:14px}
-.klein{font-size:.88rem;color:var(--mut);margin:.3em 0}
-.kern{font-size:1.05rem;border-left:5px solid var(--acc2);padding:8px 12px;background:var(--card);border-radius:8px;margin:12px 0}
-.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.drei figure{margin:0;background:var(--card);border-radius:12px;box-shadow:0 1px 4px #0002;padding:10px;border-top:6px solid var(--line)}
-.drei figure.gut{border-top-color:var(--ja)} .drei figure.schlecht{border-top-color:var(--nein)}
-.drei svg{max-width:230px;margin:auto}
-figcaption{font-size:.92rem;margin-top:6px} figcaption b{display:block;font-size:1rem}
-.schritte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:s}
-.schritt{background:var(--card);border-radius:12px;box-shadow:0 1px 4px #0002;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start}
-.schritt h3{margin:0;font-size:1.1rem;display:flex;align-items:center;gap:10px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,Segoe UI,sans-serif;padding-bottom:50px}
+header.seite{padding:22px 16px 4px;max-width:1000px;margin:auto}
+h1{margin:0;font-size:1.6rem} header.seite p{color:var(--mut);margin:.3em 0 0} a{color:var(--acc)}
+main{max-width:1000px;margin:auto;padding:4px 16px}
+h2{margin:24px 0 8px;font-size:1.25rem}
+.karte{background:var(--card);border-radius:14px;box-shadow:0 1px 4px #0002;padding:12px}
+.klein{font-size:.86rem;color:var(--mut);margin:.4em 0 0}
+svg{display:block;width:100%;height:auto}
+.ziel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ziel figure{margin:0;background:var(--card);border-radius:14px;box-shadow:0 1px 4px #0002;padding:8px;text-align:center}
+.ziel figcaption{font-weight:700;font-size:.95rem;margin-top:2px} .ziel svg{max-width:190px;margin:auto}
+.gut{color:var(--ja)} .schlecht{color:var(--nein)}
+.merk{font-size:1.02rem;text-align:center;margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:.92rem;font-weight:600}
+.schritte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:s}
+.schritt{background:var(--card);border-radius:14px;box-shadow:0 1px 4px #0002;padding:12px}
+.schritt h3{margin:0 0 6px;font-size:1.12rem;display:flex;align-items:center;gap:10px}
 .schritt h3::before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 @media (prefers-color-scheme:dark){.schritt h3::before{color:#1c1a18}}
-.schritt ul{margin:.2em 0;padding-left:1.2em} .schritt li{margin:.3em 0}
-.schritt .bild{background:var(--bg);border-radius:10px;padding:4px}
-svg{display:block;width:100%;height:auto}
-table{border-collapse:collapse;width:100%;font-size:.93rem} th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--mut);font-weight:600}
-.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.liste{margin:.2em 0;padding-left:1.2em} .liste li{margin:.35em 0}
-.ja{color:var(--ja);font-weight:700} .nein{color:var(--nein);font-weight:700}
+.bild{background:var(--bg);border-radius:10px;padding:4px}
+details{margin-top:8px;font-size:.92rem} details summary{cursor:pointer;color:var(--acc);font-weight:600} details ul{margin:.4em 0 0;padding-left:1.2em} details li{margin:.25em 0}
+.pannen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.panne{background:var(--card);border-radius:14px;box-shadow:0 1px 4px #0002;padding:10px;display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:center}
+.panne b{display:block} .panne .loesung{color:var(--ja);font-weight:600}
 
-.t{font-size:11px;fill:var(--fg)} .tf{font-size:11px;font-weight:700;fill:var(--fg)} .tm{font-size:10px;fill:var(--mut)} .ta{font-size:11px;font-weight:700;fill:var(--acc2)}
-.kernholz{fill:var(--holz2);stroke:var(--fg);stroke-width:.8;stroke-linejoin:round} .nutz{fill:var(--nutz)} .umriss{fill:none;stroke:var(--fg);stroke-width:1.2;stroke-linejoin:round}
-.fuge{stroke:var(--fg);stroke-width:.7} .leim{fill:var(--leim);stroke:var(--warn);stroke-width:.6} .weg{fill:var(--bg)}
-.band{fill:var(--band);opacity:.75} .bandl{stroke:var(--blau);stroke-width:2.2;fill:none;stroke-linecap:round} .formkern{fill:var(--kern);stroke:var(--mut);stroke-width:.8}
-.pfeil{stroke:var(--acc2);stroke-width:2;fill:none;marker-end:url(#spitze)} .mass{stroke:var(--fg);stroke-width:.8;fill:none} .rot{fill:none;stroke:var(--nein);stroke-width:1.8;stroke-dasharray:4 3}
-.blatt{fill:var(--kern);stroke:var(--fg);stroke-width:.8} .gruen{fill:none;stroke:var(--ja);stroke-width:1.8}
+.t{font-size:12px;fill:var(--fg)} .tf{font-size:13px;font-weight:700;fill:var(--fg)} .tm{font-size:11px;fill:var(--mut)} .ta{font-size:13px;font-weight:700;fill:var(--acc2)}
+.gross{font-size:22px;font-weight:800;fill:var(--acc2)} .tgut{font-size:13px;font-weight:700;fill:var(--ja)} .tschl{font-size:13px;font-weight:700;fill:var(--nein)}
+.kernholz{fill:var(--holz2);stroke:var(--fg);stroke-width:1;stroke-linejoin:round} .nutz{fill:var(--nutz)}
+.fuge{stroke:var(--fg);stroke-width:.8} .leim{fill:var(--leim);stroke:var(--warn);stroke-width:.7} .weg{fill:var(--bg)} .wegk{fill:var(--card)}
+.band{fill:var(--band);opacity:.8} .bandl{stroke:var(--blau);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round} .formkern{fill:var(--kern);stroke:var(--mut);stroke-width:1}
+.pfeil{stroke:var(--acc2);stroke-width:2.4;fill:none;marker-end:url(#spitze)} .mass{stroke:var(--fg);stroke-width:1;fill:none} .hilf{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 3;fill:none}
+.rot{fill:none;stroke:var(--nein);stroke-width:2.2;stroke-dasharray:4 3} .gruen{fill:none;stroke:var(--ja);stroke-width:2.4} .blatt{fill:var(--kern);stroke:var(--fg);stroke-width:1}
+.uhr{fill:var(--card);stroke:var(--acc);stroke-width:2.5}
 
-@media (max-width:760px){.drei,.schritte,.zwei{grid-template-columns:minmax(0,1fr)} .drei figure{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} figcaption{margin-top:0}}
-@media print{:root{--bg:#fff;--fg:#000;--mut:#555;--card:#fff;--line:#999} body{font-size:10.5pt;padding:0} .karte,.schritt,.drei figure{box-shadow:none;border:1px solid #999;break-inside:avoid} header.seite a{display:none}}
+@media (max-width:760px){.schritte,.pannen{grid-template-columns:minmax(0,1fr)} .ziel figcaption{font-size:.85rem} h1{font-size:1.4rem}}
+@media print{:root{--bg:#fff;--fg:#000;--mut:#555;--card:#fff;--line:#999} body{font-size:10.5pt;padding:0} .karte,.schritt,.ziel figure,.panne{box-shadow:none;border:1px solid #999;break-inside:avoid} header.seite a{display:none} details{display:none}}
 </style>
 </head>
 <body>
 <script src="../menu.js" defer></script>
-<svg width="0" height="0" style="position:absolute"><defs><marker id="spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--ja)"/><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--nein)"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
+</defs></svg>
 <header class="seite">
-  <h1>Gehrung kleben, ohne dass man die Fuge sieht</h1>
-  <p>Vorderbrett, Schürze und Rückkantung sollen aussehen wie aus einem Stück. <a href="./">Zurück zu Aufmaß und Bauplan</a></p>
+  <h1>Gehrung kleben wie aus einem Stück</h1>
+  <p>Parkett 11 mm, Eiche geölt, 2,7 mm Nutzschicht. <a href="./">Zurück zu Aufmaß und Bauplan</a></p>
 </header>
 <main>
 
-<p class="kern">Das Wichtigste: Die Gehrung muss an der Sichtkante und die ersten 2 bis 3 mm dahinter satt geschlossen sein. Genau dort fräst der Radius hinein. Sieht man danach eine Linie, war die Fuge dort nicht Holz an Holz, sondern Leim.</p>
-
-<h2>Warum man die Fuge nach dem Fräsen sieht</h2>
-<div class="drei">
-  <figure class="gut">
-    <svg viewBox="0 0 130 130" role="img" aria-label="Gehrung dicht geschlossen, Radius zeigt nur Holz">
+<h2>Darum geht es</h2>
+<div class="ziel">
+  <figure>
+    <svg viewBox="0 0 130 130" role="img" aria-label="Gehrung dicht geschlossen, der Radius zeigt nur Holz">
       <polygon class="kernholz" points="20,20 124,20 124,54 54,54"/><polygon class="kernholz" points="20,20 54,54 54,124 20,124"/>
       <polygon class="nutz" points="20,20 124,20 124,29 29,29"/><polygon class="nutz" points="20,20 29,29 29,124 20,124"/>
-      <path class="weg" d="M19 19H35V20A15 15 0 0 0 20 35H19z"/>
-      <line class="fuge" x1="24.4" y1="24.4" x2="54" y2="54"/>
+      <path class="wegk" d="M18 18H35V20A15 15 0 0 0 20 35H18z"/><line class="fuge" x1="24.4" y1="24.4" x2="54" y2="54"/>
       <path class="gruen" d="M35 20A15 15 0 0 0 20 35"/>
-      <text class="tm" x="66" y="45">Trittfläche</text><text class="tm" x="33" y="112">Schürze</text>
+      <use href="#ok" x="92" y="88" width="32" height="32"/>
     </svg>
-    <figcaption><b class="ja">So soll es sein</b>Holz liegt an Holz, die Fuge ist ein Haarstrich. Der Radius schneidet nur durch die Nutzschicht.</figcaption>
+    <figcaption class="gut">Holz an Holz</figcaption>
   </figure>
-  <figure class="schlecht">
-    <svg viewBox="0 0 130 130" role="img" aria-label="Dicke Leimfuge wird durch den Radius sichtbar">
-      <polygon class="kernholz" points="20,20 124,20 124,54 56,54"/><polygon class="kernholz" points="20,20 54,56 54,124 20,124"/>
-      <polygon class="nutz" points="20,20 124,20 124,29 31,29"/><polygon class="nutz" points="20,20 29,31 29,124 20,124"/>
-      <polygon class="leim" points="20,20 56,54 54,56"/>
-      <path class="weg" d="M19 19H35V20A15 15 0 0 0 20 35H19z"/>
-      <circle class="rot" cx="26" cy="26" r="9"/>
-      <text class="tm" x="64" y="45">Leimfuge</text>
+  <figure>
+    <svg viewBox="0 0 130 130" role="img" aria-label="Leim in der Fuge wird durch den Radius sichtbar">
+      <polygon class="kernholz" points="20,20 124,20 124,54 57,54"/><polygon class="kernholz" points="20,20 54,57 54,124 20,124"/>
+      <polygon class="nutz" points="20,20 124,20 124,29 32,29"/><polygon class="nutz" points="20,20 29,32 29,124 20,124"/>
+      <polygon class="leim" points="20,20 57,54 54,57"/>
+      <path class="wegk" d="M18 18H35V20A15 15 0 0 0 20 35H18z"/>
+      <circle class="rot" cx="27" cy="27" r="10"/>
+      <use href="#no" x="92" y="88" width="32" height="32"/>
     </svg>
-    <figcaption><b class="nein">Erst nach dem Fräsen sichtbar</b>Das Band hat die Spitzen zusammengehalten, dahinter stand Leim statt Holz: zu viel Leim, zu wenig Zug, Staub in der Fuge oder eine ausgerissene Kante.</figcaption>
+    <figcaption class="schlecht">Leim in der Fuge</figcaption>
   </figure>
-  <figure class="schlecht">
-    <svg viewBox="0 0 130 130" role="img" aria-label="Gehrung außen offen, weil der Winkel zu flach war">
-      <polygon class="kernholz" points="24,20 124,20 124,54 54,54"/><polygon class="kernholz" points="20,24 54,54 54,124 20,124"/>
-      <polygon class="nutz" points="24,20 124,20 124,29 31,29"/><polygon class="nutz" points="20,24 29,31 29,124 20,124"/>
-      <polygon class="leim" points="24,20 54,54 20,24 20,20"/>
-      <circle class="rot" cx="24" cy="24" r="9"/>
-      <text class="tm" x="62" y="45">außen offen</text>
+  <figure>
+    <svg viewBox="0 0 130 130" role="img" aria-label="Gehrung außen offen">
+      <polygon class="kernholz" points="26,20 124,20 124,54 54,54"/><polygon class="kernholz" points="20,26 54,54 54,124 20,124"/>
+      <polygon class="nutz" points="26,20 124,20 124,29 34,29"/><polygon class="nutz" points="20,26 29,34 29,124 20,124"/>
+      <polygon class="leim" points="26,20 54,54 20,26 20,20"/>
+      <circle class="rot" cx="25" cy="25" r="10"/>
+      <use href="#no" x="92" y="88" width="32" height="32"/>
     </svg>
-    <figcaption><b class="nein">Schon vor dem Fräsen offen</b>Die Gehrung schließt innen zuerst. Das Sägeblatt stand knapp unter 45°, oder die Teile lagen beim Bekleben nicht dicht aneinander.</figcaption>
+    <figcaption class="schlecht">Außen offen</figcaption>
   </figure>
 </div>
+<p class="merk">Der Radius fräst in die ersten Millimeter der Fuge. Dort muss Holz an Holz liegen.</p>
 
-<h2>So gehst du vor</h2>
+<h2>Welches Klebeband</h2>
+<div class="karte">
+  <svg viewBox="0 0 340 138" role="img" aria-label="Empfehlung: klares PVC-Packband. Gewebeband geht auch. Malerkrepp nicht.">
+    <g>
+      <circle cx="24" cy="24" r="17" fill="var(--band)" stroke="var(--blau)" stroke-width="1.5"/><circle cx="24" cy="24" r="7" fill="var(--card)" stroke="var(--blau)" stroke-width="1"/>
+      <rect x="38" y="13" width="120" height="22" fill="var(--band)" opacity=".55" stroke="var(--blau)" stroke-width="1"/>
+      <use href="#ok" x="164" y="9" width="30" height="30"/>
+      <text class="tf" x="202" y="21">PVC-Packband, klar</text><text class="tgut" x="202" y="36">meine Empfehlung</text>
+    </g>
+    <g transform="translate(0,46)">
+      <circle cx="24" cy="24" r="17" fill="var(--gewebe)" stroke="var(--fg)" stroke-width="1"/><circle cx="24" cy="24" r="7" fill="var(--card)" stroke="var(--fg)" stroke-width="1"/>
+      <rect x="38" y="13" width="120" height="22" fill="var(--gewebe)" stroke="var(--fg)" stroke-width="1"/>
+      <path d="M48 13v22M60 13v22M72 13v22M84 13v22M96 13v22M108 13v22M120 13v22M132 13v22M144 13v22M38 24h120" stroke="#fff" stroke-width=".7" opacity=".5"/>
+      <use href="#ok" x="168" y="13" width="22" height="22"/>
+      <text class="tf" x="202" y="21">Gewebeband</text><text class="tm" x="202" y="36">hält stark, verdeckt die Fuge</text>
+    </g>
+    <g transform="translate(0,92)">
+      <circle cx="24" cy="24" r="17" fill="var(--krepp)" stroke="var(--fg)" stroke-width="1"/><circle cx="24" cy="24" r="7" fill="var(--card)" stroke="var(--fg)" stroke-width="1"/>
+      <rect x="38" y="13" width="120" height="22" fill="var(--krepp)" stroke="var(--fg)" stroke-width="1"/>
+      <use href="#no" x="164" y="9" width="30" height="30"/>
+      <text class="tf" x="202" y="21">Malerkrepp</text><text class="tschl" x="202" y="36">hält auf Öl nicht</text>
+    </g>
+  </svg>
+  <div class="chips"><span>50 mm breit</span><span>Naturkautschuk-Kleber</span><span>klar: du siehst die Fuge</span><span>fest anreiben</span><span>an einem Rest testen</span></div>
+  <p class="klein">Zum Beispiel tesapack 4124 (PVC, klar) oder als Gewebeband tesa 4651. Auf geöltem Holz hält kein Band so gut wie auf Lack. Nach 1 bis 2 Stunden flach abziehen.</p>
+</div>
+
+<h2>In sechs Schritten</h2>
 <div class="schritte">
 
   <section class="schritt">
-    <h3>Sägen: sauber und eine Spur über 45°</h3>
-    <div class="bild"><svg viewBox="0 0 320 124" role="img" aria-label="Sägeblatt leicht über 45 Grad geneigt">
-      <rect class="kernholz" x="14" y="50" width="150" height="30"/><rect class="nutz" x="14" y="50" width="150" height="8"/>
-      <polygon class="weg" points="165,49 133,81 167,81"/>
-      <polygon class="blatt" points="176,38 186,46 142,92 132,84"/>
-      <line class="mass" x1="164" y1="50" x2="164" y2="14"/><path class="mass" d="M164 28A22 22 0 0 1 180 34"/>
-      <text class="ta" x="158" y="20" text-anchor="end">Blatt 45,2 bis 45,5°</text>
-      <text class="tm" x="14" y="100">Sichtseite oben</text><text class="tm" x="14" y="113">Kreppband auf der Schnittlinie</text>
-      <g transform="translate(206,8)">
-        <polygon class="kernholz" points="8,8 104,8 104,38 39,38"/><polygon class="kernholz" points="8,8 37,40 37,104 8,104"/>
-        <polygon class="nutz" points="8,8 104,8 104,16 16,16"/><polygon class="nutz" points="8,8 16,16 16,104 8,104"/>
-        <circle class="gruen" cx="8" cy="8" r="7"/>
-        <text class="tf" x="44" y="60">außen dicht</text><text class="tm" x="44" y="74">innen etwas</text><text class="tm" x="44" y="86">Luft</text>
-      </g>
+    <h3>Sägen</h3>
+    <div class="bild"><svg viewBox="0 0 320 150" role="img" aria-label="Sägeblatt eine Spur über 45 Grad geneigt, Sichtseite oben">
+      <rect class="kernholz" x="16" y="76" width="176" height="36"/><rect class="nutz" x="16" y="76" width="176" height="9"/>
+      <polygon class="weg" points="193,75 155,113 195,113"/>
+      <polygon class="blatt" points="212,52 224,62 162,126 150,116"/>
+      <line class="hilf" x1="192" y1="76" x2="192" y2="18"/><path class="mass" d="M192 44A32 32 0 0 1 215 53"/>
+      <text class="gross" x="222" y="40">45,3°</text><text class="tm" x="222" y="56">eine Spur über 45°</text>
+      <text class="tf" x="16" y="66">Sichtseite oben</text>
+      <path class="pfeil" d="M60 126H120"/><text class="tm" x="16" y="140">langsam schieben</text>
     </svg></div>
-    <ul>
-      <li><b>Winkel:</b> Stell das Blatt eine Spur über 45° (45,2 bis 45,5°). Dann treffen sich die Teile außen zuerst, innen bleibt ein Hauch Luft, den niemand sieht. Unter 45° ist es umgekehrt. Die Skala der Tischkreissäge ist dafür zu grob: Stell die Neigung mit einem digitalen Winkelmesser am Sägeblatt ein und prüf sie am Probeschnitt.</li>
-      <li><b>Blatt:</b> scharf, Wechselzahn mit vielen Zähnen (bei 250 mm Durchmesser 60 bis 80). Ein stumpfes oder grobes Blatt reißt die Spitze der nur 2,7 mm dicken Nutzschicht aus.</li>
-      <li><b>Einlegeplatte ohne Spalt:</b> eine Tischeinlage aus Sperrholz, durch die das geneigte Blatt selbst seinen Schlitz sägt. Sie stützt die Kante direkt am Schnitt, und schmale Streifen fallen nicht in den Schlitz.</li>
-      <li><b>Schmale Streifen:</b> Schürze und Rückkantung nie zwischen geneigtem Blatt und Anschlag einklemmen, sie sollen auf der freien Seite abfallen. Schiebestock und Druckkamm benutzen.</li>
-      <li><b>Kante schützen:</b> Kreppband auf die Sichtseite über die Schnittlinie kleben und durchsägen. Langsam und gleichmäßig schieben.</li>
-      <li><b>Finger weg von der Spitze:</b> Gehrungsflächen nicht schleifen und die Kante nicht brechen. Jede Rundung dort wird später zur Leimfuge.</li>
-    </ul>
+    <div class="chips"><span>45,2 bis 45,5°</span><span>scharfes Blatt, viele Zähne</span><span>Spitze nicht schleifen</span></div>
+    <details><summary>Mehr dazu</summary><ul>
+      <li>Neigung mit einem digitalen Winkelmesser am Blatt einstellen, am Probeschnitt prüfen.</li>
+      <li>Unter 45° stößt die Fuge innen zuerst an und geht außen auf.</li>
+      <li>Einlegeplatte ohne Spalt verwenden. Schmale Streifen nie zwischen geneigtem Blatt und Anschlag klemmen.</li>
+    </ul></details>
   </section>
 
   <section class="schritt">
-    <h3>Trocken prüfen, bevor Leim im Spiel ist</h3>
-    <div class="bild"><svg viewBox="0 0 320 120" role="img" aria-label="Probestück trocken falten und mit dem Winkel prüfen">
-      <polygon class="kernholz" points="60,30 200,30 200,52 82,52"/><polygon class="kernholz" points="60,30 82,52 82,104 60,104"/>
-      <polygon class="nutz" points="60,30 200,30 200,36 66,36"/><polygon class="nutz" points="60,30 66,36 66,104 60,104"/>
-      <path class="gruen" d="M96 60H140V66H102V100H96z"/>
-      <text class="tf" x="150" y="78">90° innen</text>
-      <circle class="gruen" cx="60" cy="30" r="10"/><text class="tf" x="14" y="20">Spitze dicht?</text>
-      <text class="tm" x="210" y="44">auf ganzer Länge</text><text class="tm" x="210" y="57">gegen das Licht schauen</text>
+    <h3>Band ansetzen</h3>
+    <div class="bild"><svg viewBox="0 0 320 170" role="img" aria-label="Zwölf Querstreifen und zwei Längsstreifen auf der Sichtseite">
+      <rect class="kernholz" x="12" y="24" width="276" height="12"/><rect class="kernholz" x="12" y="36" width="276" height="30"/><rect class="kernholz" x="12" y="66" width="276" height="64"/>
+      <rect class="nutz" x="12" y="24" width="276" height="106" opacity=".6"/>
+      <line class="fuge" x1="12" y1="36" x2="288" y2="36"/><line class="fuge" x1="12" y1="66" x2="288" y2="66"/>
+      <rect class="band" x="12" y="31" width="276" height="10"/><rect class="band" x="12" y="61" width="276" height="10"/>
+      <g class="band"><rect x="20" y="18" width="9" height="84"/><rect x="43" y="18" width="9" height="84"/><rect x="66" y="18" width="9" height="84"/><rect x="89" y="18" width="9" height="84"/><rect x="112" y="18" width="9" height="84"/><rect x="135" y="18" width="9" height="84"/><rect x="158" y="18" width="9" height="84"/><rect x="181" y="18" width="9" height="84"/><rect x="204" y="18" width="9" height="84"/><rect x="227" y="18" width="9" height="84"/><rect x="250" y="18" width="9" height="84"/><rect x="273" y="18" width="9" height="84"/></g>
+      <text class="tf" x="296" y="34">R</text><text class="tf" x="296" y="56">S</text><text class="tf" x="296" y="102">A</text>
+      <path class="pfeil" d="M128 76V112"/><text class="ta" x="136" y="120">ziehen</text>
+      <text class="gross" x="12" y="158">12 × quer</text><text class="gross" x="176" y="158">2 × längs</text>
     </svg></div>
-    <ul>
-      <li>Zwei Reststücke sägen, mit Band als Scharnier bekleben, falten, Winkel innen anlegen.</li>
-      <li>Passt der Winkel und ist die Spitze über die ganze Länge dicht, bleibt die Einstellung der Säge für alle Stufen stehen.</li>
-      <li>Ein Probestück von 20 cm ganz fertig machen: kleben, fräsen, Oberfläche. Erst dann die echten Bretter.</li>
-    </ul>
+    <div class="chips"><span>erst quer, straff</span><span>dann längs</span><span>Spitzen dicht an dicht</span></div>
+    <details><summary>Mehr dazu</summary><ul>
+      <li>Sichtseite oben, Reihenfolge Rückkantung, Schürze, Vorderbrett. Enden an einer Anschlagleiste bündig.</li>
+      <li>Querstreifen: 6 bis 8 cm aufs Vorderbrett, über die Schürze, an der Rückkantung um die Kante auf die Rückseite umschlagen.</li>
+      <li>Geölte Fläche nur trocken abwischen, kein Lösungsmittel.</li>
+    </ul></details>
   </section>
 
   <section class="schritt">
-    <h3>Auflegen und Klebeband ansetzen</h3>
-    <div class="bild"><svg viewBox="0 0 320 156" role="img" aria-label="Teile mit der Sichtseite nach oben, Klebeband quer und längs über den Gehrungen">
-      <rect class="kernholz" x="14" y="16" width="270" height="16"/><rect class="kernholz" x="14" y="32" width="270" height="34"/><rect class="kernholz" x="14" y="66" width="270" height="62"/>
-      <rect class="nutz" x="14" y="16" width="270" height="112" opacity=".55"/>
-      <line class="fuge" x1="14" y1="32" x2="284" y2="32"/><line class="fuge" x1="14" y1="66" x2="284" y2="66"/>
-      <rect class="band" x="14" y="26" width="270" height="12"/><rect class="band" x="14" y="60" width="270" height="12"/>
-      <g class="band"><rect x="36" y="8" width="12" height="88"/><rect x="100" y="8" width="12" height="88"/><rect x="164" y="8" width="12" height="88"/><rect x="228" y="8" width="12" height="88"/></g>
-      <path class="pfeil" d="M124 40V92"/>
-      <text class="ta" x="132" y="112">beim Andrücken ziehen</text>
-      <text class="tf" x="292" y="28">R</text><text class="tf" x="292" y="53">S</text><text class="tf" x="292" y="101">A</text>
-      <text class="tm" x="14" y="144">Sichtseite oben: erst quer alle 8 bis 10 cm,</text><text class="tm" x="14" y="154">dann längs über jede Fuge</text>
+    <h3>Leim auftragen</h3>
+    <div class="bild"><svg viewBox="0 0 320 140" role="img" aria-label="Teile umgedreht, dünner Leimfilm auf beiden Flächen jeder Fuge">
+      <polygon class="kernholz" points="12,104 52,104 18,70 12,70"/><polygon class="kernholz" points="52,104 150,104 116,70 86,70"/><polygon class="kernholz" points="150,104 308,104 308,70 184,70"/>
+      <polygon class="leim" points="52,104 18,70 25,70 52,97"/><polygon class="leim" points="52,104 86,70 79,70 52,97"/>
+      <polygon class="leim" points="150,104 116,70 123,70 150,97"/><polygon class="leim" points="150,104 184,70 177,70 150,97"/>
+      <line class="bandl" x1="12" y1="106" x2="308" y2="106"/>
+      <text class="tf" x="16" y="62">R</text><text class="tf" x="96" y="62">S</text><text class="tf" x="204" y="62">A</text>
+      <text class="gross" x="160" y="34">dünn</text><path class="pfeil" d="M176 40L156 76"/>
+      <text class="tm" x="12" y="124">Band unten, Rückseite oben</text>
+      <use href="#no" x="258" y="14" width="24" height="24"/><text class="tschl" x="226" y="52">nicht triefend</text>
     </svg></div>
-    <ul>
-      <li><b>Lage:</b> Teile mit der Sichtseite nach oben auf eine ebene Platte, in der Reihenfolge Rückkantung, Schürze, Vorderbrett. Die Spitzen liegen dicht an dicht, die Enden an einer Anschlagleiste bündig.</li>
-      <li><b>Quer zuerst:</b> Streifen alle 8 bis 10 cm, bei einer 1090 mm langen Stufe also rund 12 Stück. Jeder reicht über beide Fugen: Er klebt 6 bis 8 cm auf dem Vorderbrett, läuft über die Schürze und wird an der Rückkantung um die hintere Kante herum auf die Rückseite umgeschlagen, denn sie ist nur gut 1 cm breit. Auf dem Vorderbrett festdrücken, kräftig ziehen, dann den Rest andrücken. Die Spannung im Band presst später die Spitzen zusammen.</li>
-      <li><b>Dann längs:</b> ein Streifen über die ganze Länge jeder Fuge, also 2 lange Streifen. Sie dichten ab, damit kein Leim auf die Sichtseite kommt.</li>
-      <li><b>Band auf geölter Eiche:</b> Es hält dort schlechter als auf Lack. Nimm ein stark klebendes, dehnbares Band (Gewebeband oder gutes Paketband) und reib es fest an. Prüf an einem Rest, ob es den Zug hält und sich ohne Rückstand löst. Die Oberfläche vorher nur trocken abwischen, kein Lösungsmittel.</li>
-    </ul>
+    <div class="chips"><span>Weißleim D3</span><span>beide Flächen</span><span>wärmer als 15 °C</span></div>
+    <details><summary>Mehr dazu</summary><ul>
+      <li>Fugen vorher ausblasen. Erst hauchdünn vorleimen, eine Minute warten, dann der Film.</li>
+      <li>Leim nimmt kein Öl an: Eine dicke Fuge bleibt nach dem Ölen als helle Linie stehen.</li>
+      <li>Kein PU-Leim an der Sichtkante, er schäumt hell aus der Fuge.</li>
+    </ul></details>
   </section>
 
   <section class="schritt">
-    <h3>Umdrehen und Leim dünn auftragen</h3>
-    <div class="bild"><svg viewBox="0 0 320 110" role="img" aria-label="Teile umgedreht, offene V-Fugen mit dünnem Leimfilm">
-      <polygon class="kernholz" points="14,80 40,80 18,58 14,58"/><polygon class="kernholz" points="40,80 120,80 98,58 62,58"/><polygon class="kernholz" points="120,80 306,80 306,58 142,58"/>
-      <polygon class="leim" points="40,80 18,58 23,58 40,75"/><polygon class="leim" points="40,80 62,58 57,58 40,75"/>
-      <polygon class="leim" points="120,80 98,58 103,58 120,75"/><polygon class="leim" points="120,80 142,58 137,58 120,75"/>
-      <line class="bandl" x1="14" y1="81.5" x2="306" y2="81.5"/>
-      <text class="tm" x="14" y="98">Band unten, Rückseite oben</text>
-      <text class="ta" x="150" y="36">dünner Film auf beiden Flächen</text>
-      <path class="pfeil" d="M148 40L128 60"/>
-      <text class="tf" x="20" y="50">R</text><text class="tf" x="76" y="50">S</text><text class="tf" x="220" y="50">A</text>
+    <h3>Falten und spannen</h3>
+    <div class="bild"><svg viewBox="0 0 320 170" role="img" aria-label="Um einen Kern gefaltet, Klebeband unter Zug um beide Ecken">
+      <polygon class="kernholz" points="70,36 304,36 304,62 96,62"/><polygon class="kernholz" points="70,36 96,62 96,112 70,138"/><polygon class="kernholz" points="70,138 96,112 128,112 128,138"/>
+      <polygon class="nutz" points="70,36 304,36 304,43 77,43"/><polygon class="nutz" points="70,36 77,43 77,131 70,138"/><polygon class="nutz" points="70,138 77,131 128,131 128,138"/>
+      <rect class="formkern" x="96" y="62" width="24" height="50"/>
+      <path class="gruen" d="M103 68v8h8"/>
+      <path class="bandl" d="M190 30H64V144H134"/>
+      <path class="pfeil" d="M34 14L60 30"/><path class="pfeil" d="M34 160L60 146"/>
+      <text class="ta" x="6" y="88">Zug</text>
+      <text class="tf" x="128" y="84">Kern</text><text class="tm" x="128" y="98">gerade Leiste, in Band gewickelt</text>
+      <text class="gross" x="196" y="142">90°</text>
     </svg></div>
-    <ul>
-      <li>Alles zusammen umdrehen, die V-Fugen stehen jetzt offen. Staub und Späne ausblasen.</li>
-      <li><b>Leim:</b> Weißleim D3, er trocknet durchsichtig. Kein PU-Leim an der Sichtkante, er schäumt hell aus der Fuge.</li>
-      <li><b>Dünn, aber überall:</b> mit einem Pinsel auf beide Flächen jeder Fuge verstreichen. Die Trägerschicht saugt stark: erst hauchdünn vorleimen, eine Minute warten, dann den eigentlichen Film.</li>
-      <li>Zu viel Leim kann beim Falten nicht weg und hält die Fuge offen. Es soll nur ein feiner Rand herausquellen.</li>
-      <li><b>Leim nimmt kein Öl an:</b> Eine dicke Leimfuge bleibt nach dem Ölen der Kante als helle Linie stehen. Auch deshalb muss der Film dünn sein.</li>
-    </ul>
+    <div class="chips"><span>um einen Kern</span><span>quer nachspannen</span><span>Winkel prüfen</span></div>
+    <details><summary>Mehr dazu</summary><ul>
+      <li>Kern: gerade Leiste im Maß des Hohlraums, mit Paketband umwickelt, damit sie nicht festklebt.</li>
+      <li>Zusätzliche Querstreifen alle 8 bis 10 cm stramm um beide Ecken ziehen.</li>
+      <li>Hält das Band nicht: das Ganze stramm mit Stretchfolie umwickeln.</li>
+    </ul></details>
   </section>
 
   <section class="schritt">
-    <h3>Falten und verspannen</h3>
-    <div class="bild"><svg viewBox="0 0 320 150" role="img" aria-label="Gefaltete Kante um einen Kern, Klebeband unter Zug um die Ecken">
-      <polygon class="kernholz" points="60,30 300,30 300,52 82,52"/><polygon class="kernholz" points="60,30 82,52 82,88 60,110"/><polygon class="kernholz" points="60,110 82,88 108,88 108,110"/>
-      <polygon class="nutz" points="60,30 300,30 300,36 66,36"/><polygon class="nutz" points="60,30 66,36 66,104 60,110"/><polygon class="nutz" points="60,110 66,104 108,104 108,110"/>
-      <rect class="formkern" x="82" y="52" width="20" height="36"/>
-      <path class="bandl" d="M150 26H56V114H112"/>
-      <path class="pfeil" d="M34 14L54 26"/><path class="pfeil" d="M34 128L54 116"/>
-      <text class="ta" x="6" y="10">Zug um die Ecke</text>
-      <text class="tm" x="110" y="74">Kern als Form: gerade Leiste,</text><text class="tm" x="110" y="87">mit Paketband umwickelt</text>
-      <path class="gruen" d="M92 58V64H98"/>
-      <text class="tm" x="170" y="24">Trittfläche</text><text class="tm" x="120" y="126">Rückkantung</text>
+    <h3>Warten</h3>
+    <div class="bild"><svg viewBox="0 0 320 120" role="img" aria-label="30 Minuten ruhen, nach einer Stunde Band ab, nach 24 Stunden fräsen">
+      <path class="pfeil" d="M88 46H120"/><path class="pfeil" d="M196 46H228"/>
+      <circle class="uhr" cx="54" cy="46" r="32"/><circle class="uhr" cx="160" cy="46" r="32"/><circle class="uhr" cx="266" cy="46" r="32" style="stroke:var(--ja)"/>
+      <text class="tf" x="54" y="51" text-anchor="middle">30 min</text><text class="tf" x="160" y="51" text-anchor="middle">1 h</text><text class="tf" x="266" y="51" text-anchor="middle">24 h</text>
+      <text class="t" x="54" y="98" text-anchor="middle">ruhen lassen</text><text class="t" x="160" y="98" text-anchor="middle">Band flach ab</text><text class="t" x="266" y="98" text-anchor="middle">dann fräsen</text>
     </svg></div>
-    <ul>
-      <li><b>Kern einlegen:</b> eine gerade Leiste im Maß des Hohlraums, mit Paketband umwickelt, damit sie nicht festklebt. Sie hält beide Ecken auf 90°. Die Leiste zur Hinterfütterung eignet sich dafür.</li>
-      <li><b>Falten:</b> Schürze hochklappen, Rückkantung umlegen. Das Band wirkt als Scharnier und hält die Spitzen zusammen.</li>
-      <li><b>Verspannen:</b> zusätzliche Streifen quer über jede Ecke, alle 8 bis 10 cm, stramm gezogen und um die Rückkantung herum bis auf die Rückseite. Zug um die Außenecke drückt die Gehrung zusammen.</li>
-      <li>Mit dem Winkel prüfen, dann nicht mehr bewegen. Wo die Spitze klafft, sofort einen weiteren Streifen setzen.</li>
-    </ul>
+    <div class="chips"><span>eben lagern</span><span>nicht bewegen</span><span>nie unter 10 °C</span></div>
+    <details><summary>Mehr dazu</summary><ul>
+      <li>Leimrand innen nach etwa 30 Minuten abstechen, solange er gummiartig ist.</li>
+      <li>In der Kälte bindet Weißleim kreidig und hell ab. Die Zeiten sind übliche Werte, es gilt dein Gebinde.</li>
+    </ul></details>
   </section>
 
   <section class="schritt">
-    <h3>Trocknen lassen</h3>
-    <div class="bild"><svg viewBox="0 0 320 90" role="img" aria-label="Zeitleiste: pressen, Band ab, aushärten">
-      <line class="mass" x1="20" y1="40" x2="300" y2="40"/>
-      <circle cx="20" cy="40" r="6" fill="var(--acc)"/><circle cx="118" cy="40" r="6" fill="var(--acc)"/><circle cx="212" cy="40" r="6" fill="var(--acc)"/><circle cx="300" cy="40" r="6" fill="var(--ja)"/>
-      <text class="tf" x="14" y="24">falten</text><text class="tf" x="118" y="24" text-anchor="middle">30 Minuten</text><text class="tf" x="212" y="24" text-anchor="middle">1 Stunde</text><text class="tf" x="306" y="24" text-anchor="end">24 Stunden</text>
-      <text class="tm" x="14" y="62">nicht</text><text class="tm" x="14" y="75">bewegen</text>
-      <text class="tm" x="118" y="62" text-anchor="middle">Leimrand innen</text><text class="tm" x="118" y="75" text-anchor="middle">abstechen</text>
-      <text class="tm" x="212" y="62" text-anchor="middle">Band flach</text><text class="tm" x="212" y="75" text-anchor="middle">abziehen</text>
-      <text class="tm" x="306" y="62" text-anchor="end">fräsen</text>
-    </svg></div>
-    <ul>
-      <li>Auf einer ebenen Fläche trocknen lassen, Trittfläche nach unten, bei Zimmertemperatur. In einer kalten Werkstatt bindet Weißleim nicht richtig ab: unter etwa 10 °C wird die Fuge kreidig und hell.</li>
-      <li>Leim, der innen herausquillt, nach etwa einer halben Stunde mit dem Stemmeisen abheben, solange er gummiartig ist.</li>
-      <li>Das Band flach und langsam entlang der Fuge abziehen, nicht nach oben reißen.</li>
-      <li>Vor dem Fräsen einen Tag warten. Die Zeiten sind übliche Werte für Weißleim, es gilt die Angabe auf deinem Gebinde.</li>
-    </ul>
-  </section>
-
-  <section class="schritt">
-    <h3>Kante runden: so klein wie möglich</h3>
-    <div class="bild"><svg viewBox="0 0 320 130" role="img" aria-label="Kleiner und großer Radius im Vergleich: wie tief er in die Fuge schneidet">
+    <h3>Kante runden und ölen</h3>
+    <div class="bild"><svg viewBox="0 0 320 150" role="img" aria-label="Radius 2 Millimeter ist richtig, Radius 6 schneidet zu tief in die Fuge">
       <g>
-        <polygon class="kernholz" points="20,20 150,20 150,74 74,74"/><polygon class="kernholz" points="20,20 74,74 74,124 20,124"/>
-        <polygon class="nutz" points="20,20 150,20 150,35 35,35"/><polygon class="nutz" points="20,20 35,35 35,124 20,124"/>
-        <path class="weg" d="M19 19H31V20A11 11 0 0 0 20 31H19z"/><line class="fuge" x1="23.2" y1="23.2" x2="74" y2="74"/>
-        <path class="gruen" d="M31 20A11 11 0 0 0 20 31"/>
-        <text class="tf" x="82" y="94">R 2</text><text class="tm" x="82" y="108">0,8 mm tief</text><text class="tm" x="60" y="31">Nutzschicht 2,7 mm</text>
+        <polygon class="kernholz" points="16,16 136,16 136,66 66,66"/><polygon class="kernholz" points="16,16 66,66 66,116 16,116"/>
+        <polygon class="nutz" points="16,16 136,16 136,30 30,30"/><polygon class="nutz" points="16,16 30,30 30,116 16,116"/>
+        <path class="weg" d="M14 14H27V16A11 11 0 0 0 16 27H14z"/><line class="fuge" x1="19.2" y1="19.2" x2="66" y2="66"/>
+        <path class="gruen" d="M27 16A11 11 0 0 0 16 27"/>
+        <text class="gross" x="76" y="96">R 2</text><use href="#ok" x="104" y="100" width="26" height="26"/>
       </g>
-      <g transform="translate(160,0)">
-        <polygon class="kernholz" points="20,20 150,20 150,74 74,74"/><polygon class="kernholz" points="20,20 74,74 74,124 20,124"/>
-        <polygon class="nutz" points="20,20 150,20 150,35 35,35"/><polygon class="nutz" points="20,20 35,35 35,124 20,124"/>
-        <path class="weg" d="M19 19H53V20A33 33 0 0 0 20 53H19z"/><line class="fuge" x1="29.7" y1="29.7" x2="74" y2="74"/>
-        <path class="rot" d="M53 20A33 33 0 0 0 20 53"/>
-        <text class="tf" x="82" y="94">R 6</text><text class="tm" x="82" y="108">2,5 mm tief</text>
+      <g transform="translate(164,0)">
+        <polygon class="kernholz" points="16,16 136,16 136,66 66,66"/><polygon class="kernholz" points="16,16 66,66 66,116 16,116"/>
+        <polygon class="nutz" points="16,16 136,16 136,30 30,30"/><polygon class="nutz" points="16,16 30,30 30,116 16,116"/>
+        <path class="weg" d="M14 14H49V16A33 33 0 0 0 16 49H14z"/><line class="fuge" x1="25.7" y1="25.7" x2="66" y2="66"/>
+        <path class="rot" d="M49 16A33 33 0 0 0 16 49"/>
+        <text class="gross" x="76" y="96" style="fill:var(--nein)">R 6</text><use href="#no" x="104" y="100" width="26" height="26"/>
       </g>
+      <text class="tm" x="16" y="140">Nutzschicht 2,7 mm: Radius 2, höchstens 2,5 mm</text>
     </svg></div>
-    <ul>
-      <li>Ein Radius schneidet etwa 0,4 mal so tief in die Fuge, wie er groß ist. Je kleiner, desto weniger Fuge legst du frei.</li>
-      <li><b>Dein Parkett:</b> 2,7 mm Nutzschicht. Die Faustregel heißt Radius höchstens so groß wie die Nutzschicht: nimm 2 mm, höchstens 2,5 mm.</li>
-      <li>In zwei Durchgängen fräsen, der letzte nimmt nur noch einen Hauch. Oder gar nicht fräsen: Kante mit Schleifklotz und Körnung 180 bis 240 von Hand brechen.</li>
-      <li><b>Kante andrücken:</b> mit dem runden Schaft eines Schraubendrehers unter Druck über die Kante rollen. Das legt die Fasern über die Fuge und schließt Haarrisse.</li>
-      <li><b>Kante ölen:</b> Die gerundete Kante ist rohe Eiche und heller als die geölte Fläche. Öl sie mit demselben Öl wie das Parkett (Pflege- oder Reparaturöl des Herstellers): dünn auftragen, einziehen lassen, Überschuss abwischen, nach dem Trocknen ein zweites Mal. Geöltes Holz lässt sich so fast unsichtbar angleichen.</li>
-    </ul>
-  </section>
-
-  <section class="schritt">
-    <h3>Wenn doch eine Linie bleibt</h3>
-    <ul>
-      <li><b>Feine Linie:</b> erst die Kante ölen, dann weiches Reparaturwachs im Eichenton einreiben und mit einem Tuch abziehen.</li>
-      <li><b>Kleine Lücke:</b> Hartwachs im Eichenton einschmelzen und bündig abziehen. Keinen Kitt aus Schleifstaub und Leim nehmen: Er nimmt kein Öl an und bleibt hell.</li>
-      <li><b>Durchgehend sichtbar:</b> Ursache suchen, bevor du die nächste Stufe klebst. Die Tabelle unten hilft dabei.</li>
-    </ul>
-    <p class="klein">Maserung: Zwischen Vorderbrett und Schürze fehlen durch den Sägeschnitt rund 7 mm. Bei ruhigem Holz fällt das nicht auf, bei starker Zeichnung springt das Bild an der Kante leicht. Das lässt sich mit dieser Bauweise nicht vermeiden.</p>
+    <div class="chips"><span>Radius 2 mm</span><span>Kante andrücken</span><span>mit Parkettöl ölen</span></div>
+    <details><summary>Mehr dazu</summary><ul>
+      <li>Ein Radius schneidet etwa 0,4 mal so tief in die Fuge, wie er groß ist.</li>
+      <li>In zwei Durchgängen fräsen, der letzte nimmt nur einen Hauch. Oder von Hand mit Körnung 180 bis 240 brechen.</li>
+      <li>Andrücken: mit dem runden Schaft eines Schraubendrehers über die Kante rollen, das schließt Haarrisse.</li>
+      <li>Öl dünn auftragen, einziehen lassen, abwischen, nach dem Trocknen ein zweites Mal.</li>
+    </ul></details>
   </section>
 </div>
 
-<h2>Wenn das Klebeband beim Falten abgeht</h2>
-<div class="karte zwei" style="align-items:start">
-  <div>
-    <div class="bild" style="background:var(--bg);border-radius:10px;padding:4px"><svg viewBox="0 0 320 130" role="img" aria-label="Beim Falten stößt die Gehrung innen zuerst an und hebelt das Band an der Spitze ab">
-      <polygon class="kernholz" points="96,34 300,34 300,62 120,62"/><polygon class="nutz" points="96,34 300,34 300,41 102,41"/>
-      <g transform="rotate(-12 96 34)"><polygon class="kernholz" points="96,34 124,62 124,118 96,118"/><polygon class="nutz" points="96,34 103,41 103,118 96,118"/></g>
-      <circle class="rot" cx="124" cy="64" r="10"/>
-      <path class="bandl" d="M180 30H110"/><path class="bandl" d="M88 44L70 112" stroke-dasharray="5 4"/>
-      <path class="pfeil" d="M60 22L88 32"/>
-      <text class="ta" x="6" y="16">Band schält hier ab</text>
-      <text class="tf" x="140" y="84">innen stößt es zuerst an</text><text class="tm" x="140" y="98">Winkel zu flach, Späne</text><text class="tm" x="140" y="110">oder zu viel Leim in der Fuge</text>
-    </svg></div>
-    <p class="klein">Liegt das Band außen als Scharnier, wird es beim Falten kaum gedehnt. Reißt es trotzdem ab, klemmt oft die Fuge: Sie stößt innen an, bevor die Ecke zu ist, und hebelt die Spitze auf.</p>
+<h2>Wenn etwas schiefgeht</h2>
+<div class="pannen">
+  <div class="panne">
+    <svg viewBox="0 0 70 70" role="img" aria-label="Leimfuge sichtbar"><polygon class="kernholz" points="10,10 66,10 66,32 34,32"/><polygon class="kernholz" points="10,10 32,34 32,66 10,66"/><polygon class="leim" points="10,10 34,32 32,34"/><path class="wegk" d="M8 8H20V10A10 10 0 0 0 10 20H8z"/><circle class="rot" cx="15" cy="15" r="8"/></svg>
+    <div><b>Fuge nach dem Fräsen sichtbar</b><span class="loesung">Leim dünner, Band straffer, Radius 2 mm</span></div>
   </div>
-  <div>
-    <ul class="liste">
-      <li><b>Erst trocken falten:</b> Geht das Band schon ohne Leim ab, liegt es am Winkel. Das Blatt steht dann unter 45°, stell es auf 45,2 bis 45,5°.</li>
-      <li><b>Fuge sauber:</b> Späne ausblasen und den Leim dünn halten. Zu viel Leim kann nicht weg und drückt die Spitze auf.</li>
-      <li><b>Haftung auf geölter Eiche:</b> entlang der Fuge trocken und staubfrei wischen, das Band mit dem Daumennagel oder einer Andrückrolle kräftig anreiben.</li>
-      <li><b>Das richtige Band:</b> dehnbar, stark klebend, mindestens 50 mm breit. Steifes oder schmales Band schält an der Ecke ab, statt sich zu dehnen.</li>
-      <li><b>Genug Auflage:</b> Querstreifen so lang, dass auf jeder Seite der Fuge 6 bis 8 cm kleben.</li>
-      <li><b>Wärme:</b> Werkstatt, Holz und Band sollten mindestens 15 °C haben. In der Kälte klebt Band schlecht, und Weißleim bindet unter etwa 10 °C kreidig und hell ab.</li>
-      <li><b>Langsam falten</b> und das Band dabei an der Ecke mit dem Daumen nachdrücken.</li>
-      <li><b>Wenn nichts hält:</b> das gefaltete Faltbrett samt Kern stramm mit Stretchfolie umwickeln. Sie spannt ohne Kleber und drückt Schürze und Rückkantung an.</li>
-    </ul>
+  <div class="panne">
+    <svg viewBox="0 0 70 70" role="img" aria-label="Fuge außen offen"><polygon class="kernholz" points="15,10 66,10 66,32 32,32"/><polygon class="kernholz" points="10,15 32,32 32,66 10,66"/><polygon class="leim" points="15,10 32,32 10,15 10,10"/><circle class="rot" cx="14" cy="14" r="8"/></svg>
+    <div><b>Fuge außen offen</b><span class="loesung">Blatt steiler: 45,2 bis 45,5°</span></div>
+  </div>
+  <div class="panne">
+    <svg viewBox="0 0 70 70" role="img" aria-label="Band löst sich an der Ecke"><polygon class="kernholz" points="14,18 66,18 66,36 32,36"/><polygon class="kernholz" points="14,18 32,36 32,66 14,66"/><path class="bandl" d="M60 13H30"/><path class="bandl" d="M24 10L6 24" style="stroke-dasharray:4 3"/><path class="bandl" d="M9 34V62"/><circle class="rot" cx="16" cy="16" r="9"/></svg>
+    <div><b>Band geht beim Falten ab</b><span class="loesung">PVC-Packband, fest anreiben. Erst trocken falten: Klemmt es, Blatt steiler stellen</span></div>
+  </div>
+  <div class="panne">
+    <svg viewBox="0 0 70 70" role="img" aria-label="Helle Linie an der Kante"><polygon class="kernholz" points="10,10 66,10 66,32 32,32"/><polygon class="kernholz" points="10,10 32,32 32,66 10,66"/><polygon class="nutz" points="10,10 66,10 66,17 17,17"/><polygon class="nutz" points="10,10 17,17 17,66 10,66"/><path d="M22 10A12 12 0 0 0 10 22" fill="none" stroke="#fff" stroke-width="4"/><circle class="rot" cx="15" cy="15" r="9"/></svg>
+    <div><b>Helle Linie an der Kante</b><span class="loesung">Kante ölen. Wärmer als 15 °C leimen</span></div>
   </div>
 </div>
-
-<h2>Fehler, Ursache, Abhilfe</h2>
-<div class="karte">
-<table>
-  <thead><tr><th>Was du siehst</th><th>Woran es meist liegt</th><th>Was hilft</th></tr></thead>
-  <tbody>
-    <tr><td>Fuge erst nach dem Fräsen sichtbar</td><td>Leimfilm zu dick, zu wenig Zug am Band, Staub in der Fuge, Radius zu groß</td><td>Leim dünner, quer stramm verspannen, Fuge ausblasen, kleinerer Radius</td></tr>
-    <tr><td>Fuge außen offen, schon vor dem Fräsen</td><td>Sägeblatt unter 45°, Spitzen beim Bekleben nicht dicht</td><td>Blatt auf 45,2 bis 45,5°, Teile dicht an dicht bekleben</td></tr>
-    <tr><td>Band geht beim Falten ab</td><td>Fuge stößt innen zuerst an (Winkel unter 45°, Späne, zu viel Leim), Band haftet auf dem Öl nicht, Werkstatt zu kalt</td><td>Trocken falten und Winkel prüfen, Band fest anreiben, breiteres dehnbares Band, wärmer arbeiten</td></tr>
-    <tr><td>Kante ausgefranst oder bröselig</td><td>Blatt stumpf oder zu grob, zu schnell geschoben</td><td>Scharfes Blatt mit vielen Zähnen, Kreppband über die Schnittlinie</td></tr>
-    <tr><td>Helle Linie an der Kante</td><td>Rohe Eiche ohne Öl, oder Leim in der Fuge, der kein Öl annimmt</td><td>Kante mit dem Parkettöl ölen, Leimfilm dünn halten, längs abkleben</td></tr>
-    <tr><td>Ecke nicht rechtwinklig</td><td>Winkel der Säge, ohne Form gefaltet</td><td>Probeschnitt mit Winkel prüfen, Kern einlegen</td></tr>
-    <tr><td>Fuge stellenweise offen</td><td>Brett verzogen, Bandstreifen zu weit auseinander, Band löst sich auf dem Öl</td><td>Streifen enger setzen, Band fest anreiben, an der Stelle zusätzlich verspannen</td></tr>
-  </tbody>
-</table>
-</div>
-
-<h2>Kurz zum Mitnehmen</h2>
-<div class="zwei">
-  <div class="karte"><b class="ja">Das hilft</b>
-    <ul class="liste">
-      <li>Blatt scharf, eine Spur über 45°</li>
-      <li>Kreppband auf die Schnittlinie</li>
-      <li>Band quer unter Zug, dann längs</li>
-      <li>Leim dünn auf beide Flächen</li>
-      <li>Kern als Form, quer stramm verspannen</li>
-      <li>24 Stunden warten, Radius 2 mm</li>
-      <li>Kante andrücken, mit dem Parkettöl ölen</li>
-    </ul></div>
-  <div class="karte"><b class="nein">Das schadet</b>
-    <ul class="liste">
-      <li>Gehrungsflächen schleifen oder die Spitze brechen</li>
-      <li>Viel Leim, damit es sicher hält</li>
-      <li>Nur falten und hinlegen, ohne Zug um die Ecke</li>
-      <li>PU-Leim an der Sichtkante</li>
-      <li>Fräsen, bevor der Leim ganz durch ist</li>
-      <li>Radius über 2,5 mm bei 2,7 mm Nutzschicht</li>
-      <li>Kitt aus Leim und Schleifstaub auf geöltem Holz</li>
-    </ul></div>
-</div>
-<p class="klein">Gerechnet für dein Parkett: mehrschichtig, 11 mm stark, 2,7 mm Nutzschicht Eiche, geölt, Zuschnitt auf der Tischkreissäge. Es sind bewährte Regeln aus dem Möbel- und Treppenbau, deine Probestücke habe ich nicht gesehen: Mach ein Probestück von 20 cm ganz fertig, bevor du eine Stufe klebst.</p>
+<p class="klein">Bewährte Regeln aus dem Möbelbau, an deinen Probestücken nicht erprobt: Mach erst ein Probestück von 20 cm ganz fertig, mit Fräsen und Ölen.</p>
 </main>
 </body>
 </html>
