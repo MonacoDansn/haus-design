@@ -1,0 +1,428 @@
+{
+ "format": "stiege-aufmass",
+ "version": 1,
+ "einst": {
+  "altUeberstand": 0,
+  "fugeHinten": 0,
+  "fugeWand": 2,
+  "rueckkantung": 25,
+  "schuerze": 45,
+  "setzstufe": 0,
+  "staerke": 11,
+  "ueberstand": 30
+ },
+ "einstZeit": 0,
+ "anzahlZeit": 0,
+ "stufen": [
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "Antrittsstufe, ragt in den Raum",
+   "plan": [
+    [
+     -280,
+     970
+    ],
+    [
+     -280,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     970
+    ]
+   ],
+   "zeit": 1
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gewendelt",
+   "plan": [
+    [
+     0,
+     970
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     630,
+     0
+    ],
+    [
+     0,
+     1070
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "eck_rechts",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "Eckstufe",
+   "plan": [
+    [
+     0,
+     1070
+    ],
+    [
+     630,
+     0
+    ],
+    [
+     1000,
+     0
+    ],
+    [
+     1000,
+     260
+    ],
+    [
+     0,
+     1220
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gewendelt",
+   "plan": [
+    [
+     0,
+     1220
+    ],
+    [
+     1000,
+     260
+    ],
+    [
+     1000,
+     880
+    ],
+    [
+     0,
+     1330
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gewendelt",
+   "plan": [
+    [
+     0,
+     1330
+    ],
+    [
+     1000,
+     880
+    ],
+    [
+     1000,
+     1440
+    ],
+    [
+     0,
+     1440
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gerade",
+   "plan": [
+    [
+     0,
+     1440
+    ],
+    [
+     1000,
+     1440
+    ],
+    [
+     1000,
+     1690
+    ],
+    [
+     0,
+     1690
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gerade",
+   "plan": [
+    [
+     0,
+     1690
+    ],
+    [
+     1000,
+     1690
+    ],
+    [
+     1000,
+     1940
+    ],
+    [
+     0,
+     1940
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gerade",
+   "plan": [
+    [
+     0,
+     1940
+    ],
+    [
+     1000,
+     1940
+    ],
+    [
+     1000,
+     2190
+    ],
+    [
+     0,
+     2190
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gerade",
+   "plan": [
+    [
+     0,
+     2190
+    ],
+    [
+     1000,
+     2190
+    ],
+    [
+     1000,
+     2440
+    ],
+    [
+     0,
+     2440
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gerade",
+   "plan": [
+    [
+     0,
+     2440
+    ],
+    [
+     1000,
+     2440
+    ],
+    [
+     1000,
+     2690
+    ],
+    [
+     0,
+     2690
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gerade",
+   "plan": [
+    [
+     0,
+     2690
+    ],
+    [
+     1000,
+     2690
+    ],
+    [
+     1000,
+     2940
+    ],
+    [
+     0,
+     2940
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gerade",
+   "plan": [
+    [
+     0,
+     2940
+    ],
+    [
+     1000,
+     2940
+    ],
+    [
+     1000,
+     3190
+    ],
+    [
+     0,
+     3190
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gerade",
+   "plan": [
+    [
+     0,
+     3190
+    ],
+    [
+     1000,
+     3190
+    ],
+    [
+     1000,
+     3440
+    ],
+    [
+     0,
+     3440
+    ]
+   ],
+   "zeit": 0
+  },
+  {
+   "form": "viereck",
+   "links": "wand",
+   "rechts": "wand",
+   "zugabeLinks": 0,
+   "zugabeRechts": 0,
+   "masse": {},
+   "notiz": "",
+   "info": "gerade",
+   "plan": [
+    [
+     0,
+     3440
+    ],
+    [
+     1000,
+     3440
+    ],
+    [
+     1000,
+     3690
+    ],
+    [
+     0,
+     3690
+    ]
+   ],
+   "zeit": 0
+  }
+ ]
+}
