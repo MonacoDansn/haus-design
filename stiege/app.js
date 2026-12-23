@@ -1,7 +1,7 @@
 /* Stiege aufmessen: Bedienung, Speicherung im Browser, Ausgabe. */
 (function () {
   'use strict';
-  var G = window.StiegeGeo, Z = window.StiegeZeichnung;
+  var G = window.StiegeGeo, Z = window.StiegeZeichnung, A = window.StiegeAbgleich;
   var SCHLUESSEL = 'stiege-aufmass-v1';
   /* Zugriff erst beim Aufruf, weil schon window.localStorage in manchen Browsern einen Fehler wirft. */
   var SP = window.StiegeSpeicher.speicher({
@@ -20,7 +20,17 @@
     { key: 'setzstufe', name: 'Neue Setzstufe', hilfe: 'Dicke einer neuen Verkleidung der Setzstufen. 0, wenn die Setzstufen bleiben, wie sie sind.' }
   ];
 
-  var zustand, aktivesMass = null, ausgabeTimer = null;
+  /* Abgleich mit dem Repository: Die Maße liegen dort als Datei in einem eigenen Zweig. */
+  var ORT = { besitzer: 'MonacoDansn', repo: 'haus-design', zweig: 'daten', pfad: 'stiege/aufmass.json' };
+  var TOKEN_SCHLUESSEL = 'stiege-github-token', MERKER_SCHLUESSEL = 'stiege-aufmass-abgleich';
+  function ablageLesen(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function ablageSchreiben(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return true; }
+    catch (e) { return false; }
+  }
+  function token() { return (ablageLesen(TOKEN_SCHLUESSEL) || '').trim(); }
+
+  var zustand, letztesDoc = null, aktivesMass = null, ausgabeTimer = null;
   var $ = function (id) { return document.getElementById(id); };
 
   /* Stiege laut Einreichplan: Eckpunkte in mm im Stiegenschacht, nur als Vorlage für Skizzen und Richtwerte. */
@@ -41,15 +51,18 @@
   function neueStufe(v) {
     v = v || {};
     return { form: v.form || 'viereck', masse: {}, links: v.links || 'wand', rechts: v.rechts || 'wand',
-      zugabeLinks: 0, zugabeRechts: 0, notiz: '', plan: v.plan || null, info: v.info || '' };
+      zugabeLinks: 0, zugabeRechts: 0, notiz: '', plan: v.plan || null, info: v.info || '', zeit: 0 };
   }
   function neuerZustand() {
-    return { version: 1, einst: Object.assign({}, STANDARD), stufen: planStiege(), aktiv: 0, gespiegelt: false };
+    return { version: 1, einst: Object.assign({}, STANDARD), stufen: planStiege(), aktiv: 0, gespiegelt: false, einstZeit: 0, anzahlZeit: 0 };
   }
+
+  function zeitVon(v) { v = Number(v); return (isFinite(v) && v > 0) ? Math.floor(v) : 0; }
 
   function pruefeZustand(z) {
     if (!z || typeof z !== 'object' || !Array.isArray(z.stufen) || !z.stufen.length || z.stufen.length > 40) return null;
-    var out = { version: 1, einst: Object.assign({}, STANDARD), stufen: [], aktiv: 0, gespiegelt: !!z.gespiegelt };
+    var out = { version: 1, einst: Object.assign({}, STANDARD), stufen: [], aktiv: 0, gespiegelt: !!z.gespiegelt,
+      einstZeit: zeitVon(z.einstZeit), anzahlZeit: zeitVon(z.anzahlZeit) };
     EINST.forEach(function (f) {
       var w = z.einst ? Number(z.einst[f.key]) : NaN;
       if (isFinite(w) && w >= 0 && w < 1000) out.einst[f.key] = w;
@@ -70,6 +83,7 @@
           if (typeof w === 'string' || typeof w === 'number') st.masse[m.key] = String(w).slice(0, 12);
         });
       }
+      st.zeit = zeitVon(s.zeit);
       out.stufen.push(st);
     }
     var a = Number(z.aktiv);
@@ -77,8 +91,15 @@
     return out;
   }
 
+  /* Liest den Stand aus dem Browserspeicher. Ein Stand von vor dem Abgleich hat noch keine Zeiten:
+     Was dort von der Vorlage abweicht, gilt als Eingabe und bekommt die Zeit 1. */
+  function gespeicherterStand() {
+    var roh = SP.lesen(), z = pruefeZustand(roh);
+    if (z && roh.einstZeit === undefined) A.altbestand(z, neuerZustand());
+    return z;
+  }
   function laden() {
-    return pruefeZustand(SP.lesen()) || neuerZustand();   // nichts gespeichert oder nicht lesbar: mit der Vorlage starten
+    return gespeicherterStand() || neuerZustand();   // nichts gespeichert oder nicht lesbar: mit der Vorlage starten
   }
   var standTimer = null;
   function standMeldung(txt) {
@@ -91,9 +112,9 @@
      Ohne das würde eine Seite, die noch einen alten Stand zeigt, beim nächsten Antippen die neueren Maße überschreiben. */
   function abgleichen(beimSpeichern) {
     if (!SP.fremdGeaendert()) return false;
-    var z = pruefeZustand(SP.lesen());
+    var z = gespeicherterStand();
     if (!z) return false;                                   // fremder Stand unbrauchbar: den eigenen behalten
-    zustand = z; aktivesMass = null; allesZeigen();
+    zustand = z; letztesDoc = A.dokument(zustand); aktivesMass = null; allesZeigen();
     standMeldung('In einem anderen Tab oder Fenster wurde inzwischen etwas geändert. Diese Seite zeigt jetzt den neuesten Stand.' +
       (beimSpeichern ? ' Deine letzte Eingabe hier wurde deshalb nicht übernommen, bitte wiederhole sie.' : ''));
     return true;
@@ -101,8 +122,82 @@
   /* erzwingen: Sicherung laden und Zurücksetzen ersetzen den Stand bewusst, auch wenn ein anderer Tab gespeichert hat. */
   function speichern(erzwingen) {
     if (!erzwingen && abgleichen(true)) return;
+    var geaendert = A.stempeln(letztesDoc, zustand, Date.now());   // merkt sich, was wann geändert wurde
+    letztesDoc = A.dokument(zustand);
     try { SP.schreiben(zustand); $('speicherHinweis').hidden = true; }
     catch (e) { $('speicherHinweis').hidden = false; }
+    if (geaendert) planeRepoAbgleich();
+  }
+
+  /* ---------- Abgleich mit dem Repository ---------- */
+  var REPO = A.abgleicher({
+    dienst: A.github({ besitzer: ORT.besitzer, repo: ORT.repo, zweig: ORT.zweig, pfad: ORT.pfad, token: token,
+      fetch: function (u, o) { return window.fetch(u, o); } }),
+    lokal: function () { abgleichen(false); return A.dokument(zustand); },   // erst nachsehen, ob ein anderer Tab gespeichert hat
+    uebernehmen: function (doc) {
+      var z = pruefeZustand({ einst: doc.einst, einstZeit: doc.einstZeit, anzahlZeit: doc.anzahlZeit, stufen: doc.stufen,
+        aktiv: zustand.aktiv, gespiegelt: zustand.gespiegelt });
+      if (!z) return;
+      zustand = z; letztesDoc = A.dokument(zustand); aktivesMass = null;
+      try { SP.schreiben(zustand); } catch (e) { /* bleibt bis zum Schließen der Seite im Arbeitsspeicher */ }
+      allesZeigen();
+      standMeldung('Neuere Maße aus dem Repository übernommen.');
+    },
+    hatToken: function () { return !!token(); },
+    merker: {
+      lesen: function () { try { return JSON.parse(ablageLesen(MERKER_SCHLUESSEL) || 'null'); } catch (e) { return null; } },
+      schreiben: function (m) { ablageSchreiben(MERKER_SCHLUESSEL, JSON.stringify(m)); }
+    }
+  });
+  /* Kurztext für die Anzeige oben, Klasse, ausführlicher Text für den Abschnitt Daten */
+  var REPO_TEXT = {
+    laeuft: ['Abgleich läuft', '', 'Der Abgleich mit dem Repository läuft.'],
+    aktuell: ['Abgeglichen', 'gut', 'Abgeglichen um {zeit}. Alle Geräte mit Token sehen diesen Stand.'],
+    gast: ['Nur lesen', 'pruefen', 'Auf diesem Gerät ist kein Token eingetragen. Die Seite liest den Stand aus dem Repository mit (zuletzt um {zeit}). Änderungen hier bleiben nur auf diesem Gerät.'],
+    nurLesen: ['Nur auf diesem Gerät', 'pruefen', 'Auf diesem Gerät ist kein Token eingetragen. Deine Änderungen hier bleiben nur auf diesem Gerät.'],
+    wartet: ['Wird hochgeladen', '', 'Die letzte Änderung wird gleich hochgeladen.'],
+    netz: ['Kein Netz', 'pruefen', 'Keine Verbindung zu GitHub. Die Maße sind auf diesem Gerät gespeichert und werden hochgeladen, sobald wieder Netz da ist.'],
+    token: ['Token abgelehnt', 'schlecht', 'GitHub lehnt das Token ab. Es ist falsch oder abgelaufen, bitte trag ein neues ein. Die Maße sind auf diesem Gerät gespeichert.'],
+    recht: ['Token darf nicht schreiben', 'schlecht', 'Das Token darf in dieses Repository nicht schreiben. Es braucht für haus-design die Berechtigung Contents mit Read and write. Die Maße sind auf diesem Gerät gespeichert.'],
+    gesperrt: ['Abgleich pausiert', 'pruefen', 'GitHub nimmt gerade keine Abfragen ohne Anmeldung an (höchstens 60 je Stunde). Später noch einmal versuchen oder ein Token eintragen.'],
+    konflikt: ['Abgleich wiederholen', 'pruefen', 'Ein anderes Gerät hat gleichzeitig gespeichert. Der nächste Abgleich holt das nach, die Maße sind auf diesem Gerät gespeichert.'],
+    fehler: ['Abgleich fehlgeschlagen', 'schlecht', 'Der Abgleich ist fehlgeschlagen. Die Maße sind auf diesem Gerät gespeichert.']
+  };
+  var repoTimer = null, letztesHolen = 0;
+  function uhrzeit() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function zeigeRepo(art) {
+    if (art === 'aktuell' && !token()) art = 'gast';
+    var e = REPO_TEXT[art] || REPO_TEXT.fehler, kurz = $('abgleichKurz');
+    kurz.textContent = e[0]; kurz.className = e[1];
+    $('abgleichStatus').textContent = e[2].replace('{zeit}', uhrzeit());
+    $('abgleichStatus').className = e[1];
+  }
+  /* holen: vorher im Repository nachsehen, ob ein anderes Gerät etwas gespeichert hat */
+  function repoAbgleich(holen) {
+    window.clearTimeout(repoTimer); repoTimer = null;
+    if (holen) letztesHolen = Date.now();
+    zeigeRepo('laeuft');
+    REPO.laufen(holen).then(function (s) { zeigeRepo(repoTimer ? 'wartet' : s); },
+      function (e) { zeigeRepo((e && e.art) || 'fehler'); });
+  }
+  /* Nach einer Eingabe kurz warten, damit nicht jede getippte Ziffer eine eigene Fassung im Repository wird. */
+  function planeRepoAbgleich() {
+    window.clearTimeout(repoTimer);
+    repoTimer = window.setTimeout(function () { repoAbgleich(false); }, 4000);
+    zeigeRepo(token() ? 'wartet' : 'nurLesen');
+  }
+  function zeigeToken() {
+    var t = token(), h;
+    if (t) {
+      h = '<p class="klein">Auf diesem Gerät ist ein Token eingetragen (Ende: ' + Z.esc(t.slice(-4)) + '). Jede Änderung wird nach wenigen Sekunden hochgeladen.</p>' +
+        '<div class="knoepfe"><button type="button" data-akt="abgleichJetzt">Jetzt abgleichen</button>' +
+        '<button type="button" data-akt="tokenEntfernen">Token entfernen</button></div>';
+    } else {
+      h = '<label class="notiz">Zugriffstoken für dieses Gerät<input type="password" id="tokenFeld" autocomplete="off" spellcheck="false" placeholder="github_pat_ …"></label>' +
+        '<div class="knoepfe"><button type="button" class="haupt" data-akt="tokenSpeichern">Token speichern</button>' +
+        '<button type="button" data-akt="abgleichJetzt">Stand aus dem Repository holen</button></div>';
+    }
+    $('tokenBereich').innerHTML = h;
   }
 
   function leseZahl(txt) {
@@ -451,8 +546,20 @@
       meldung('Sicherung gespeichert.');
     } else if (akt === 'import') {
       $('importDatei').click();
+    } else if (akt === 'tokenSpeichern') {
+      var neuesToken = ($('tokenFeld') ? $('tokenFeld').value : '').trim();
+      if (!neuesToken) meldung('Bitte zuerst das Token in das Feld einfügen.');
+      else if (!ablageSchreiben(TOKEN_SCHLUESSEL, neuesToken)) meldung('Dieser Browser erlaubt kein Speichern, das Token konnte nicht abgelegt werden.');
+      else { zeigeToken(); meldung('Token auf diesem Gerät gespeichert.'); repoAbgleich(true); }
+    } else if (akt === 'tokenEntfernen') {
+      if (window.confirm('Token von diesem Gerät entfernen? Die Maße bleiben hier und im Repository erhalten, dieses Gerät lädt dann aber nichts mehr hoch.')) {
+        ablageSchreiben(TOKEN_SCHLUESSEL, null); zeigeToken(); zeigeRepo('nurLesen'); meldung('Token entfernt.');
+      }
+    } else if (akt === 'abgleichJetzt') {
+      repoAbgleich(true);
     } else if (akt === 'zuruecksetzen') {
-      if (window.confirm('Wirklich alle Maße und Einstellungen löschen und mit der Vorlage neu beginnen?')) {
+      if (window.confirm('Wirklich alle Maße und Einstellungen löschen und mit der Vorlage neu beginnen?' +
+          (token() ? ' Das gilt dann auch für den Stand im Repository und damit für alle Geräte. Frühere Stände bleiben dort im Verlauf.' : ''))) {
         zustand = neuerZustand(); aktivesMass = null; speichern(true); allesZeigen(); meldung('Alles zurückgesetzt.');
       }
     }
@@ -468,10 +575,19 @@
   });
 
   window.addEventListener('storage', function (ev) { if (ev.key === SCHLUESSEL) abgleichen(false); });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) abgleichen(false); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (repoTimer) repoAbgleich(false); return; }   // beim Verlassen sofort hochladen
+    abgleichen(false);
+    if (Date.now() - letztesHolen > (token() ? 20000 : 300000)) repoAbgleich(true);
+  });
+  window.addEventListener('pagehide', function () { if (repoTimer) repoAbgleich(false); });
+  window.addEventListener('online', function () { repoAbgleich(true); });
   window.addEventListener('pageshow', function (ev) { if (ev.persisted) abgleichen(false); });
 
   zustand = laden();
+  letztesDoc = A.dokument(zustand);
   allesZeigen();
+  zeigeToken();
+  repoAbgleich(true);
   letzteBreite = $('karten').clientWidth;
 })();

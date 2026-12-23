@@ -15,7 +15,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe
 header.seite{padding:26px 16px 8px;max-width:1100px;margin:auto}
 h1{margin:0;font-size:1.8rem} header.seite p{color:var(--mut);margin:.3em 0 0}
 header.seite a{color:var(--acc)}
-#fortschritt{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:99px;background:var(--card);color:var(--fg);font-size:.9rem}
+#fortschritt,#abgleichKurz{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:99px;background:var(--card);color:var(--fg);font-size:.9rem;border:1px solid transparent}
+#abgleichKurz{margin-left:6px} #abgleichKurz:empty{display:none}
+#abgleichKurz.gut{border-color:var(--ja)} #abgleichKurz.pruefen{border-color:var(--warn)} #abgleichKurz.schlecht{border-color:var(--nein)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px;display:flex;gap:8px;overflow-x:auto;max-width:1100px;margin:auto;border-bottom:1px solid var(--line)}
 nav a{white-space:nowrap;color:var(--fg);text-decoration:none;padding:4px 12px;border-radius:99px;background:var(--card)}
 section{max-width:1100px;margin:auto;padding:22px 16px 6px;scroll-margin-top:50px}
@@ -31,7 +33,7 @@ button:hover:not(:disabled){border-color:var(--acc)} button:disabled{opacity:.4;
 button.haupt{background:var(--acc);border-color:var(--acc);color:#fff}
 @media (prefers-color-scheme:dark){button.haupt{color:#1c1a18}}
 :focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-select,input[type=text]{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 9px;font-size:16px}
+select,input[type=text],input[type=password]{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 9px;font-size:16px}
 input.falsch,.feld.falsch input{border-color:var(--nein);background:var(--schlechtbg)}
 
 .raster2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px;align-items:start}
@@ -84,6 +86,9 @@ tr.fehltnoch td{color:var(--mut)}
 table.punkte{width:auto;min-width:230px}
 .leerHinweis{color:var(--mut)}
 #datenMeldung{min-height:1.5em;color:var(--acc)}
+#daten h3{margin-top:22px} #abgleichStatus{margin:.4em 0;font-weight:600}
+.tokenHilfe{margin-top:12px;font-size:.92rem} .tokenHilfe summary{cursor:pointer;color:var(--acc);font-weight:600} .tokenHilfe ol{padding-left:1.3em} .tokenHilfe li{margin:.3em 0}
+#daten a{color:var(--acc)}
 #standMeldung{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;width:max-content;max-width:min(92vw,640px);margin:0;padding:10px 16px;
   border-radius:12px;background:var(--warnbg);color:var(--fg);border:1px solid var(--warn);box-shadow:0 4px 14px #0004;cursor:pointer}
 
@@ -120,18 +125,18 @@ table.punkte{width:auto;min-width:230px}
 }
 @media print{
   :root{--bg:#fff;--fg:#000;--mut:#555;--card:#fff;--acc:#6b4a25;--acc2:#a03d0c;--line:#999;--holz:#eadcc4;--holz2:#f6efe2;--leiste:#f2dc8a;--wand:#ddd;--setz:#ccd;--gutbg:#fff;--warnbg:#fff;--schlechtbg:#fff}
-  body{padding:0;font-size:11pt} nav,header.seite p,#fortschritt,#anleitung,#profilBereich,#aufmass,#daten,.werkzeuge,#standMeldung{display:none}
+  body{padding:0;font-size:11pt} nav,header.seite p,#fortschritt,#abgleichKurz,#anleitung,#profilBereich,#aufmass,#daten,.werkzeuge,#standMeldung{display:none}
   section{padding:0 0 8px;max-width:none} .karte,.kasten{box-shadow:none;border:1px solid #999;break-inside:avoid}
   .karte{break-after:page} .rollen{overflow:visible} .rollen svg{min-width:0} #uebersicht{break-after:page} .planFeld{max-width:300px}
 }
 </style>
 </head>
 <body>
-<script src="../menu.js" defer data-sperre="input,select,textarea,[data-akt='hinzufuegen'],[data-akt='entfernen'],[data-akt='import'],[data-akt='zuruecksetzen'],[data-akt='leeren']"></script>
+<script src="../menu.js" defer data-sperre="input,select,textarea,[data-akt='hinzufuegen'],[data-akt='entfernen'],[data-akt='import'],[data-akt='zuruecksetzen'],[data-akt='leeren'],[data-akt='tokenEntfernen']"></script>
 <header class="seite">
   <h1>Stiege aufmessen</h1>
   <p>Stufe für Stufe messen, Maße eintragen, Zeichnungen für die Stufenbretter bekommen. <a href="../">Zur Haus-Seite</a></p>
-  <span id="fortschritt"></span>
+  <span id="fortschritt"></span><span id="abgleichKurz" title="Abgleich mit dem Repository, Näheres im Abschnitt Daten"></span>
 </header>
 <nav aria-label="Abschnitte">
   <a href="#anleitung">Anleitung</a><a href="#profilBereich">Stufenprofil</a><a href="#aufmass">Aufmaß</a><a href="#uebersicht">Übersicht</a><a href="#zeichnungen">Zeichnungen</a><a href="#daten">Daten</a>
@@ -161,7 +166,7 @@ table.punkte{width:auto;min-width:230px}
       <li>Die Maße der Zeichnungen gelten an der Sichtseite des Parketts. Die Gehrungen werden von der Rückseite geschnitten, dafür gibt es bei den Zeichnungen die gespiegelte Ansicht.</li>
       <li>Der neue Belag macht die unterste Steigung um die Materialstärke höher und die oberste um die Materialstärke niedriger, wenn die Böden unten und oben bleiben, wie sie sind. Ungleiche Steigungen sind eine Stolperfalle.</li>
       <li>Die Seite rechnet nur mit deinen Maßen und kennt die Stiege nicht. Prüf jede Zeichnung an der Stufe, bevor du zuschneidest.</li>
-      <li>Die Maße bleiben nur in diesem Browser auf diesem Gerät gespeichert. Sichere sie unter Daten als Datei.</li>
+      <li>Die Maße liegen in diesem Browser auf diesem Gerät. Mit einem Zugriffstoken (Abschnitt Daten) speichert die Seite sie zusätzlich im Repository, dann sehen Handy und PC denselben Stand. Ohne Token sichere sie unter Daten als Datei.</li>
     </ul>
     <p class="klein">Als Vorlage ist die Stiege mit 14 Stufen angelegt: Stufe 1 als Antritt, Stufen 2 bis 5 gewendelt (Stufe 3 als Eckstufe), Stufen 6 bis 14 gerade. Form und Anzahl lassen sich im Aufmaß ändern.</p>
   </details>
@@ -216,7 +221,7 @@ table.punkte{width:auto;min-width:230px}
 <section id="daten">
   <h2>Daten</h2>
   <div class="kasten">
-    <p>Die Maße liegen nur in diesem Browser. Sichere sie als Datei, bevor du das Gerät wechselst oder den Browserverlauf löschst.</p>
+    <p>Die Maße liegen in diesem Browser. Solange auf diesem Gerät kein Token für den Abgleich eingetragen ist, sichere sie als Datei, bevor du das Gerät wechselst oder den Browserverlauf löschst.</p>
     <p id="speicherHinweis" class="schlecht" hidden>Dieser Browser erlaubt kein Speichern (zum Beispiel im privaten Modus). Sichere die Maße als Datei, sonst sind sie nach dem Schließen weg.</p>
     <div class="knoepfe">
       <button type="button" class="haupt" data-akt="export">Als Datei sichern</button>
@@ -225,6 +230,22 @@ table.punkte{width:auto;min-width:230px}
       <input type="file" id="importDatei" accept="application/json,.json" hidden>
     </div>
     <p id="datenMeldung" role="status"></p>
+    <h3>Abgleich mit GitHub</h3>
+    <p id="abgleichStatus" role="status"></p>
+    <p class="klein">Mit einem Zugriffstoken speichert die Seite die Maße zusätzlich als Datei im Repository. Handy und PC sehen dann denselben Stand, und jeder gespeicherte Stand bleibt dort im <a href="https://github.com/MonacoDansn/haus-design/commits/daten/stiege/aufmass.json" target="_blank" rel="noopener">Verlauf</a> erhalten. Ohne Netz speichert die Seite weiter auf dem Gerät und lädt später hoch. Das Repository ist öffentlich, die Maße sind dort für jeden lesbar.</p>
+    <div id="tokenBereich"></div>
+    <details class="tokenHilfe">
+      <summary>So erstellst du das Token</summary>
+      <ol>
+        <li>Bei GitHub anmelden und <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ein neues Token anlegen</a> (Fine-grained token).</li>
+        <li>Einen Namen vergeben, zum Beispiel „Stiege Aufmaß“, und ein Ablaufdatum wählen.</li>
+        <li>Bei „Repository access“ den Punkt „Only select repositories“ wählen und <b>haus-design</b> auswählen.</li>
+        <li>Bei „Permissions“ unter „Repository permissions“ den Eintrag <b>Contents</b> auf „Read and write“ stellen. Sonst nichts.</li>
+        <li>„Generate token“ drücken und das Token kopieren. Es beginnt mit github_pat_ und wird nur dieses eine Mal angezeigt.</li>
+        <li>Das Token oben einfügen und speichern, auf jedem Gerät einmal.</li>
+      </ol>
+      <p class="klein">Das Token bleibt im Browser dieses Geräts und kommt nie ins Repository. Wer es hat, kann das Repository ändern: Trag es nur auf deinen eigenen Geräten ein. Geht ein Gerät verloren, lösch das Token bei GitHub.</p>
+    </details>
   </div>
 </section>
 
@@ -232,6 +253,7 @@ table.punkte{width:auto;min-width:230px}
 <script src="geometrie.js?v=9"></script>
 <script src="zeichnung.js?v=11"></script>
 <script src="speicher.js?v=1"></script>
-<script src="app.js?v=12"></script>
+<script src="abgleich.js?v=1"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
