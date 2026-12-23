@@ -15,8 +15,8 @@ Erzeugt:  index.html, haus.css,
           img/vorschau/<Nr>.jpg, img/vorschau/vorher-nachher.jpg, img/vorschau/skizzen.jpg,
           img/vorschau/zufahrt-*.jpg (aus Seite 1 der PDFs, braucht das Python-Paket PyMuPDF)
 Bleibt unberührt:  bad/, stiege/, menu.js, alle.html und alle übrigen Bilder.
-Die Vorschaubilder bad3d.jpg, stahlrahmen.jpg, stiege.jpg, komponentenliste.jpg, materialliste.jpg
-und zufahrt-lageplan-interaktiv.jpg in img/vorschau/ werden von Hand abgelegt (Bildschirmfotos).
+Die Vorschaubilder bad3d.jpg, stahlrahmen.jpg, stiege.jpg, komponentenliste.jpg, materialliste.jpg,
+zufahrt-lageplan-interaktiv.jpg und zufahrt-kosten.jpg in img/vorschau/ werden von Hand abgelegt.
 
 Zufahrt: Die PDFs werden von Hand nach zufahrt/plaene/ (aktuell) und zufahrt/archiv/ (überholt) kopiert
 und unten in ZUFAHRT bzw. ZUFAHRT_ARCHIV eingetragen. Der interaktive Lageplan ist im Original ein
@@ -71,7 +71,8 @@ STUDIE_QUER = (0.034, 0.100, 0.630, 0.732)  # Studien und Lageplan: Blatt 1 im Q
 ZP = "zufahrt/plaene/"
 ZA = "zufahrt/archiv/"
 ZUFAHRT = [
-    ("Aktuelle Entwürfe", "Zwei Wege zum Abstellplatz auf Kellerniveau: mit Garage (Plan B) oder ohne Garage (Plan C).", [
+    ("Aktuelle Entwürfe", "Zwei Wege zum Abstellplatz auf Kellerniveau: mit Garage (Plan B) oder ohne Garage (Plan C). "
+     "Die Kostenschätzung gehört zu Plan B.", [
         (ZP + "Planentwurf_B_Doppelgarage_5Stufen_Burgfriedstrasse114_Rev3.pdf", "zufahrt-plan-b.jpg",
          "Plan B: Doppelgarage mit Gründach (PDF)",
          "Doppelgarage am Westgiebel, 5 Stufen unter dem Keller, Rasen auf dem Dach. Zufahrt 57,1 m, höchstens 9,4 %.",
@@ -81,6 +82,11 @@ ZUFAHRT = [
          "Ohne Garage: ebene Parkfläche für 2 Pkw, neuer Kellerzugang, Böschungen statt Mauern, kein Abtransport von Aushub. "
          "Zufahrt 59,8 m, höchstens 11,9 %.",
          "Stand 14.12.2026 · 3 Blätter A3", (0.045, 0.030, 0.820, 0.441)),
+        ("zufahrt/kosten/Kostenschaetzung_Grund3222_Garage_Zufahrt.xlsx", "zufahrt-kosten.jpg",
+         "Kostenschätzung zu Plan B (Excel)",
+         "Richtwerte für Grundkauf, Garage und Zufahrt, je Position mit niedrigem, mittlerem und hohem Ansatz. "
+         "Keine Angebote, Genauigkeit etwa ±25 bis 30 %.",
+         "Stand 16.10.2026 · 3 Tabellenblätter", None),
     ]),
     ("Grundlagen und Studien", "Lageplan, Flächen und der frühere Stand mit Carport.", [
         (ZP + "Uebersicht_Gst3222_Restflaeche_Burgfriedstrasse114.pdf", "zufahrt-uebersicht.jpg",
@@ -512,7 +518,7 @@ def main():
         ZUFAHRT_HINWEIS + '\n<div class="kacheln">\n' + "\n".join(plankachel("../../", k) for k in ZUFAHRT_ARCHIV) + "\n</div>\n"
         + ZUFAHRT_QUELLEN, vers))
 
-    print("gebaut: %d Räume, %d Vorschläge, %d Bereiche, %d Pläne zur Zufahrt"
+    print("gebaut: %d Räume, %d Vorschläge, %d Bereiche, %d Unterlagen zur Zufahrt"
           % (len(raeume), n_vor, len(gruppen), len(zufahrt_alle)))
 
 
