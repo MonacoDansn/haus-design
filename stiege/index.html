@@ -89,6 +89,7 @@ table.punkte{width:auto;min-width:230px}
 #daten h3{margin-top:22px} #abgleichStatus{margin:.4em 0;font-weight:600}
 .tokenHilfe{margin-top:12px;font-size:.92rem} .tokenHilfe summary{cursor:pointer;color:var(--acc);font-weight:600} .tokenHilfe ol{padding-left:1.3em} .tokenHilfe li{margin:.3em 0}
 #daten a{color:var(--acc)}
+.qrFeld{max-width:280px;margin-top:12px;padding:8px;background:#fff;border-radius:10px;border:1px solid var(--line)} .qrFeld svg{width:100%;height:auto}
 #standMeldung{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;width:max-content;max-width:min(92vw,640px);margin:0;padding:10px 16px;
   border-radius:12px;background:var(--warnbg);color:var(--fg);border:1px solid var(--warn);box-shadow:0 4px 14px #0004;cursor:pointer}
 
@@ -132,7 +133,7 @@ table.punkte{width:auto;min-width:230px}
 </style>
 </head>
 <body>
-<script src="../menu.js" defer data-sperre="input,select,textarea,[data-akt='hinzufuegen'],[data-akt='entfernen'],[data-akt='import'],[data-akt='zuruecksetzen'],[data-akt='leeren'],[data-akt='tokenEntfernen']"></script>
+<script src="../menu.js" defer data-sperre="input,select,textarea,[data-akt='hinzufuegen'],[data-akt='entfernen'],[data-akt='import'],[data-akt='zuruecksetzen'],[data-akt='leeren'],[data-akt='tokenEntfernen'],[data-akt='handyVerbinden']"></script>
 <header class="seite">
   <h1>Stiege aufmessen</h1>
   <p>Stufe für Stufe messen, Maße eintragen, Zeichnungen für die Stufenbretter bekommen. <a href="../">Zur Haus-Seite</a></p>
@@ -166,7 +167,7 @@ table.punkte{width:auto;min-width:230px}
       <li>Die Maße der Zeichnungen gelten an der Sichtseite des Parketts. Die Gehrungen werden von der Rückseite geschnitten, dafür gibt es bei den Zeichnungen die gespiegelte Ansicht.</li>
       <li>Der neue Belag macht die unterste Steigung um die Materialstärke höher und die oberste um die Materialstärke niedriger, wenn die Böden unten und oben bleiben, wie sie sind. Ungleiche Steigungen sind eine Stolperfalle.</li>
       <li>Die Seite rechnet nur mit deinen Maßen und kennt die Stiege nicht. Prüf jede Zeichnung an der Stufe, bevor du zuschneidest.</li>
-      <li>Die Maße liegen in diesem Browser auf diesem Gerät. Mit einem Zugriffstoken (Abschnitt Daten) speichert die Seite sie zusätzlich im Repository, dann sehen Handy und PC denselben Stand. Ohne Token sichere sie unter Daten als Datei.</li>
+      <li>Die Maße liegen in diesem Browser auf diesem Gerät. Ist das Gerät mit dem Repository verbunden (Abschnitt Daten), speichert die Seite sie zusätzlich dort, dann sehen Handy und PC denselben Stand. Sonst sichere sie unter Daten als Datei.</li>
     </ul>
     <p class="klein">Als Vorlage ist die Stiege mit 14 Stufen angelegt: Stufe 1 als Antritt, Stufen 2 bis 5 gewendelt (Stufe 3 als Eckstufe), Stufen 6 bis 14 gerade. Form und Anzahl lassen sich im Aufmaß ändern.</p>
   </details>
@@ -221,7 +222,7 @@ table.punkte{width:auto;min-width:230px}
 <section id="daten">
   <h2>Daten</h2>
   <div class="kasten">
-    <p>Die Maße liegen in diesem Browser. Solange auf diesem Gerät kein Token für den Abgleich eingetragen ist, sichere sie als Datei, bevor du das Gerät wechselst oder den Browserverlauf löschst.</p>
+    <p>Die Maße liegen in diesem Browser. Solange dieses Gerät nicht mit dem Repository verbunden ist, sichere sie als Datei, bevor du das Gerät wechselst oder den Browserverlauf löschst.</p>
     <p id="speicherHinweis" class="schlecht" hidden>Dieser Browser erlaubt kein Speichern (zum Beispiel im privaten Modus). Sichere die Maße als Datei, sonst sind sie nach dem Schließen weg.</p>
     <div class="knoepfe">
       <button type="button" class="haupt" data-akt="export">Als Datei sichern</button>
@@ -232,19 +233,18 @@ table.punkte{width:auto;min-width:230px}
     <p id="datenMeldung" role="status"></p>
     <h3>Abgleich mit GitHub</h3>
     <p id="abgleichStatus" role="status"></p>
-    <p class="klein">Mit einem Zugriffstoken speichert die Seite die Maße zusätzlich als Datei im Repository. Handy und PC sehen dann denselben Stand, und jeder gespeicherte Stand bleibt dort im <a href="https://github.com/MonacoDansn/haus-design/commits/daten/stiege/aufmass.json" target="_blank" rel="noopener">Verlauf</a> erhalten. Ohne Netz speichert die Seite weiter auf dem Gerät und lädt später hoch. Das Repository ist öffentlich, die Maße sind dort für jeden lesbar.</p>
+    <p class="klein">Ist ein Gerät verbunden, speichert die Seite die Maße zusätzlich als Datei im Repository. Handy und PC sehen dann denselben Stand, und jeder gespeicherte Stand bleibt dort im <a href="https://github.com/MonacoDansn/haus-design/commits/daten/stiege/aufmass.json" target="_blank" rel="noopener">Verlauf</a> erhalten. Ohne Netz speichert die Seite weiter auf dem Gerät und lädt später hoch. Das Repository ist öffentlich, die Maße sind dort für jeden lesbar. Zum Verbinden braucht es einmal einen Schlüssel von GitHub, dort heißt er Token.</p>
     <div id="tokenBereich"></div>
     <details class="tokenHilfe">
-      <summary>So erstellst du das Token</summary>
+      <summary>So verbindest du deine Geräte (einmalig)</summary>
       <ol>
-        <li>Bei GitHub anmelden und <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ein neues Token anlegen</a> (Fine-grained token).</li>
-        <li>Einen Namen vergeben, zum Beispiel „Stiege Aufmaß“, und ein Ablaufdatum wählen.</li>
-        <li>Bei „Repository access“ den Punkt „Only select repositories“ wählen und <b>haus-design</b> auswählen.</li>
-        <li>Bei „Permissions“ unter „Repository permissions“ den Eintrag <b>Contents</b> auf „Read and write“ stellen. Sonst nichts.</li>
-        <li>„Generate token“ drücken und das Token kopieren. Es beginnt mit github_pat_ und wird nur dieses eine Mal angezeigt.</li>
-        <li>Das Token oben einfügen und speichern, auf jedem Gerät einmal.</li>
+        <li><b>Am PC:</b> <a href="https://github.com/settings/personal-access-tokens/new?name=Stiege+Aufmass&amp;description=Speichert+die+Masse+der+Stiege+im+Repository+haus-design&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">diese Seite bei GitHub öffnen</a> und anmelden, falls GitHub danach fragt. Name, Ablaufdatum und Berechtigung sind schon ausgefüllt.</li>
+        <li>Bei „Repository access“ den Punkt „Only select repositories“ anklicken und darunter bei „Selected repositories“ <b>haus-design</b> auswählen.</li>
+        <li>Ganz unten auf „Generate token“ klicken. Fragt GitHub noch einmal nach, bestätigen.</li>
+        <li>GitHub zeigt jetzt den Schlüssel, er beginnt mit github_pat_. Kopier ihn, füg ihn oben in das Feld ein und drück „Schlüssel speichern“.</li>
+        <li><b>Am Handy:</b> Am PC auf „Handy verbinden“ drücken und den Code mit der Handykamera scannen.</li>
       </ol>
-      <p class="klein">Das Token bleibt im Browser dieses Geräts und kommt nie ins Repository. Wer es hat, kann das Repository ändern: Trag es nur auf deinen eigenen Geräten ein. Geht ein Gerät verloren, lösch das Token bei GitHub.</p>
+      <p class="klein">Der Schlüssel bleibt im Browser des Geräts und kommt nie ins Repository. Wer ihn hat, kann das Repository ändern: Verbinde nur deine eigenen Geräte. Geht ein Gerät verloren, lösch den Schlüssel bei GitHub (Settings, Developer settings, Personal access tokens). Er läuft nach einem Jahr ab, dann legst du auf demselben Weg einen neuen an.</p>
     </details>
   </div>
 </section>
@@ -253,7 +253,8 @@ table.punkte{width:auto;min-width:230px}
 <script src="geometrie.js?v=9"></script>
 <script src="zeichnung.js?v=11"></script>
 <script src="speicher.js?v=1"></script>
-<script src="abgleich.js?v=2"></script>
-<script src="app.js?v=15"></script>
+<script src="abgleich.js?v=3"></script>
+<script src="qr.js?v=1"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

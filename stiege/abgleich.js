@@ -161,6 +161,21 @@
     };
   }
 
+  /* ---------- Zweites Gerät verbinden ---------- */
+
+  /* Adresse der Seite, die ein zweites Gerät verbindet. Der Schlüssel steht hinter dem #:
+     Diesen Teil schickt der Browser nicht an den Server, er bleibt am Gerät. */
+  function verbindungsAdresse(seite, token) {
+    return String(seite).split('#')[0] + '#verbinden=' + encodeURIComponent(token);
+  }
+  /* Liest den Schlüssel aus dem Teil der Adresse hinter dem #. Ergebnis: Schlüssel oder leer. */
+  function tokenAusAdresse(hash) {
+    var m = /^#verbinden=([A-Za-z0-9_.~%-]+)$/.exec(String(hash || '')), t;
+    if (!m) return '';
+    try { t = decodeURIComponent(m[1]); } catch (e) { return ''; }
+    return /^[A-Za-z0-9_.-]{12,400}$/.test(t) ? t : '';
+  }
+
   /* ---------- Ablauf ---------- */
 
   /* o: { dienst (lesen, schreiben), lokal: function () -> Dokument des Geräts, uebernehmen: function (Dokument),
@@ -209,5 +224,5 @@
   }
 
   return { dokument: dokument, text: text, gleich: gleich, hatInhalt: hatInhalt, stempeln: stempeln, altbestand: altbestand,
-    mischen: mischen, github: github, abgleicher: abgleicher };
+    mischen: mischen, github: github, abgleicher: abgleicher, verbindungsAdresse: verbindungsAdresse, tokenAusAdresse: tokenAusAdresse };
 });

@@ -165,6 +165,19 @@ test('Eine unberührte Vorlage hat keinen Inhalt, ein Stand mit Eingaben schon',
   assert.equal(A.hatInhalt(A.dokument(z)), true);
 });
 
+/* ---------- Zweites Gerät verbinden ---------- */
+
+test('Die Adresse zum Verbinden trägt den Schlüssel hinter dem #, wo er nicht an den Server geht', () => {
+  const adr = A.verbindungsAdresse('https://monacodansn.github.io/haus-design/stiege/?v=3#aufmass', 'github_pat_11ABC_xyz-123');
+  assert.equal(adr, 'https://monacodansn.github.io/haus-design/stiege/?v=3#verbinden=github_pat_11ABC_xyz-123');
+  assert.equal(A.tokenAusAdresse(new URL(adr).hash), 'github_pat_11ABC_xyz-123');
+});
+
+test('Andere Sprungziele und unbrauchbare Angaben ergeben keinen Schlüssel', () => {
+  for (const h of ['', '#aufmass', '#verbinden=', '#verbinden=kurz', '#verbinden=<script>alert(1)</script>', '#x&verbinden=github_pat_11ABC_xyz', '#verbinden=github pat mit leerzeichen'])
+    assert.equal(A.tokenAusAdresse(h), '', h);
+});
+
 /* ---------- Zugriff auf GitHub ---------- */
 
 const ORT = { besitzer: 'MonacoDansn', repo: 'haus-design', zweig: 'daten', pfad: 'stiege/aufmass.json' };

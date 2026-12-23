@@ -1,7 +1,7 @@
 /* Stiege aufmessen: Bedienung, Speicherung im Browser, Ausgabe. */
 (function () {
   'use strict';
-  var G = window.StiegeGeo, Z = window.StiegeZeichnung, A = window.StiegeAbgleich;
+  var G = window.StiegeGeo, Z = window.StiegeZeichnung, A = window.StiegeAbgleich, Q = window.StiegeQr;
   var SCHLUESSEL = 'stiege-aufmass-v1';
   /* Zugriff erst beim Aufruf, weil schon window.localStorage in manchen Browsern einen Fehler wirft. */
   var SP = window.StiegeSpeicher.speicher({
@@ -157,14 +157,14 @@
   /* Kurztext für die Anzeige oben, Klasse, ausführlicher Text für den Abschnitt Daten */
   var REPO_TEXT = {
     laeuft: ['Abgleich läuft', '', 'Der Abgleich mit dem Repository läuft.'],
-    aktuell: ['Abgeglichen', 'gut', 'Abgeglichen um {zeit}. Alle Geräte mit Token sehen diesen Stand.'],
-    gast: ['Nur lesen', 'pruefen', 'Auf diesem Gerät ist kein Token eingetragen. Die Seite liest den Stand aus dem Repository mit (zuletzt um {zeit}). Änderungen hier bleiben nur auf diesem Gerät.'],
-    nurLesen: ['Nur auf diesem Gerät', 'pruefen', 'Auf diesem Gerät ist kein Token eingetragen. Deine Änderungen hier bleiben nur auf diesem Gerät.'],
+    aktuell: ['Abgeglichen', 'gut', 'Abgeglichen um {zeit}. Alle verbundenen Geräte sehen diesen Stand.'],
+    gast: ['Nur lesen', 'pruefen', 'Dieses Gerät ist nicht verbunden. Die Seite liest den Stand aus dem Repository mit (zuletzt um {zeit}). Änderungen hier bleiben nur auf diesem Gerät.'],
+    nurLesen: ['Nur auf diesem Gerät', 'pruefen', 'Dieses Gerät ist nicht verbunden. Deine Änderungen hier bleiben nur auf diesem Gerät.'],
     wartet: ['Wird hochgeladen', '', 'Die letzte Änderung wird gleich hochgeladen.'],
     netz: ['Kein Netz', 'pruefen', 'Keine Verbindung zu GitHub. Die Maße sind auf diesem Gerät gespeichert und werden hochgeladen, sobald wieder Netz da ist.'],
-    token: ['Token abgelehnt', 'schlecht', 'GitHub lehnt das Token ab. Es ist falsch oder abgelaufen, bitte trag ein neues ein. Die Maße sind auf diesem Gerät gespeichert.'],
-    recht: ['Token darf nicht schreiben', 'schlecht', 'Das Token darf in dieses Repository nicht schreiben. Es braucht für haus-design die Berechtigung Contents mit Read and write. Die Maße sind auf diesem Gerät gespeichert.'],
-    gesperrt: ['Abgleich pausiert', 'pruefen', 'GitHub nimmt gerade keine Abfragen ohne Anmeldung an (höchstens 60 je Stunde). Später noch einmal versuchen oder ein Token eintragen.'],
+    token: ['Schlüssel abgelehnt', 'schlecht', 'GitHub lehnt den Schlüssel ab. Er ist falsch oder abgelaufen, bitte leg einen neuen an. Die Maße sind auf diesem Gerät gespeichert.'],
+    recht: ['Schlüssel darf nicht schreiben', 'schlecht', 'Der Schlüssel darf in dieses Repository nicht schreiben. Beim Anlegen muss haus-design ausgewählt sein und Contents auf Read and write stehen. Die Maße sind auf diesem Gerät gespeichert.'],
+    gesperrt: ['Abgleich pausiert', 'pruefen', 'GitHub nimmt gerade keine Abfragen ohne Anmeldung an (höchstens 60 je Stunde). Später noch einmal versuchen oder dieses Gerät verbinden.'],
     konflikt: ['Abgleich wiederholen', 'pruefen', 'Ein anderes Gerät hat gleichzeitig gespeichert. Der nächste Abgleich holt das nach, die Maße sind auf diesem Gerät gespeichert.'],
     fehler: ['Abgleich fehlgeschlagen', 'schlecht', 'Der Abgleich ist fehlgeschlagen. Die Maße sind auf diesem Gerät gespeichert.']
   };
@@ -194,12 +194,14 @@
   function zeigeToken() {
     var t = token(), h;
     if (t) {
-      h = '<p class="klein">Auf diesem Gerät ist ein Token eingetragen (Ende: ' + Z.esc(t.slice(-4)) + '). Jede Änderung wird nach wenigen Sekunden hochgeladen.</p>' +
-        '<div class="knoepfe"><button type="button" data-akt="abgleichJetzt">Jetzt abgleichen</button>' +
-        '<button type="button" data-akt="tokenEntfernen">Token entfernen</button></div>';
+      h = '<p class="klein">Dieses Gerät ist verbunden (Schlüssel endet auf ' + Z.esc(t.slice(-4)) + '). Jede Änderung wird nach wenigen Sekunden hochgeladen.</p>' +
+        '<div class="knoepfe"><button type="button" class="haupt" data-akt="handyVerbinden">Handy verbinden</button>' +
+        '<button type="button" data-akt="abgleichJetzt">Jetzt abgleichen</button>' +
+        '<button type="button" data-akt="tokenEntfernen">Verbindung trennen</button></div>' +
+        '<div id="verbindenFeld" hidden></div>';
     } else {
-      h = '<label class="notiz">Zugriffstoken für dieses Gerät<input type="password" id="tokenFeld" autocomplete="off" spellcheck="false" placeholder="github_pat_ …"></label>' +
-        '<div class="knoepfe"><button type="button" class="haupt" data-akt="tokenSpeichern">Token speichern</button>' +
+      h = '<label class="notiz">Schlüssel von GitHub<input type="password" id="tokenFeld" autocomplete="off" spellcheck="false" placeholder="github_pat_ …"></label>' +
+        '<div class="knoepfe"><button type="button" class="haupt" data-akt="tokenSpeichern">Schlüssel speichern</button>' +
         '<button type="button" data-akt="abgleichJetzt">Stand aus dem Repository holen</button></div>';
     }
     $('tokenBereich').innerHTML = h;
@@ -553,15 +555,26 @@
       $('importDatei').click();
     } else if (akt === 'tokenSpeichern') {
       var neuesToken = ($('tokenFeld') ? $('tokenFeld').value : '').trim();
-      if (!neuesToken) meldung('Bitte zuerst das Token in das Feld einfügen.');
-      else if (!ablageSchreiben(TOKEN_SCHLUESSEL, neuesToken)) meldung('Dieser Browser erlaubt kein Speichern, das Token konnte nicht abgelegt werden.');
-      else { zeigeToken(); meldung('Token auf diesem Gerät gespeichert.'); repoAbgleich(true); }
+      if (!neuesToken) meldung('Bitte zuerst den Schlüssel in das Feld einfügen.');
+      else if (!ablageSchreiben(TOKEN_SCHLUESSEL, neuesToken)) meldung('Dieser Browser erlaubt kein Speichern, der Schlüssel konnte nicht abgelegt werden.');
+      else { zeigeToken(); meldung('Dieses Gerät ist jetzt verbunden.'); repoAbgleich(true); }
     } else if (akt === 'tokenEntfernen') {
-      if (window.confirm('Token von diesem Gerät entfernen? Die Maße bleiben hier und im Repository erhalten, dieses Gerät lädt dann aber nichts mehr hoch.')) {
-        ablageSchreiben(TOKEN_SCHLUESSEL, null); zeigeToken(); zeigeRepo('nurLesen'); meldung('Token entfernt.');
+      if (window.confirm('Verbindung auf diesem Gerät trennen? Die Maße bleiben hier und im Repository erhalten, dieses Gerät lädt dann aber nichts mehr hoch.')) {
+        ablageSchreiben(TOKEN_SCHLUESSEL, null); zeigeToken(); zeigeRepo('nurLesen'); meldung('Verbindung getrennt.');
       }
     } else if (akt === 'abgleichJetzt') {
       repoAbgleich(true);
+    } else if (akt === 'handyVerbinden') {
+      var vf = $('verbindenFeld');
+      if (!vf) return;
+      if (!vf.hidden) { vf.hidden = true; vf.innerHTML = ''; return; }       // zweiter Druck schließt den Code wieder
+      try {
+        vf.innerHTML = '<div class="qrFeld">' + Q.svg(A.verbindungsAdresse(window.location.origin + window.location.pathname, token())) + '</div>' +
+          '<p class="klein">Öffne am Handy die Kamera, halte sie auf den Code und tippe auf den Link, der erscheint. Das Handy ist dann verbunden, du musst dort nichts eintippen. ' +
+          'Der Code enthält deinen Schlüssel: Zeig ihn niemandem und schließ ihn danach wieder.</p>' +
+          '<div class="knoepfe"><button type="button" data-akt="handyVerbinden">Code schließen</button></div>';
+        vf.hidden = false;
+      } catch (e) { meldung('Der Code konnte nicht erzeugt werden.'); }
     } else if (akt === 'zuruecksetzen') {
       if (window.confirm('Wirklich alle Maße und Einstellungen löschen und mit der Vorlage neu beginnen?' +
           (token() ? ' Das gilt dann auch für den Stand im Repository und damit für alle Geräte. Frühere Stände bleiben dort im Verlauf.' : ''))) {
@@ -587,12 +600,30 @@
   });
   window.addEventListener('pagehide', function () { if (repoTimer) repoAbgleich(false); });
   window.addEventListener('online', function () { repoAbgleich(true); });
+
+  /* Zweites Gerät verbinden: Die Adresse aus dem Code trägt den Schlüssel hinter dem #.
+     Er wird am Gerät abgelegt und sofort aus der Adresszeile entfernt. */
+  function verbindenAusAdresse() {
+    var t = A.tokenAusAdresse(window.location.hash);
+    if (!t) return false;
+    try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* Adresse bleibt stehen */ }
+    var alt = token();
+    if (alt && alt !== t && !window.confirm('Dieses Gerät ist schon verbunden. Den Schlüssel durch den neuen ersetzen?')) return false;
+    if (!ablageSchreiben(TOKEN_SCHLUESSEL, t)) { meldung('Dieser Browser erlaubt kein Speichern, das Gerät konnte nicht verbunden werden.'); return false; }
+    return true;
+  }
+  var VERBUNDEN_TEXT = 'Dieses Gerät ist jetzt verbunden. Die Maße werden abgeglichen.';
+  window.addEventListener('hashchange', function () {
+    if (verbindenAusAdresse()) { zeigeToken(); standMeldung(VERBUNDEN_TEXT); repoAbgleich(true); }
+  });
   window.addEventListener('pageshow', function (ev) { if (ev.persisted) abgleichen(false); });
 
+  var neuVerbunden = verbindenAusAdresse();
   zustand = laden();
   letztesDoc = A.dokument(zustand);
   allesZeigen();
   zeigeToken();
+  if (neuVerbunden) standMeldung(VERBUNDEN_TEXT);
   repoAbgleich(true);
   letzteBreite = $('karten').clientWidth;
 })();
