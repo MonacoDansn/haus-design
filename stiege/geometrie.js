@@ -315,10 +315,128 @@
     });
   }
 
-  /* Fertige Trittfläche (Sichtseite) aus dem gemessenen Polygon, wieder mit der Vorderkante auf der x-Achse. */
+  /* Fugenband: zwischen welchen Werten die Luft zur Wand liegen darf. Ohne fugeMin und fugeMax gilt genau die Wandfuge. */
+  function fugenband(e) {
+    var ziel = zahl(e.fugeWand);
+    var a = (typeof e.fugeMin === 'number' && isFinite(e.fugeMin)) ? e.fugeMin : ziel;
+    var b = (typeof e.fugeMax === 'number' && isFinite(e.fugeMax)) ? e.fugeMax : ziel;
+    var lo = Math.max(0, Math.min(a, b)), hi = Math.max(a, b, lo);
+    return { lo: lo, hi: hi, ziel: Math.max(lo, Math.min(hi, ziel)) };
+  }
+
+  function drehen(u, grad) {
+    var w = grad * Math.PI / 180, c = Math.cos(w), s = Math.sin(w);
+    return P(u.x * c - u.y * s, u.x * s + u.y * c);
+  }
+
+  /* Schnittlinien der fertigen Trittfläche. Jede Kante an Wand oder Setzstufe bekommt den einfachsten Schnitt,
+     bei dem die Fuge über die ganze Kante im Band bleibt:
+       gerade  rechtwinklig zur Vorderkante (Seiten) oder gleichlaufend mit ihr (hinten)
+       ganz    auf ganze Grad gerundet        halb   auf halbe Grad gerundet
+       genau   gleichlaufend mit der Wand im Abstand der Wunschfuge
+     Gerade Schnitte werden danach so geschoben, dass Länge und Tiefe ganze Millimeter sind, soweit das Band es zulässt. */
+  function schnittlinien(formId, pts, einst, stufe, nurGenau) {
+    stufe = stufe || {};
+    var f = FORMEN[formId], n = pts.length, z = zugabeVorne(einst), band = fugenband(einst), weite = band.hi - band.lo;
+    var u0 = einheit(sub(pts[1], pts[0])), aus0 = P(u0.y, -u0.x), n0 = linksNormal(u0), lin = [], kanten = [];
+    for (var i = 0; i < n; i++) {
+      var a = pts[i], b = pts[(i + 1) % n], u = einheit(sub(b, a)), art = f.kanten[i];
+      if (art === 'vorne') {
+        lin.push({ p: add(a, mul(aus0, z)), u: u0 });
+        kanten.push({ art: 'vorne', seite: 'vorne', weise: 'gerade', grad: 0, fugeMin: 0, fugeMax: 0 });
+        continue;
+      }
+      var offen = (art === 'rechts' && stufe.rechts === 'offen') || (art === 'links' && stufe.links === 'offen');
+      var typ = art === 'hinten' ? 'hinten' : offen ? 'offen' : 'wand', lo, hi, ziel;
+      if (typ === 'hinten') { lo = zahl(einst.fugeHinten); hi = lo + weite; ziel = lo; }
+      else if (typ === 'offen') { ziel = -zahl(art === 'rechts' ? stufe.zugabeRechts : stufe.zugabeLinks); lo = ziel - weite / 2; hi = ziel + weite / 2; }
+      else { lo = band.lo; hi = band.hi; ziel = band.ziel; }
+      // Die Wand läuft vor der alten Stufenkante weiter, dort steht das neue Brett über.
+      var e1 = a, e2 = b, den = dot(u, aus0);
+      if (Math.abs(den) > 0.2) {
+        if (i === 1) e1 = add(a, mul(u, z / den));
+        if (i === n - 1) e2 = add(b, mul(u, z / den));
+      }
+      var th = Math.atan2(cross(u0, u), dot(u0, u)) * 180 / Math.PI, kand = [];
+      if (!nurGenau) {
+        kand.push(['gerade', Math.round(th / 90) * 90]);
+        if (typ !== 'hinten') { kand.push(['ganz', Math.round(th)]); kand.push(['halb', Math.round(th * 2) / 2]); }
+      }
+      kand.push(['genau', th]);
+      var wahl = null;
+      for (var c = 0; c < kand.length && !wahl; c++) {
+        var genau = kand[c][0] === 'genau', uc = genau ? u : drehen(u0, kand[c][1]), nin = linksNormal(uc);
+        var s1 = dot(e1, nin), s2 = dot(e2, nin), q;
+        if (!genau && Math.abs(s1 - s2) > weite + 1e-9) continue;
+        if (typ === 'hinten') q = lo + Math.max(s1, s2);               // an der engsten Stelle genau die Fuge hinten
+        else {
+          q = ziel + (s1 + s2) / 2;                                    // Wunschfuge in der Mitte der Kante
+          if (q - Math.max(s1, s2) < lo) q = lo + Math.max(s1, s2);
+          if (q - Math.min(s1, s2) > hi) q = hi + Math.min(s1, s2);
+        }
+        wahl = { weise: kand[c][0], grad: kand[c][1], u: uc, nin: nin, q: q, s1: s1, s2: s2, lo: lo, hi: hi, a: a };
+      }
+      lin.push(wahl);
+      kanten.push({ art: typ, seite: art, weise: wahl.weise, grad: wahl.grad });
+    }
+
+    function ecken() {
+      var out = [];
+      for (var k = 0; k < n; k++) {
+        var L1 = lin[(k - 1 + n) % n], L2 = lin[k], dn = cross(L1.u, L2.u);
+        if (Math.abs(dn) < 0.05) { out.push(P(L2.p.x, L2.p.y)); continue; }   // fast in einer Flucht: kein brauchbarer Schnittpunkt
+        var t = cross(sub(L2.p, L1.p), L2.u) / dn;
+        out.push(add(L1.p, mul(L1.u, t)));
+      }
+      return out;
+    }
+    function setzen(k) { var L = lin[k]; if (L.nin) L.p = add(L.a, mul(L.nin, L.q - dot(L.a, L.nin))); }
+    /* Schiebt die gerade Schnittlinie k so, dass das Maß ein ganzer Millimeter wird. Die Fuge muss im Band bleiben. */
+    function glatt(k, mass) {
+      var L = lin[k], ziele = [Math.round(mass), Math.floor(mass), Math.ceil(mass)];
+      var schraeg = Math.abs(cross(L.u, lin[0].u));    // schräge Schnitte ändern das Maß stärker als ihren Abstand zur Wand
+      if (!L.nin || schraeg < 0.2 && L.weise !== 'gerade') return false;
+      if (L.weise === 'gerade') schraeg = 1;
+      for (var j = 0; j < ziele.length; j++) {
+        var d = (mass - ziele[j]) * schraeg;           // um d nach innen: das Maß wird kleiner, die Fuge um d größer
+        if (Math.abs(d) < 1e-9) return true;
+        var g1 = L.q + d - L.s1, g2 = L.q + d - L.s2;
+        if (Math.min(g1, g2) >= L.lo - 1e-9 && Math.max(g1, g2) <= L.hi + 1e-9) { L.q += d; setzen(k); return true; }
+      }
+      return false;
+    }
+    function quer(k) { return lin[k].nin && lin[k].weise === 'gerade' && Math.abs(Math.abs(lin[k].grad) - 90) < 1e-9; }
+    for (var k1 = 1; k1 < n; k1++) setzen(k1);
+    if (!nurGenau) {
+      var E = ecken(), lang = dist(E[0], E[1]);
+      // Länge der Vorderkante: zuerst an einem geraden Seitenschnitt glätten, sonst an einem schrägen
+      var folge = [1, n - 1].sort(function (x, y) { return (quer(y) ? 1 : 0) - (quer(x) ? 1 : 0); });
+      if (!glatt(folge[0], lang)) glatt(folge[1], lang);
+      for (var k2 = 1; k2 < n; k2++) {
+        var L2 = lin[k2];
+        if (kanten[k2].art !== 'hinten' || L2.weise !== 'gerade' || Math.abs(Math.abs(L2.grad) - 180) > 1e-9) continue;
+        glatt(k2, dot(sub(L2.p, lin[0].p), n0));       // Tiefe von der neuen Vorderkante bis zur Hinterkante
+      }
+    }
+    var roh = ecken(), versatz = [];
+    for (var k3 = 0; k3 < n; k3++) {
+      var L3 = lin[k3];
+      if (!L3.nin) { versatz.push(z); continue; }
+      var gA = L3.q - L3.s1, gB = L3.q - L3.s2;
+      kanten[k3].fugeMin = Math.min(gA, gB); kanten[k3].fugeMax = Math.max(gA, gB);
+      versatz.push(-(gA + gB) / 2);
+    }
+    if (!nurGenau && konvex(pts) && flaeche(pts) > 0 && !(konvex(roh) && flaeche(roh) > 0)) {
+      return schnittlinien(formId, pts, einst, stufe, true);
+    }
+    return { punkte: lokal(roh), versatz: versatz, kanten: kanten };
+  }
+
+  /* Fertige Trittfläche (Sichtseite) aus dem gemessenen Polygon, wieder mit der Vorderkante auf der x-Achse.
+     kanten[i] beschreibt den Schnitt an der Kante von Ecke i zu Ecke i+1:
+     { art: vorne | wand | hinten | offen, seite, weise: gerade | ganz | halb | genau, grad, fugeMin, fugeMax } */
   function fertig(formId, pts, einst, stufe) {
-    var abst = kantenVersatz(formId, einst, stufe);
-    return { punkte: lokal(versetzen(pts, abst)), versatz: abst };
+    return schnittlinien(formId, pts, einst || {}, stufe);
   }
 
   function kappen(pts, ymax) {

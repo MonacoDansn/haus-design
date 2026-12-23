@@ -8,16 +8,24 @@
     getItem: function (k) { return window.localStorage.getItem(k); },
     setItem: function (k, v) { window.localStorage.setItem(k, v); }
   }, SCHLUESSEL);
-  var STANDARD = { ueberstand: 30, schuerze: 45, rueckkantung: 25, staerke: 11, fugeWand: 2, fugeHinten: 0, altUeberstand: 0, setzstufe: 0 };
+  var STANDARD = { ueberstand: 30, schuerze: 45, rueckkantung: 25, staerke: 11, fugeWand: 2, fugeHinten: 0, altUeberstand: 0, setzstufe: 0,
+    fugeMin: 1, fugeMax: 4, brettBreite: 170, brettLaenge: 1800, reiheVorne: 140, saegeblatt: 3 };
   var EINST = [
     { key: 'ueberstand', name: 'Überstand', hilfe: 'So weit steht die neue Vorderkante vor der Setzstufe darunter.' },
     { key: 'schuerze', name: 'Schürze', hilfe: 'Sichtbare Höhe der gefalteten Vorderkante. 0 ergibt ein flaches Brett ohne Faltung.' },
     { key: 'rueckkantung', name: 'Rückkantung', hilfe: 'Streifen, der unten wieder nach hinten gefaltet wird. 0 heißt keine.' },
     { key: 'staerke', name: 'Materialstärke', hilfe: 'Dicke der Parkettbretter.' },
-    { key: 'fugeWand', name: 'Wandfuge je Seite', hilfe: 'Luft zwischen Brett und Wand, links und rechts. Du misst von Wand zu Wand, die Seite zieht die Fuge ab. Bei verklebtem Parkett und geraden Wänden 2 mm, sonst 3 bis 5 mm.' },
-    { key: 'fugeHinten', name: 'Fuge hinten', hilfe: 'Luft zur nächsten Setzstufe. Stößt das Brett an eine neue Setzstufenverkleidung, hier deren Dicke eintragen.' },
+    { key: 'fugeWand', name: 'Wandfuge je Seite', hilfe: 'Gewünschte Luft zwischen Brett und Wand, links und rechts. Du misst von Wand zu Wand, die Seite zieht die Fuge ab. Für gerade Schnitte darf sie in dem Band wandern, das beim Bauplan eingestellt ist.' },
+    { key: 'fugeHinten', name: 'Fuge hinten', hilfe: 'Kleinste Luft zur nächsten Setzstufe. Läuft sie leicht schief, bleibt der Längsschnitt gerade und die Fuge wird an einem Ende größer. Stößt das Brett an eine neue Setzstufenverkleidung, hier deren Dicke eintragen.' },
     { key: 'altUeberstand', name: 'Alter Überstand', hilfe: 'So weit steht die alte Stufenkante heute über die Setzstufe darunter vor. Einmal messen, 0 wenn bündig.' },
-    { key: 'setzstufe', name: 'Neue Setzstufe', hilfe: 'Dicke einer neuen Verkleidung der Setzstufen. 0, wenn die Setzstufen bleiben, wie sie sind.' }
+    { key: 'setzstufe', name: 'Neue Setzstufe', hilfe: 'Dicke einer neuen Verkleidung der Setzstufen. 0, wenn die Setzstufen bleiben, wie sie sind.' },
+    /* wo: 'bauplan' = diese Felder stehen im Abschnitt Bauplan */
+    { key: 'fugeMin', wo: 'bauplan', name: 'Fuge zur Wand mindestens', hilfe: 'So eng darf die Fuge an ihrer engsten Stelle werden.' },
+    { key: 'fugeMax', wo: 'bauplan', name: 'Fuge zur Wand höchstens', hilfe: 'So weit darf sie an ihrer weitesten Stelle werden. In diesem Band wählt die Seite gerade Schnitte, wo es geht.' },
+    { key: 'brettBreite', wo: 'bauplan', name: 'Brettbreite nutzbar', hilfe: 'Breite der Sichtseite, nachdem die Nase weggeschnitten ist.' },
+    { key: 'brettLaenge', wo: 'bauplan', max: 10000, name: 'Brettlänge', hilfe: 'Länge eines Parkettbretts.' },
+    { key: 'reiheVorne', wo: 'bauplan', name: 'Breite Vorderbrett', hilfe: 'Sichtbare Breite der vordersten Reihe, auf jeder Stufe gleich. Die restliche Tiefe wird in gleich breite Reihen geteilt.' },
+    { key: 'saegeblatt', wo: 'bauplan', name: 'Sägeblatt', hilfe: 'Schnittbreite des Sägeblatts. Sie zählt bei der Verteilung der Teile auf die Bretter.' }
   ];
 
   /* Abgleich mit dem Repository: Die Maße liegen dort als Datei in einem eigenen Zweig. */
@@ -65,7 +73,7 @@
       einstZeit: zeitVon(z.einstZeit), anzahlZeit: zeitVon(z.anzahlZeit) };
     EINST.forEach(function (f) {
       var w = z.einst ? Number(z.einst[f.key]) : NaN;
-      if (isFinite(w) && w >= 0 && w < 1000) out.einst[f.key] = w;
+      if (isFinite(w) && w >= 0 && w < (f.max || 1000)) out.einst[f.key] = w;
     });
     for (var i = 0; i < z.stufen.length; i++) {
       var s = z.stufen[i] || {}, form = G.FORMEN[s.form] ? s.form : 'viereck';
@@ -140,9 +148,10 @@
       fetch: function (u, o) { return window.fetch(u, o); } }),
     lokal: function () { abgleichen(false); return A.dokument(zustand); },   // erst nachsehen, ob ein anderer Tab gespeichert hat
     uebernehmen: function (doc) {
-      var z = pruefeZustand({ einst: doc.einst, einstZeit: doc.einstZeit, anzahlZeit: doc.anzahlZeit, stufen: doc.stufen,
+      // Einstellungen, die eine ältere Fassung der Seite auf einem anderen Gerät nicht kennt, fehlen im Dokument: die eigenen behalten.
+      var z = pruefeZustand({ einst: Object.assign({}, zustand.einst, doc.einst), einstZeit: doc.einstZeit, anzahlZeit: doc.anzahlZeit, stufen: doc.stufen,
         aktiv: zustand.aktiv, gespiegelt: zustand.gespiegelt });
-      if (!z) return;
+      if (!z || A.gleich(z, zustand)) return;
       zustand = z; letztesDoc = A.dokument(zustand); aktivesMass = null;
       try { SP.schreiben(zustand); } catch (e) { /* bleibt bis zum Schließen der Seite im Arbeitsspeicher */ }
       allesZeigen();
@@ -251,10 +260,12 @@
 
   /* ---------- Einstellungen ---------- */
   function zeigeEinstellungen() {
-    $('einstFelder').innerHTML = EINST.map(function (f) {
+    function feld(f) {
       return '<label class="feld"><span class="n">' + f.name + '<small>' + f.hilfe + '</small></span>' +
         '<input type="text" inputmode="decimal" data-einst="' + f.key + '" value="' + z1(zustand.einst[f.key]).replace(',', '.') + '" aria-label="' + f.name + ' in Millimeter"><span class="e">mm</span></label>';
-    }).join('');
+    }
+    $('einstFelder').innerHTML = EINST.filter(function (f) { return !f.wo; }).map(feld).join('');
+    $('bpEinst').innerHTML = EINST.filter(function (f) { return f.wo === 'bauplan'; }).map(feld).join('');
     zeigeEinstInfo();
   }
   function zeigeEinstInfo() {
@@ -351,14 +362,16 @@
         var urteil = a > 6 ? 'Das ist zu viel, bitte die Stufe nachmessen.' : a > 3 ? 'Brauchbar, nachmessen empfohlen.' : a > (Number(zustand.einst.fugeWand) || 0) ? 'Für die Form in Ordnung.' : 'Passt.';
         h += '<p class="' + kl + '">Kontrolle ' + k.key + ': gemessen ' + z1(k.gemessen) + ', aus den anderen Maßen ' + z1(k.berechnet) + ', Abweichung <b>' + z1(a) + ' mm</b>. ' + urteil + '</p>';
       });
-      var fuge = Number(zustand.einst.fugeWand) || 0;
-      if (r.kontrolle.length && r.maxAbw > fuge && r.maxAbw <= 6) {
-        h += '<p class="pruefen">Die Abweichung ist größer als die Wandfuge von ' + z1(fuge) + ' mm. Besser nachmessen, sonst kann das Brett an der Wand klemmen.</p>';
+      var fuge = Infinity;                       // engste Stelle der geplanten Wandfugen
+      c.fertig.kanten.forEach(function (k) { if (k.art === 'wand') fuge = Math.min(fuge, k.fugeMin); });
+      if (r.kontrolle.length && isFinite(fuge) && r.maxAbw > fuge + 0.05 && r.maxAbw <= 6) {
+        h += '<p class="pruefen">Die Abweichung ist größer als die engste geplante Wandfuge von ' + z1(fuge) + ' mm. Besser nachmessen, sonst kann das Brett an der Wand klemmen.</p>';
       }
       h += '<p>Winkel der Ecken: <b>' + Z.winkelText(st.form, r.punkte) + '</b></p>' +
         '<p class="klein">Innenwinkel der Trittfläche, aus deinen Maßen gerechnet, sie stehen auch in der Skizze. 1 mm Messfehler verändert den Winkel an einer 250 mm langen Seite um etwa 0,2°.</p>';
       var bb = c.abw.bbox;
       h += '<p>Zuschnitt für dieses Brett: <b>' + Z.mm(bb.laenge) + ' × ' + Z.mm(bb.breite) + ' mm</b> (Länge entlang der Vorderkante). Die Zeichnung steht unten bei den Zeichnungen.</p>';
+      h += window.StiegeBauplan.kurz(st.form, c.fertig, zustand.einst);
       if (i > 0) {
         var vor = zustand.stufen[i - 1], rv = G.loesen(vor.form, werteVon(vor));
         if (rv.ok && isFinite(c.werte.v)) {
@@ -431,6 +444,11 @@
       (lst.noetig ? '<td class="r">' + (leisteSumme / 1000).toFixed(2).replace('.', ',') + ' m</td>' : '') + '</tr></tfoot></table>' +
       (lst.noetig ? '<p class="klein">Leiste zur Hinterfütterung: Querschnitt ' + z1(lst.tiefe) + ' × ' + z1(lst.hoehe) + ' mm (Tiefe × Höhe des Hohlraums, etwa 1 mm kleiner hobeln). Die Länge entspricht der fertigen Vorderkante der Stufe.</p>' : '');
     $('gespiegelt').checked = !!zustand.gespiegelt;
+    window.StiegeBauplan.zeigen($('bpAusgabe'), { einst: zustand.einst, aktiv: zustand.aktiv, stufen: zustand.stufen.map(function (st, i) {
+      var c = erg[i];
+      return { nr: i + 1, name: formName(st), form: st.form, status: c.status, statusText: STATUSTEXT[c.status], notiz: st.notiz,
+        maxAbw: c.r.ok ? c.r.maxAbw : 0, kontrolle: !!(c.r.ok && c.r.kontrolle.length), fertig: c.fertig || null };
+    }) });
   }
 
   /* ---------- Daten ---------- */
