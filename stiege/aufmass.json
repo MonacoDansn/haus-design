@@ -3,13 +3,19 @@
  "version": 1,
  "einst": {
   "altUeberstand": 0,
+  "blatt": 5,
+  "brettBreite": 170,
+  "brettLaenge": 1800,
   "fugeHinten": 0,
+  "fugeMax": 4,
+  "fugeMin": 1,
   "fugeWand": 2,
   "rueckkantung": 17,
   "schuerze": 40,
   "setzstufe": 0,
   "staerke": 11,
-  "ueberstand": 20
+  "ueberstand": 20,
+  "vorderbrett": 0
  },
  "einstZeit": 1,
  "anzahlZeit": 1,
